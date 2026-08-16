@@ -1,0 +1,58 @@
+[
+  {
+    "id": "tomato-sauce",
+    "name": "Salsa de tomate",
+    "description": "Salsa de tomate de la casa",
+    "price": 0,
+    "available": true
+  },
+  {
+    "id": "mozzarella",
+    "name": "Queso mozzarella",
+    "description": "Queso mozzarella",
+    "price": 0,
+    "available": true
+  },
+  {
+    "id": "ham",
+    "name": "Jamón",
+    "description": "Jamón de cerdo",
+    "price": 4000,
+    "available": true
+  },
+  {
+    "id": "bacon",
+    "name": "Tocineta",
+    "description": "Tocineta crocante",
+    "price": 5000,
+    "available": true
+  },
+  {
+    "id": "pineapple",
+    "name": "Piña",
+    "description": "Piña en trozos",
+    "price": 3000,
+    "available": true
+  },
+  {
+    "id": "mushrooms",
+    "name": "Champiñones",
+    "description": "Champiñones frescos",
+    "price": 4000,
+    "available": true
+  },
+  {
+    "id": "pepperoni",
+    "name": "Pepperoni",
+    "description": "Pepperoni tradicional",
+    "price": 5000,
+    "available": true
+  },
+  {
+    "id": "onion",
+    "name": "Cebolla",
+    "description": "Cebolla fresca",
+    "price": 2000,
+    "available": true
+  }
+]

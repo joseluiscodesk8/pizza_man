@@ -1,0 +1,34 @@
+[
+  {
+    "id": "coca-cola-400",
+    "name": "Coca-Cola",
+    "description": "Coca-Cola 400 ml",
+    "image": "/images/drinks/limonada.jpg",
+    "price": 5000,
+    "available": true
+  },
+  {
+    "id": "coca-cola-zero-400",
+    "name": "Coca-Cola Zero",
+    "description": "Coca-Cola Zero 400 ml",
+    "image": "/images/drinks/limonada.jpg",
+    "price": 5000,
+    "available": true
+  },
+  {
+    "id": "sprite-400",
+    "name": "Sprite",
+    "description": "Sprite 400 ml",
+    "image": "/images/drinks/limonada.jpg",
+    "price": 5000,
+    "available": true
+  },
+  {
+    "id": "water-600",
+    "name": "Agua",
+    "description": "Agua mineral 600 ml",
+    "image": "/images/drinks/limonada.jpg",
+    "price": 4000,
+    "available": true
+  }
+]

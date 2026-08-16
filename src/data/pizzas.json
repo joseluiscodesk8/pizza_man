@@ -1,0 +1,112 @@
+[
+  {
+    "id": "classic",
+    "name": "Clásica",
+    "description": "Una combinación tradicional de salsa de tomate, mozzarella y jamón.",
+    "image": "/images/pizzas/pizza.webp",
+    "ingredientIds": [
+      "tomato-sauce",
+      "mozzarella",
+      "ham"
+    ],
+    "available": true,
+    "featured": true,
+    "prices": [
+      {
+        "sizeId": "small",
+        "price": 25000
+      },
+      {
+        "sizeId": "medium",
+        "price": 32000
+      },
+      {
+        "sizeId": "large",
+        "price": 40000
+      }
+    ]
+  },
+  {
+    "id": "hawaiian",
+    "name": "Hawaiana",
+    "description": "La combinación clásica de jamón, piña, salsa de tomate y mozzarella.",
+    "image": "/images/pizzas/pizza.webp",
+    "ingredientIds": [
+      "tomato-sauce",
+      "mozzarella",
+      "ham",
+      "pineapple"
+    ],
+    "available": true,
+    "featured": true,
+    "prices": [
+      {
+        "sizeId": "small",
+        "price": 27000
+      },
+      {
+        "sizeId": "medium",
+        "price": 34000
+      },
+      {
+        "sizeId": "large",
+        "price": 42000
+      }
+    ]
+  },
+  {
+    "id": "pepperoni",
+    "name": "Pepperoni",
+    "description": "Mozzarella, salsa de tomate y abundante pepperoni.",
+    "image": "/images/pizzas/pizza.webp",
+    "ingredientIds": [
+      "tomato-sauce",
+      "mozzarella",
+      "pepperoni"
+    ],
+    "available": true,
+    "featured": true,
+    "prices": [
+      {
+        "sizeId": "small",
+        "price": 28000
+      },
+      {
+        "sizeId": "medium",
+        "price": 35000
+      },
+      {
+        "sizeId": "large",
+        "price": 43000
+      }
+    ]
+  },
+  {
+    "id": "vegetarian",
+    "name": "Vegetariana",
+    "description": "Mozzarella, champiñones, cebolla y salsa de tomate.",
+    "image": "/images/pizzas/pizza.webp",
+    "ingredientIds": [
+      "tomato-sauce",
+      "mozzarella",
+      "mushrooms",
+      "onion"
+    ],
+    "available": true,
+    "featured": false,
+    "prices": [
+      {
+        "sizeId": "small",
+        "price": 26000
+      },
+      {
+        "sizeId": "medium",
+        "price": 33000
+      },
+      {
+        "sizeId": "large",
+        "price": 41000
+      }
+    ]
+  }
+]

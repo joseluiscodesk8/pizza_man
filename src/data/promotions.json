@@ -1,0 +1,49 @@
+[
+  {
+    "id": "family-combo",
+    "name": "Combo Familiar",
+    "description": "Una pizza grande, dos bebidas y una porción de queso extra.",
+    "image": "/images/promotions/gohan.jpg",
+    "price": 55000,
+    "available": true,
+    "items": [
+      {
+        "type": "pizza",
+        "itemId": "classic",
+        "quantity": 1,
+        "sizeId": "large"
+      },
+      {
+        "type": "drink",
+        "itemId": "coca-cola-400",
+        "quantity": 2
+      },
+      {
+        "type": "addition",
+        "itemId": "extra-cheese",
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "id": "couple-combo",
+    "name": "Combo Pareja",
+    "description": "Una pizza mediana y dos bebidas.",
+    "image": "/images/promotions/gohan.jpg",
+    "price": 42000,
+    "available": true,
+    "items": [
+      {
+        "type": "pizza",
+        "itemId": "hawaiian",
+        "quantity": 1,
+        "sizeId": "medium"
+      },
+      {
+        "type": "drink",
+        "itemId": "coca-cola-400",
+        "quantity": 2
+      }
+    ]
+  }
+]

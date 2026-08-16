@@ -1,0 +1,26 @@
+[
+  {
+    "id": "small",
+    "name": "Pequeña",
+    "description": "Pizza individual",
+    "diameterCm": 20,
+    "priceModifier": 0,
+    "available": true
+  },
+  {
+    "id": "medium",
+    "name": "Mediana",
+    "description": "Ideal para compartir",
+    "diameterCm": 30,
+    "priceModifier": 0,
+    "available": true
+  },
+  {
+    "id": "large",
+    "name": "Grande",
+    "description": "Ideal para varias personas",
+    "diameterCm": 40,
+    "priceModifier": 0,
+    "available": true
+  }
+]

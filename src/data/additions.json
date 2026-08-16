@@ -1,0 +1,30 @@
+[
+  {
+    "id": "extra-cheese",
+    "name": "Queso extra",
+    "description": "Porción adicional de queso mozzarella",
+    "price": 5000,
+    "available": true
+  },
+  {
+    "id": "extra-ham",
+    "name": "Jamón extra",
+    "description": "Porción adicional de jamón",
+    "price": 4000,
+    "available": true
+  },
+  {
+    "id": "extra-bacon",
+    "name": "Tocineta extra",
+    "description": "Porción adicional de tocineta",
+    "price": 5000,
+    "available": true
+  },
+  {
+    "id": "extra-mushrooms",
+    "name": "Champiñones extra",
+    "description": "Porción adicional de champiñones",
+    "price": 4000,
+    "available": true
+  }
+]
