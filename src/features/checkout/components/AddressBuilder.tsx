@@ -1,0 +1,324 @@
+"use client";
+
+import { useState } from "react";
+
+import type {
+  DeliveryAddress,
+  StreetLetter,
+  StreetType,
+} from "../types/checkout.types";
+
+interface AddressBuilderProps {
+  initialAddress?: DeliveryAddress;
+
+  onSave: (
+    address: DeliveryAddress
+  ) => void;
+
+  onCancel: () => void;
+}
+
+const STREET_TYPES: StreetType[] = [
+  "Calle",
+  "Carrera",
+  "Diagonal",
+  "Transversal",
+];
+
+const LETTERS: StreetLetter[] = [
+  "",
+  "A",
+  "B",
+  "C",
+  "D",
+  "E",
+  "F",
+  "G",
+  "H",
+  "I",
+  "J",
+  "K",
+  "AA",
+  "BB",
+];
+
+const NUMBERS = Array.from(
+  { length: 120 },
+  (_, index) => index + 1
+);
+
+const defaultAddress: DeliveryAddress = {
+  streetType: "Calle",
+
+  streetNumber: 1,
+
+  streetLetter: "",
+
+  isSouth: false,
+
+  numberAfterHash: 1,
+
+  numberAfterHashLetter: "",
+
+  finalNumber: 1,
+
+  tower: "",
+
+  apartment: "",
+
+  references: "",
+};
+
+export function AddressBuilder({
+  initialAddress,
+  onSave,
+  onCancel,
+}: AddressBuilderProps) {
+  const [address, setAddress] =
+    useState<DeliveryAddress>(
+      initialAddress ?? defaultAddress
+    );
+
+  const updateAddress = <
+    K extends keyof DeliveryAddress
+  >(
+    field: K,
+    value: DeliveryAddress[K]
+  ) => {
+    setAddress((current) => ({
+      ...current,
+
+      [field]: value,
+    }));
+  };
+
+  const handleSave = () => {
+    onSave(address);
+  };
+
+  const canUseSouth =
+    address.streetType === "Calle";
+
+  return (
+    <fieldset>
+      <legend>
+        Construir dirección
+      </legend>
+
+      {/* Tipo de vía */}
+
+      <div>
+        <label htmlFor="streetType">
+          Tipo de vía
+        </label>
+
+        <select
+          id="streetType"
+          value={address.streetType}
+          onChange={(event) =>
+            updateAddress(
+              "streetType",
+              event.target.value as StreetType
+            )
+          }
+          required
+        >
+          {STREET_TYPES.map((type) => (
+            <option
+              key={type}
+              value={type}
+            >
+              {type}
+            </option>
+          ))}
+        </select>
+      </div>
+
+      {/* Número principal */}
+
+      <div>
+        <label htmlFor="streetNumber">
+          Número
+        </label>
+
+        <select
+          id="streetNumber"
+          value={address.streetNumber}
+          onChange={(event) =>
+            updateAddress(
+              "streetNumber",
+              Number(event.target.value)
+            )
+          }
+          required
+        >
+          {NUMBERS.map((number) => (
+            <option
+              key={number}
+              value={number}
+            >
+              {number}
+            </option>
+          ))}
+        </select>
+      </div>
+
+      {/* Letra principal */}
+
+      <div>
+        <label htmlFor="streetLetter">
+          Letra
+        </label>
+
+        <select
+          id="streetLetter"
+          value={address.streetLetter}
+          onChange={(event) =>
+            updateAddress(
+              "streetLetter",
+              event.target.value as StreetLetter
+            )
+          }
+        >
+          {LETTERS.map((letter) => (
+            <option
+              key={letter || "none"}
+              value={letter}
+            >
+              {letter || "Sin letra"}
+            </option>
+          ))}
+        </select>
+      </div>
+
+      {/* Sur */}
+
+      {canUseSouth && (
+        <div>
+          <label>
+            <input
+              type="checkbox"
+              checked={address.isSouth}
+              onChange={(event) =>
+                updateAddress(
+                  "isSouth",
+                  event.target.checked
+                )
+              }
+            />
+
+            Sur
+          </label>
+        </div>
+      )}
+
+      {/* Número después de # */}
+
+      <div>
+        <label htmlFor="numberAfterHash">
+          Número después de #
+        </label>
+
+        <select
+          id="numberAfterHash"
+          value={
+            address.numberAfterHash
+          }
+          onChange={(event) =>
+            updateAddress(
+              "numberAfterHash",
+              Number(event.target.value)
+            )
+          }
+          required
+        >
+          {NUMBERS.map((number) => (
+            <option
+              key={number}
+              value={number}
+            >
+              {number}
+            </option>
+          ))}
+        </select>
+      </div>
+
+      {/* Letra después de # */}
+
+      <div>
+        <label htmlFor="numberAfterHashLetter">
+          Letra después de #
+        </label>
+
+        <select
+          id="numberAfterHashLetter"
+          value={
+            address.numberAfterHashLetter
+          }
+          onChange={(event) =>
+            updateAddress(
+              "numberAfterHashLetter",
+              event.target.value as StreetLetter
+            )
+          }
+        >
+          {LETTERS.map((letter) => (
+            <option
+              key={letter || "none"}
+              value={letter}
+            >
+              {letter || "Sin letra"}
+            </option>
+          ))}
+        </select>
+      </div>
+
+      {/* Número final */}
+
+      <div>
+        <label htmlFor="finalNumber">
+          Número final
+        </label>
+
+        <select
+          id="finalNumber"
+          value={address.finalNumber}
+          onChange={(event) =>
+            updateAddress(
+              "finalNumber",
+              Number(event.target.value)
+            )
+          }
+          required
+        >
+          {NUMBERS.map((number) => (
+            <option
+              key={number}
+              value={number}
+            >
+              {number}
+            </option>
+          ))}
+        </select>
+      </div>
+
+      {/* Acciones */}
+
+      <div>
+        <button
+          type="button"
+          onClick={onCancel}
+        >
+          Cancelar
+        </button>
+
+        <button
+          type="button"
+          onClick={handleSave}
+        >
+          Guardar dirección
+        </button>
+      </div>
+    </fieldset>
+  );
+}

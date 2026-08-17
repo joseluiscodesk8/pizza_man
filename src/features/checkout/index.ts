@@ -7,6 +7,10 @@ export type {
 } from "./types/checkout.types";
 
 export {
+  AddressService
+} from "./services/address.service";
+
+export {
   OrderService
 } from "./services/order.service";
 

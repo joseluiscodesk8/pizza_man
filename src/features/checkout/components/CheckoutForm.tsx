@@ -1,263 +1,386 @@
 "use client";
 
-import {
-  useState
-} from "react";
+import { useState } from "react";
 
-import type {
-  CheckoutFormData,
-  PaymentMethod
-} from "../types/checkout.types";
+import type { CheckoutFormData, PaymentMethod } from "../types/checkout.types";
+
+import { AddressBuilder } from "./AddressBuilder";
+
+import { AddressService } from "../services/address.service";
 
 interface CheckoutFormProps {
-  onSubmit: (
-    data: CheckoutFormData
-  ) => void;
+  onSubmit: (data: CheckoutFormData) => void;
 }
 
 const initialForm: CheckoutFormData = {
   customer: {
     name: "",
-    phone: ""
+    phone: "",
   },
 
   deliveryAddress: {
-    address: "",
+    streetType: "Calle",
+    streetNumber: 0,
+    streetLetter: "",
+    isSouth: false,
+    numberAfterHash: 0,
+    numberAfterHashLetter: "",
+    finalNumber: 0,
     tower: "",
     apartment: "",
-    references: ""
+    references: "",
   },
 
   paymentMethod: "cash",
 
-  observations: ""
+  observations: "",
 };
 
-export function CheckoutForm({
-  onSubmit
-}: CheckoutFormProps) {
-  const [
-    form,
-    setForm
-  ] = useState<CheckoutFormData>(
-    initialForm
-  );
+const addressService = new AddressService();
 
-  const updateCustomer = (
-    field: "name" | "phone",
-    value: string
-  ) => {
+export function CheckoutForm({ onSubmit }: CheckoutFormProps) {
+  /*
+   * --------------------------------------------------
+   * STATE
+   * --------------------------------------------------
+   */
+
+  const [form, setForm] = useState<CheckoutFormData>(initialForm);
+
+  const [isAddressBuilderOpen, setIsAddressBuilderOpen] = useState(false);
+
+  const [hasAddress, setHasAddress] = useState(false);
+
+  /*
+   * --------------------------------------------------
+   * CUSTOMER
+   * --------------------------------------------------
+   */
+
+  const updateCustomer = (field: "name" | "phone", value: string) => {
     setForm((current) => ({
       ...current,
 
       customer: {
         ...current.customer,
-        [field]: value
-      }
+        [field]: value,
+      },
     }));
   };
 
+  /*
+   * --------------------------------------------------
+   * ADDRESS
+   * --------------------------------------------------
+   */
+
   const updateAddress = (
     field:
-      | "address"
+      | "streetType"
+      | "streetNumber"
+      | "streetLetter"
+      | "isSouth"
+      | "numberAfterHash"
+      | "numberAfterHashLetter"
+      | "finalNumber"
       | "tower"
       | "apartment"
       | "references",
-    value: string
+    value: string | number | boolean,
   ) => {
     setForm((current) => ({
       ...current,
 
       deliveryAddress: {
         ...current.deliveryAddress,
-        [field]: value
-      }
+        [field]: value,
+      },
     }));
   };
 
-  const updatePaymentMethod = (
-    value: PaymentMethod
-  ) => {
+  const handleAddressSave = (address: CheckoutFormData["deliveryAddress"]) => {
     setForm((current) => ({
       ...current,
-      paymentMethod: value
+
+      deliveryAddress: {
+        ...current.deliveryAddress,
+        ...address,
+      },
     }));
+
+    setHasAddress(true);
+    setIsAddressBuilderOpen(false);
   };
 
-  const updateObservations = (
-    value: string
-  ) => {
+  const handleAddressCancel = () => {
+    setIsAddressBuilderOpen(false);
+  };
+
+  /*
+   * --------------------------------------------------
+   * PAYMENT
+   * --------------------------------------------------
+   */
+
+  const updatePaymentMethod = (value: PaymentMethod) => {
     setForm((current) => ({
       ...current,
-      observations: value
+
+      paymentMethod: value,
     }));
   };
 
-  const handleSubmit = (
-    event: React.FormEvent<HTMLFormElement>
-  ) => {
-    event.preventDefault();
+  /*
+   * --------------------------------------------------
+   * OBSERVATIONS
+   * --------------------------------------------------
+   */
 
-    onSubmit(form);
+  const updateObservations = (value: string) => {
+    setForm((current) => ({
+      ...current,
+
+      observations: value,
+    }));
   };
+
+  /*
+   * --------------------------------------------------
+   * SUBMIT
+   * --------------------------------------------------
+   */
+
+ const handleSubmit = (
+  event: React.FormEvent<HTMLFormElement>
+) => {
+  event.preventDefault();
+
+  /*
+   * ---------------------------------------------
+   * VALIDACIÓN DE DIRECCIÓN
+   * ---------------------------------------------
+   */
+
+  if (!hasAddress) {
+    alert(
+      "Debes agregar una dirección de entrega."
+    );
+
+    return;
+  }
+
+  /*
+   * ---------------------------------------------
+   * VALIDACIÓN DE TORRE
+   * ---------------------------------------------
+   */
+
+  if (!form.deliveryAddress.tower.trim()) {
+    alert(
+      "Debes seleccionar una torre."
+    );
+
+    return;
+  }
+
+  /*
+   * ---------------------------------------------
+   * VALIDACIÓN DE CASA / APART
+   * ---------------------------------------------
+   */
+
+  if (
+    !form.deliveryAddress.apartment.trim()
+  ) {
+    alert(
+      "Debes ingresar el número de Casa/Apart."
+    );
+
+    return;
+  }
+
+  /*
+   * ---------------------------------------------
+   * TODOS LOS CAMPOS OBLIGATORIOS
+   * ---------------------------------------------
+   */
+
+  if (!form.customer.name.trim()) {
+    alert(
+      "Debes ingresar tu nombre."
+    );
+
+    return;
+  }
+
+  if (!form.customer.phone.trim()) {
+    alert(
+      "Debes ingresar tu teléfono."
+    );
+
+    return;
+  }
+
+  /*
+   * ---------------------------------------------
+   * PEDIDO VÁLIDO
+   * ---------------------------------------------
+   */
+
+  onSubmit(form);
+};
+
+  /*
+   * --------------------------------------------------
+   * RENDER
+   * --------------------------------------------------
+   */
 
   return (
     <form onSubmit={handleSubmit}>
+      {/* ==========================================
+          INFORMACIÓN DEL CLIENTE
+          ========================================== */}
+
       <fieldset>
-        <legend>
-          Información del cliente
-        </legend>
+        <legend>Información del cliente</legend>
 
         <div>
-          <label htmlFor="name">
-            Nombre
-          </label>
+          <label htmlFor="name">Nombre</label>
 
           <input
             id="name"
             name="name"
             type="text"
             value={form.customer.name}
-            onChange={(event) =>
-              updateCustomer(
-                "name",
-                event.target.value
-              )
-            }
+            onChange={(event) => updateCustomer("name", event.target.value)}
             required
           />
         </div>
 
         <div>
-          <label htmlFor="phone">
-            Teléfono
-          </label>
+          <label htmlFor="phone">Teléfono</label>
 
           <input
             id="phone"
             name="phone"
             type="tel"
             value={form.customer.phone}
-            onChange={(event) =>
-              updateCustomer(
-                "phone",
-                event.target.value
-              )
-            }
+            onChange={(event) => updateCustomer("phone", event.target.value)}
             required
           />
         </div>
       </fieldset>
 
+      {/* ==========================================
+          DIRECCIÓN DE ENTREGA
+          ========================================== */}
+
       <fieldset>
-        <legend>
-          Dirección de entrega
-        </legend>
+        <legend>Dirección de entrega</legend>
 
         <div>
-          <label htmlFor="address">
-            Dirección
-          </label>
+          <label>Dirección *</label>
 
-          <input
-            id="address"
-            name="address"
-            type="text"
-            value={
-              form.deliveryAddress.address
-            }
-            onChange={(event) =>
-              updateAddress(
-                "address",
-                event.target.value
-              )
-            }
-            required
-          />
+          {!hasAddress ? (
+            <button type="button" onClick={() => setIsAddressBuilderOpen(true)}>
+              + Agregar dirección
+            </button>
+          ) : (
+            <div>
+              <p>{addressService.format(form.deliveryAddress)}</p>
+
+              <button
+                type="button"
+                onClick={() => setIsAddressBuilderOpen(true)}
+              >
+                Modificar dirección
+              </button>
+            </div>
+          )}
         </div>
 
         <div>
-          <label htmlFor="tower">
-            Torre
-          </label>
+          <label htmlFor="tower">Torre *</label>
 
-          <input
+          <select
             id="tower"
             name="tower"
-            type="text"
-            value={
-              form.deliveryAddress.tower
-            }
-            onChange={(event) =>
-              updateAddress(
-                "tower",
-                event.target.value
-              )
-            }
-          />
+            value={form.deliveryAddress.tower}
+            onChange={(event) => updateAddress("tower", event.target.value)}
+            required
+          >
+            <option value="">Selecciona una torre</option>
+
+            <option value="torre unica">Torre única</option>
+
+            <option value="1">Torre 1</option>
+
+            <option value="2">Torre 2</option>
+
+            <option value="3">Torre 3</option>
+
+            <option value="4">Torre 4</option>
+
+            <option value="5">Torre 5</option>
+
+            <option value="6">Torre 6</option>
+          </select>
         </div>
 
         <div>
-          <label htmlFor="apartment">
-            Apartamento
-          </label>
+          <label htmlFor="apartment">Casa/Apart</label>
 
           <input
             id="apartment"
             name="apartment"
             type="text"
-            value={
-              form.deliveryAddress.apartment
-            }
-            onChange={(event) =>
-              updateAddress(
-                "apartment",
-                event.target.value
-              )
-            }
+            value={form.deliveryAddress.apartment}
+            onChange={(event) => updateAddress("apartment", event.target.value)}
           />
         </div>
 
         <div>
-          <label htmlFor="references">
-            Referencias
-          </label>
+          <label htmlFor="references">Referencias</label>
 
           <textarea
             id="references"
             name="references"
-            value={
-              form.deliveryAddress
-                .references
-            }
+            value={form.deliveryAddress.references}
             onChange={(event) =>
-              updateAddress(
-                "references",
-                event.target.value
-              )
+              updateAddress("references", event.target.value)
             }
           />
         </div>
       </fieldset>
 
+      {/* ==========================================
+          CONSTRUCTOR DE DIRECCIÓN
+          ========================================== */}
+
+      {isAddressBuilderOpen && (
+        <AddressBuilder
+          initialAddress={hasAddress ? form.deliveryAddress : undefined}
+          onSave={handleAddressSave}
+          onCancel={handleAddressCancel}
+        />
+      )}
+
+      {/* ==========================================
+          MÉTODO DE PAGO
+          ========================================== */}
+
       <fieldset>
-        <legend>
-          Método de pago
-        </legend>
+        <legend>Método de pago</legend>
 
         <label>
           <input
             type="radio"
             name="paymentMethod"
             value="cash"
-            checked={
-              form.paymentMethod === "cash"
-            }
-            onChange={() =>
-              updatePaymentMethod("cash")
-            }
+            checked={form.paymentMethod === "cash"}
+            onChange={() => updatePaymentMethod("cash")}
           />
-
           Efectivo
         </label>
 
@@ -265,58 +388,34 @@ export function CheckoutForm({
           <input
             type="radio"
             name="paymentMethod"
-            value="card"
-            checked={
-              form.paymentMethod === "card"
-            }
-            onChange={() =>
-              updatePaymentMethod("card")
-            }
-          />
-
-          Tarjeta
-        </label>
-
-        <label>
-          <input
-            type="radio"
-            name="paymentMethod"
             value="transfer"
-            checked={
-              form.paymentMethod ===
-              "transfer"
-            }
-            onChange={() =>
-              updatePaymentMethod(
-                "transfer"
-              )
-            }
+            checked={form.paymentMethod === "transfer"}
+            onChange={() => updatePaymentMethod("transfer")}
           />
-
           Transferencia
         </label>
       </fieldset>
 
+      {/* ==========================================
+          OBSERVACIONES
+          ========================================== */}
+
       <fieldset>
-        <legend>
-          Observaciones
-        </legend>
+        <legend>Observaciones</legend>
 
         <textarea
           id="observations"
           name="observations"
           value={form.observations}
-          onChange={(event) =>
-            updateObservations(
-              event.target.value
-            )
-          }
+          onChange={(event) => updateObservations(event.target.value)}
         />
       </fieldset>
 
-      <button type="submit">
-        Confirmar pedido
-      </button>
+      {/* ==========================================
+          SUBMIT
+          ========================================== */}
+
+      <button type="submit">Confirmar pedido</button>
     </form>
   );
 }

@@ -2,8 +2,29 @@ import type { CartItemData } from "@/features/cart";
 
 export type PaymentMethod =
   | "cash"
-  | "card"
   | "transfer";
+
+export type StreetType =
+  | "Calle"
+  | "Carrera"
+  | "Diagonal"
+  | "Transversal";
+
+export type StreetLetter =
+  | ""
+  | "A"
+  | "B"
+  | "C"
+  | "D"
+  | "E"
+  | "F"
+  | "G"
+  | "H"
+  | "I"
+  | "J"
+  | "K"
+  | "AA"
+  | "BB";
 
 export interface CustomerData {
   name: string;
@@ -11,16 +32,34 @@ export interface CustomerData {
 }
 
 export interface DeliveryAddress {
-  address: string;
+  streetType: StreetType;
+
+  streetNumber: number;
+
+  streetLetter: StreetLetter;
+
+  isSouth: boolean;
+
+  numberAfterHash: number;
+
+  numberAfterHashLetter: StreetLetter;
+
+  finalNumber: number;
+
   tower: string;
+
   apartment: string;
+
   references: string;
 }
 
 export interface CheckoutFormData {
   customer: CustomerData;
+
   deliveryAddress: DeliveryAddress;
+
   paymentMethod: PaymentMethod;
+
   observations: string;
 }
 
