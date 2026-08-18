@@ -8,6 +8,8 @@ import type {
   StreetType,
 } from "../types/checkout.types";
 
+import styles from "../../../styles/index.module.scss";
+
 interface AddressBuilderProps {
   initialAddress?: DeliveryAddress;
 
@@ -49,23 +51,14 @@ const NUMBERS = Array.from(
 
 const defaultAddress: DeliveryAddress = {
   streetType: "Calle",
-
   streetNumber: 1,
-
   streetLetter: "",
-
   isSouth: false,
-
   numberAfterHash: 1,
-
   numberAfterHashLetter: "",
-
   finalNumber: 1,
-
   tower: "",
-
   apartment: "",
-
   references: "",
 };
 
@@ -87,7 +80,6 @@ export function AddressBuilder({
   ) => {
     setAddress((current) => ({
       ...current,
-
       [field]: value,
     }));
   };
@@ -100,12 +92,16 @@ export function AddressBuilder({
     address.streetType === "Calle";
 
   return (
-    <fieldset>
+    <fieldset
+      className={styles.addressBuilder}
+    >
       <legend>
         Construir dirección
       </legend>
 
-      {/* Tipo de vía */}
+      {/* ======================================================
+          TIPO DE VÍA
+          ====================================================== */}
 
       <div>
         <label htmlFor="streetType">
@@ -118,7 +114,8 @@ export function AddressBuilder({
           onChange={(event) =>
             updateAddress(
               "streetType",
-              event.target.value as StreetType
+              event.target
+                .value as StreetType
             )
           }
           required
@@ -134,7 +131,9 @@ export function AddressBuilder({
         </select>
       </div>
 
-      {/* Número principal */}
+      {/* ======================================================
+          NÚMERO PRINCIPAL
+          ====================================================== */}
 
       <div>
         <label htmlFor="streetNumber">
@@ -163,7 +162,9 @@ export function AddressBuilder({
         </select>
       </div>
 
-      {/* Letra principal */}
+      {/* ======================================================
+          LETRA PRINCIPAL
+          ====================================================== */}
 
       <div>
         <label htmlFor="streetLetter">
@@ -176,7 +177,8 @@ export function AddressBuilder({
           onChange={(event) =>
             updateAddress(
               "streetLetter",
-              event.target.value as StreetLetter
+              event.target
+                .value as StreetLetter
             )
           }
         >
@@ -191,7 +193,9 @@ export function AddressBuilder({
         </select>
       </div>
 
-      {/* Sur */}
+      {/* ======================================================
+          SUR
+          ====================================================== */}
 
       {canUseSouth && (
         <div>
@@ -212,7 +216,9 @@ export function AddressBuilder({
         </div>
       )}
 
-      {/* Número después de # */}
+      {/* ======================================================
+          NÚMERO DESPUÉS DE #
+          ====================================================== */}
 
       <div>
         <label htmlFor="numberAfterHash">
@@ -243,7 +249,9 @@ export function AddressBuilder({
         </select>
       </div>
 
-      {/* Letra después de # */}
+      {/* ======================================================
+          LETRA DESPUÉS DE #
+          ====================================================== */}
 
       <div>
         <label htmlFor="numberAfterHashLetter">
@@ -258,7 +266,8 @@ export function AddressBuilder({
           onChange={(event) =>
             updateAddress(
               "numberAfterHashLetter",
-              event.target.value as StreetLetter
+              event.target
+                .value as StreetLetter
             )
           }
         >
@@ -273,7 +282,9 @@ export function AddressBuilder({
         </select>
       </div>
 
-      {/* Número final */}
+      {/* ======================================================
+          NÚMERO FINAL
+          ====================================================== */}
 
       <div>
         <label htmlFor="finalNumber">
@@ -302,9 +313,11 @@ export function AddressBuilder({
         </select>
       </div>
 
-      {/* Acciones */}
+      {/* ======================================================
+          ACCIONES
+          ====================================================== */}
 
-      <div>
+      <div className={styles.addressActions}>
         <button
           type="button"
           onClick={onCancel}

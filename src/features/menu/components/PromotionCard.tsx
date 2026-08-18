@@ -4,9 +4,13 @@ import type {
   Promotion
 } from "@/features/menu";
 
+import styles from "../../../styles/index.module.scss";
+
 interface PromotionCardProps {
   promotion: Promotion;
-  onAdd: (promotionId: string) => void;
+  onAdd: (
+    promotionId: string
+  ) => void;
 }
 
 export function PromotionCard({
@@ -14,7 +18,11 @@ export function PromotionCard({
   onAdd
 }: PromotionCardProps) {
   return (
-    <article>
+    <article
+      className={
+        styles.promotionCard
+      }
+    >
       {promotion.image && (
         <img
           src={promotion.image}
@@ -24,17 +32,28 @@ export function PromotionCard({
         />
       )}
 
-      <h3>{promotion.name}</h3>
+      <h3>
+        {promotion.name}
+      </h3>
 
-      <p>{promotion.description}</p>
+      <p>
+        {promotion.description}
+      </p>
 
       <strong>
-        ${promotion.price.toLocaleString("es-CO")}
+        $
+        {promotion.price.toLocaleString(
+          "es-CO"
+        )}
       </strong>
 
       <button
         type="button"
-        onClick={() => onAdd(promotion.id)}
+        onClick={() =>
+          onAdd(
+            promotion.id
+          )
+        }
       >
         Agregar promoción
       </button>

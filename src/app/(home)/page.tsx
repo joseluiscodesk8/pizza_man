@@ -2,7 +2,7 @@
 
 export default function Home() {
   return (
-   <div>skate</div>
+   <h1>Patinando Todos Los Marditos Dias</h1>
   );
 
 }

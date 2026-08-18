@@ -9,12 +9,18 @@ export function CartIndicator() {
     (state) => state.getTotalItems()
   );
 
+  const hasHydrated = useCartStore(
+    (state) => state.hasHydrated
+  );
+
   return (
     <Link href="/cart">
       🛒 Carrito
-      {totalItems > 0 && (
-        <> ({totalItems})</>
-      )}
+
+      {hasHydrated &&
+        totalItems > 0 && (
+          <> ({totalItems})</>
+        )}
     </Link>
   );
 }

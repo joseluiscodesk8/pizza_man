@@ -1,5 +1,7 @@
 "use client";
 
+import styles from "../../../styles/index.module.scss";
+
 interface CartSummaryProps {
   totalItems: number;
   subtotal: number;
@@ -10,7 +12,7 @@ export function CartSummary({
   subtotal
 }: CartSummaryProps) {
   return (
-    <section>
+    <section className={styles.summary}>
       <h2>Resumen del pedido</h2>
 
       <p>

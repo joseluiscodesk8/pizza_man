@@ -2,10 +2,12 @@ import Link from "next/link";
 
 import { CartIndicator } from "@/features/cart";
 
+import styles from "../../styles/index.module.scss";
+
 export function Header() {
   return (
-    <header>
-      <nav>
+    <header className={styles.header}>
+      <nav className={styles.nav}>
         <Link href="/menu">
           🍕 Pizzería
         </Link>

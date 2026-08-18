@@ -1,0 +1,752 @@
+// ============================================================
+// VARIABLES
+// ============================================================
+
+// ------------------------------------------------------------
+// COLORES PRINCIPALES
+// ------------------------------------------------------------
+
+$color-background: #f8f8f8;
+$color-surface: #ffffff;
+
+$color-primary: #111111;
+$color-primary-hover: #333333;
+
+$color-border: #ffea00;
+$color-border-light: #aac50e;
+
+$color-text: #111111;
+$color-text-muted: #666666;
+
+$color-background-light: #f1f1f1;
+$color-background-soft: #f7f7f7;
+
+$color-success: #16803c;
+
+// ------------------------------------------------------------
+// SOMBRAS
+// ------------------------------------------------------------
+
+$shadow-card: 0 2px 8px rgba(0, 0, 0, 0.08);
+
+// ------------------------------------------------------------
+// BREAKPOINTS
+// ------------------------------------------------------------
+
+$breakpoint-mobile: 599px;
+$breakpoint-tablet: 600px;
+$breakpoint-desktop: 1024px;
+
+
+// ============================================================
+// MENU
+// ============================================================
+
+.menu {
+  width: 100%;
+  min-height: 100vh;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  padding: 2rem 1rem;
+
+  background-color: $color-background;
+
+  // ----------------------------------------------------------
+  // TÍTULO PRINCIPAL
+  // ----------------------------------------------------------
+
+  h1 {
+    margin: 0 0 1rem;
+
+    color: $color-text;
+
+    font-size: 2rem;
+    text-align: center;
+  }
+
+  // ----------------------------------------------------------
+  // LINK CARRITO
+  // ----------------------------------------------------------
+
+  > a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 2rem;
+    padding: 0.75rem 1rem;
+
+    border-radius: 0.5rem;
+
+    background-color: $color-primary;
+    color: $color-surface;
+
+    font-size: 0.95rem;
+    font-weight: 600;
+
+    text-decoration: none;
+
+    transition:
+      background-color 0.2s ease,
+      transform 0.2s ease;
+
+    &:hover {
+      background-color: $color-primary-hover;
+    }
+
+    &:active {
+      transform: scale(0.98);
+    }
+  }
+
+  // ==========================================================
+  // SECCIONES
+  // ==========================================================
+
+  .section {
+    width: 100%;
+    max-width: 1200px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    margin-bottom: 3rem;
+
+    // --------------------------------------------------------
+    // TÍTULO DE SECCIÓN
+    // --------------------------------------------------------
+
+    h2 {
+      margin: 0 0 1.5rem;
+
+      color: $color-text;
+
+      font-size: 1.5rem;
+      text-align: center;
+    }
+
+    // --------------------------------------------------------
+    // GRID DE PRODUCTOS
+    // --------------------------------------------------------
+
+    .products {
+      width: 100%;
+
+      display: grid;
+
+      grid-template-columns:
+        repeat(
+          auto-fit,
+          minmax(260px, 1fr)
+        );
+
+      gap: 1.5rem;
+    }
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  // ==========================================================
+  // RESPONSIVE - MOBILE
+  // ==========================================================
+
+  @media (max-width: $breakpoint-mobile) {
+    padding: 1.5rem 1rem;
+
+    h1 {
+      font-size: 1.75rem;
+    }
+
+    .section {
+      margin-bottom: 2.5rem;
+
+      h2 {
+        font-size: 1.35rem;
+      }
+
+      .products {
+        grid-template-columns: 1fr;
+
+        gap: 1rem;
+      }
+    }
+  }
+
+  // ==========================================================
+  // RESPONSIVE - TABLET
+  // ==========================================================
+
+  @media (
+    min-width: $breakpoint-tablet
+  ) and (
+    max-width: 1023px
+  ) {
+    padding: 2.5rem 1.5rem;
+
+    .section {
+      .products {
+        grid-template-columns:
+          repeat(
+            2,
+            minmax(0, 1fr)
+          );
+
+        gap: 1.25rem;
+      }
+    }
+  }
+
+  // ==========================================================
+  // RESPONSIVE - DESKTOP
+  // ==========================================================
+
+  @media (min-width: $breakpoint-desktop) {
+    padding: 3rem 2rem;
+
+    h1 {
+      font-size: 2.5rem;
+    }
+
+    .section {
+      h2 {
+        font-size: 1.75rem;
+      }
+
+      .products {
+        gap: 2rem;
+      }
+    }
+  }
+}
+
+
+// ============================================================
+// PIZZA CARD
+// ============================================================
+
+.pizzaCard {
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  padding: 1.25rem;
+
+  border: 1px solid $color-border;
+  border-radius: 1rem;
+
+  background-color: $color-surface;
+
+  box-shadow: $shadow-card;
+
+  // ----------------------------------------------------------
+  // IMAGEN
+  // ----------------------------------------------------------
+
+  img {
+    width: 100%;
+    height: 200px;
+
+    object-fit: cover;
+
+    border-radius: 0.75rem;
+
+    margin-bottom: 1rem;
+  }
+
+  // ----------------------------------------------------------
+  // NOMBRE
+  // ----------------------------------------------------------
+
+  h3 {
+    width: 100%;
+
+    margin: 0 0 0.5rem;
+
+    color: $color-text;
+
+    font-size: 1.25rem;
+    text-align: center;
+  }
+
+  // ----------------------------------------------------------
+  // DESCRIPCIÓN
+  // ----------------------------------------------------------
+
+  > p {
+    margin: 0 0 1rem;
+
+    color: $color-text-muted;
+
+    font-size: 0.9rem;
+    line-height: 1.5;
+
+    text-align: center;
+  }
+
+  // ----------------------------------------------------------
+  // PRECIO
+  // ----------------------------------------------------------
+
+  > strong {
+    margin: 1rem 0;
+
+    color: $color-text;
+
+    font-size: 1.25rem;
+  }
+
+  // ----------------------------------------------------------
+  // BOTÓN AGREGAR
+  // ----------------------------------------------------------
+
+  > button {
+    width: 100%;
+
+    padding: 0.8rem 1rem;
+
+    border: none;
+    border-radius: 0.5rem;
+
+    background-color: $color-primary;
+    color: $color-surface;
+
+    font-size: 0.95rem;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+      background-color 0.2s ease,
+      transform 0.2s ease;
+
+    &:hover {
+      background-color: $color-primary-hover;
+    }
+
+    &:active {
+      transform: scale(0.98);
+    }
+  }
+
+  // ----------------------------------------------------------
+  // MENSAJE PRODUCTO AGREGADO
+  // ----------------------------------------------------------
+
+  > p:last-child {
+    margin: 0.75rem 0 0;
+
+    color: $color-success;
+
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  // ----------------------------------------------------------
+  // RESPONSIVE MOBILE
+  // ----------------------------------------------------------
+
+  @media (max-width: $breakpoint-mobile) {
+    padding: 1rem;
+
+    img {
+      height: 180px;
+    }
+  }
+}
+
+
+// ============================================================
+// INGREDIENT SELECTOR
+// ============================================================
+
+.ingredientSelector {
+  width: 100%;
+
+  margin-bottom: 1rem;
+
+  // ----------------------------------------------------------
+  // TÍTULO
+  // ----------------------------------------------------------
+
+  h4 {
+    margin: 0 0 0.5rem;
+
+    color: $color-text;
+
+    font-size: 0.95rem;
+  }
+
+  // ----------------------------------------------------------
+  // LISTA DE INGREDIENTES
+  // ----------------------------------------------------------
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+
+    gap: 0.4rem;
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+  }
+
+  // ----------------------------------------------------------
+  // INGREDIENTE
+  // ----------------------------------------------------------
+
+  li {
+    padding: 0.35rem 0.6rem;
+
+    border-radius: 999px;
+
+    background-color: $color-background-light;
+
+    color: $color-text;
+
+    font-size: 0.8rem;
+  }
+}
+
+
+// ============================================================
+// SIZE SELECTOR
+// ============================================================
+
+.sizeSelector {
+  width: 100%;
+
+  margin-bottom: 1rem;
+
+  // ----------------------------------------------------------
+  // TÍTULO
+  // ----------------------------------------------------------
+
+  h4 {
+    margin: 0 0 0.5rem;
+
+    color: $color-text;
+
+    font-size: 0.95rem;
+  }
+
+  // ----------------------------------------------------------
+  // CONTENEDOR DE TAMAÑOS
+  // ----------------------------------------------------------
+
+  > div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+
+    gap: 0.5rem;
+  }
+
+  // ----------------------------------------------------------
+  // BOTONES DE TAMAÑO
+  // ----------------------------------------------------------
+
+  button {
+    flex: 1 1 auto;
+
+    min-width: 80px;
+
+    padding: 0.6rem 0.75rem;
+
+    border: 1px solid $color-border-light;
+    border-radius: 0.5rem;
+
+    background-color: $color-surface;
+    color: $color-text;
+
+    font-size: 0.85rem;
+
+    cursor: pointer;
+
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      color 0.2s ease;
+
+    &:hover {
+      border-color: $color-primary;
+    }
+
+    &[aria-pressed="true"] {
+      border-color: $color-primary;
+
+      background-color: $color-primary;
+      color: $color-surface;
+    }
+  }
+}
+
+
+// ============================================================
+// ADDITION SELECTOR
+// ============================================================
+
+.additionSelector {
+  width: 100%;
+
+  margin-bottom: 1rem;
+
+  // ----------------------------------------------------------
+  // TÍTULO
+  // ----------------------------------------------------------
+
+  h4 {
+    margin: 0 0 0.5rem;
+
+    color: $color-text;
+
+    font-size: 0.95rem;
+  }
+
+  // ----------------------------------------------------------
+  // LISTA DE ADICIONES
+  // ----------------------------------------------------------
+
+  > div {
+    display: flex;
+    flex-direction: column;
+
+    gap: 0.5rem;
+  }
+
+  // ----------------------------------------------------------
+  // ADICIÓN
+  // ----------------------------------------------------------
+
+  label {
+    display: flex;
+    align-items: center;
+
+    gap: 0.5rem;
+
+    padding: 0.5rem;
+
+    border-radius: 0.5rem;
+
+    background-color: $color-background-soft;
+
+    color: $color-text;
+
+    font-size: 0.85rem;
+
+    cursor: pointer;
+
+    input {
+      margin: 0;
+
+      cursor: pointer;
+    }
+  }
+}
+
+
+// ============================================================
+// DRINK CARD
+// ============================================================
+
+.drinkCard {
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  padding: 1.25rem;
+
+  border: 1px solid $color-border;
+  border-radius: 1rem;
+
+  background-color: $color-surface;
+
+  box-shadow: $shadow-card;
+
+  // ----------------------------------------------------------
+  // IMAGEN
+  // ----------------------------------------------------------
+
+  img {
+    width: 100%;
+    height: 150px;
+
+    object-fit: contain;
+
+    margin-bottom: 1rem;
+  }
+
+  // ----------------------------------------------------------
+  // NOMBRE
+  // ----------------------------------------------------------
+
+  h3 {
+    margin: 0 0 0.5rem;
+
+    color: $color-text;
+
+    text-align: center;
+  }
+
+  // ----------------------------------------------------------
+  // DESCRIPCIÓN
+  // ----------------------------------------------------------
+
+  p {
+    margin: 0 0 1rem;
+
+    color: $color-text-muted;
+
+    font-size: 0.9rem;
+
+    text-align: center;
+  }
+
+  // ----------------------------------------------------------
+  // PRECIO
+  // ----------------------------------------------------------
+
+  strong {
+    margin-bottom: 1rem;
+
+    color: $color-text;
+
+    font-size: 1.1rem;
+  }
+
+  // ----------------------------------------------------------
+  // BOTÓN
+  // ----------------------------------------------------------
+
+  button {
+    width: 100%;
+
+    padding: 0.75rem 1rem;
+
+    border: none;
+    border-radius: 0.5rem;
+
+    background-color: $color-primary;
+    color: $color-surface;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    &:hover {
+      background-color: $color-primary-hover;
+    }
+  }
+}
+
+
+// ============================================================
+// PROMOTION CARD
+// ============================================================
+
+.promotionCard {
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  padding: 1.25rem;
+
+  border: 1px solid $color-border;
+  border-radius: 1rem;
+
+  background-color: $color-surface;
+
+  box-shadow: $shadow-card;
+
+  // ----------------------------------------------------------
+  // IMAGEN
+  // ----------------------------------------------------------
+
+  img {
+    width: 100%;
+    height: 200px;
+
+    object-fit: cover;
+
+    border-radius: 0.75rem;
+
+    margin-bottom: 1rem;
+  }
+
+  // ----------------------------------------------------------
+  // NOMBRE
+  // ----------------------------------------------------------
+
+  h3 {
+    margin: 0 0 0.5rem;
+
+    color: $color-text;
+
+    text-align: center;
+  }
+
+  // ----------------------------------------------------------
+  // DESCRIPCIÓN
+  // ----------------------------------------------------------
+
+  p {
+    margin: 0 0 1rem;
+
+    color: $color-text-muted;
+
+    font-size: 0.9rem;
+    line-height: 1.5;
+
+    text-align: center;
+  }
+
+  // ----------------------------------------------------------
+  // PRECIO
+  // ----------------------------------------------------------
+
+  strong {
+    margin-bottom: 1rem;
+
+    color: $color-text;
+
+    font-size: 1.1rem;
+  }
+
+  // ----------------------------------------------------------
+  // BOTÓN
+  // ----------------------------------------------------------
+
+  button {
+    width: 100%;
+
+    padding: 0.75rem 1rem;
+
+    border: none;
+    border-radius: 0.5rem;
+
+    background-color: $color-primary;
+    color: $color-surface;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    &:hover {
+      background-color: $color-primary-hover;
+    }
+  }
+}

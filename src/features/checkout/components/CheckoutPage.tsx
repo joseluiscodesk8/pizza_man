@@ -6,6 +6,8 @@ import { useRouter } from "next/navigation";
 import { useCartStore } from "@/features/cart";
 import { WhatsAppButton } from "@/features/whatsapp";
 
+import styles from "../../../styles/index.module.scss";
+
 import { CheckoutForm } from "./CheckoutForm";
 import { OrderSummary } from "./OrderSummary";
 
@@ -48,67 +50,83 @@ export function CheckoutPage() {
     setOrder(newOrder);
   };
 
+  // ==========================================================
+  // CARRITO VACÍO
+  // ==========================================================
+
   if (items.length === 0 && !order) {
     return (
-      <main>
+      <main className={styles.checkout}>
         <h1>Checkout</h1>
 
-        <p>
-          No tienes productos en el carrito.
-        </p>
+        <div className={styles.emptyCheckout}>
+          <p>
+            No tienes productos en el carrito.
+          </p>
 
-        <button
-          type="button"
-          onClick={() =>
-            router.push("/menu")
-          }
-        >
-          Volver al menú
-        </button>
+          <button
+            type="button"
+            onClick={() =>
+              router.push("/menu")
+            }
+          >
+            Volver al menú
+          </button>
+        </div>
       </main>
     );
   }
+
+  // ==========================================================
+  // PEDIDO CREADO
+  // ==========================================================
 
   if (order) {
     return (
-      <main>
+      <main className={styles.checkout}>
         <h1>Pedido creado</h1>
 
-        <p>
-          Tu pedido está listo para
-          enviarse por WhatsApp.
-        </p>
+        <section className={styles.orderCreated}>
+          <p>
+            Tu pedido está listo para
+            enviarse por WhatsApp.
+          </p>
 
-        <p>
-          Total:{" "}
-          {order.total.toLocaleString(
-            "es-CO",
-            {
-              style: "currency",
-              currency: "COP",
-              maximumFractionDigits: 0,
+          <p>
+            Total:{" "}
+            {order.total.toLocaleString(
+              "es-CO",
+              {
+                style: "currency",
+                currency: "COP",
+                maximumFractionDigits: 0,
+              }
+            )}
+          </p>
+
+          <WhatsAppButton
+            order={order}
+          />
+
+          <button
+            type="button"
+            onClick={() =>
+              router.push("/menu")
             }
-          )}
-        </p>
-
-        <WhatsAppButton
-          order={order}
-        />
-
-        <button
-          type="button"
-          onClick={() =>
-            router.push("/menu")
-          }
-        >
-          Volver al menú
-        </button>
+          >
+            Volver al menú
+          </button>
+        </section>
       </main>
     );
   }
 
+  // ==========================================================
+  // CHECKOUT
+  // ==========================================================
+
   return (
-    <main>
+    <main className={styles.checkout}>
       <h1>Finalizar pedido</h1>
 
       <OrderSummary
@@ -117,6 +135,7 @@ export function CheckoutPage() {
       />
 
       <button
+        className={styles.backButton}
         type="button"
         onClick={() =>
           router.push("/cart")

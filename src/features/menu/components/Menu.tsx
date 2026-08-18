@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 
+import styles from "../../../styles/index.module.scss";
+
 import type {
   Addition,
   Drink,
@@ -40,72 +42,74 @@ export function Menu({
     (state) => state.addPromotion
   );
 
-const handleAddPizza = (item: {
-  pizzaId: string;
-  sizeId: string;
-  additionIds: string[];
-  quantity: number;
-}) => {
-  const pizza = pizzas.find(
-    (pizza) => pizza.id === item.pizzaId
-  );
+  const handleAddPizza = (item: {
+    pizzaId: string;
+    sizeId: string;
+    additionIds: string[];
+    quantity: number;
+  }) => {
+    const pizza = pizzas.find(
+      (pizza) => pizza.id === item.pizzaId
+    );
 
-  if (!pizza) {
-    return;
-  }
+    if (!pizza) {
+      return;
+    }
 
-  const price = pizza.prices.find(
-    (price) => price.sizeId === item.sizeId
-  );
+    const price = pizza.prices.find(
+      (price) => price.sizeId === item.sizeId
+    );
 
-  if (!price) {
-    return;
-  }
+    if (!price) {
+      return;
+    }
 
-  const size = pizza.sizes.find(
-    (size) => size.id === item.sizeId
-  );
+    const size = pizza.sizes.find(
+      (size) => size.id === item.sizeId
+    );
 
-  if (!size) {
-    return;
-  }
+    if (!size) {
+      return;
+    }
 
-  const selectedAdditions =
-    item.additionIds
-      .map((additionId) =>
-        additions.find(
-          (addition) =>
-            addition.id === additionId
+    const selectedAdditions =
+      item.additionIds
+        .map((additionId) =>
+          additions.find(
+            (addition) =>
+              addition.id === additionId
+          )
         )
-      )
-      .filter(
-        (
-          addition
-        ): addition is Addition =>
-          addition !== undefined
-      )
-      .map((addition) => ({
-        id: addition.id,
-        name: addition.name,
-        price: addition.price
-      }));
+        .filter(
+          (
+            addition
+          ): addition is Addition =>
+            addition !== undefined
+        )
+        .map((addition) => ({
+          id: addition.id,
+          name: addition.name,
+          price: addition.price
+        }));
 
-  addPizza({
-    productId: pizza.id,
-    productName: pizza.name,
+    addPizza({
+      productId: pizza.id,
+      productName: pizza.name,
 
-    sizeId: size.id,
-    sizeName: size.name,
+      sizeId: size.id,
+      sizeName: size.name,
 
-    unitPrice: price.price,
+      unitPrice: price.price,
 
-    additions: selectedAdditions,
+      additions: selectedAdditions,
 
-    quantity: item.quantity
-  });
-};
+      quantity: item.quantity
+    });
+  };
 
-  const handleAddDrink = (drinkId: string) => {
+  const handleAddDrink = (
+    drinkId: string
+  ) => {
     const drink = drinks.find(
       (item) => item.id === drinkId
     );
@@ -140,17 +144,21 @@ const handleAddPizza = (item: {
   };
 
   return (
-    <main>
-      <section>
-        <h1>Menú</h1>
+    <main className={styles.menu}>
+      <h1>Menú</h1>
 
-        <Link href="/cart">
+      <Link href="/cart">
         🛒 Ver carrito
       </Link>
 
+      {/* =====================================================
+          PIZZAS
+          ===================================================== */}
+
+      <section className={styles.section}>
         <h2>Pizzas</h2>
 
-        <div>
+        <div className={styles.products}>
           {pizzas.map((pizza) => (
             <PizzaCard
               key={pizza.id}
@@ -162,10 +170,14 @@ const handleAddPizza = (item: {
         </div>
       </section>
 
-      <section>
+      {/* =====================================================
+          BEBIDAS
+          ===================================================== */}
+
+      <section className={styles.section}>
         <h2>Bebidas</h2>
 
-        <div>
+        <div className={styles.products}>
           {drinks.map((drink) => (
             <DrinkCard
               key={drink.id}
@@ -176,10 +188,14 @@ const handleAddPizza = (item: {
         </div>
       </section>
 
-      <section>
+      {/* =====================================================
+          PROMOCIONES
+          ===================================================== */}
+
+      <section className={styles.section}>
         <h2>Promociones</h2>
 
-        <div>
+        <div className={styles.products}>
           {promotions.map((promotion) => (
             <PromotionCard
               key={promotion.id}

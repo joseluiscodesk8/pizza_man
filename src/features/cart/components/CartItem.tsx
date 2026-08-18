@@ -2,6 +2,8 @@
 
 import type { CartItemData } from "@/features/cart";
 
+import styles from "../../../styles/index.module.scss";
+
 interface CartItemProps {
   item: CartItemData;
 
@@ -30,7 +32,7 @@ export function CartItem({
     unitTotal * item.quantity;
 
   return (
-    <article>
+    <article className={styles.cartItem}>
       <h3>{item.productName}</h3>
 
       {item.sizeName && (
@@ -56,7 +58,7 @@ export function CartItem({
         {unitTotal.toLocaleString("es-CO")}
       </p>
 
-      <div>
+      <div className={styles.quantity}>
         <button
           type="button"
           onClick={() =>

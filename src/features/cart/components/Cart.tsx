@@ -4,48 +4,69 @@ import { useRouter } from "next/navigation";
 
 import { useCartStore } from "@/features/cart";
 
+import styles from "../../../styles/index.module.scss";
+
 import { CartItem } from "./CartItem";
 import { CartSummary } from "./CartSummary";
 
 export function Cart() {
   const router = useRouter();
 
-  const items = useCartStore((state) => state.items);
+  const items = useCartStore(
+    (state) => state.items
+  );
 
-  const increaseQuantity = useCartStore((state) => state.increaseQuantity);
+  const increaseQuantity = useCartStore(
+    (state) => state.increaseQuantity
+  );
 
-  const decreaseQuantity = useCartStore((state) => state.decreaseQuantity);
+  const decreaseQuantity = useCartStore(
+    (state) => state.decreaseQuantity
+  );
 
-  const removeItem = useCartStore((state) => state.removeItem);
+  const removeItem = useCartStore(
+    (state) => state.removeItem
+  );
 
-  const clearCart = useCartStore((state) => state.clearCart);
+  const clearCart = useCartStore(
+    (state) => state.clearCart
+  );
 
-  const getSubtotal = useCartStore((state) => state.getSubtotal);
+  const getSubtotal = useCartStore(
+    (state) => state.getSubtotal
+  );
 
-  const getTotalItems = useCartStore((state) => state.getTotalItems);
+  const getTotalItems = useCartStore(
+    (state) => state.getTotalItems
+  );
 
   const subtotal = getSubtotal();
   const totalItems = getTotalItems();
 
   if (items.length === 0) {
     return (
-      <main>
+      <main className={styles.cart}>
         <h1>Carrito</h1>
 
-        <p>Tu carrito está vacío.</p>
+        <div className={styles.emptyCart}>
+          <p>Tu carrito está vacío.</p>
 
-        <button type="button" onClick={() => router.push("/menu")}>
-          Ir al menú
-        </button>
+          <button
+            type="button"
+            onClick={() => router.push("/menu")}
+          >
+            Ir al menú
+          </button>
+        </div>
       </main>
     );
   }
 
   return (
-    <main>
+    <main className={styles.cart}>
       <h1>Carrito</h1>
 
-      <section>
+      <section className={styles.items}>
         {items.map((item) => (
           <CartItem
             key={item.id}
@@ -57,19 +78,35 @@ export function Cart() {
         ))}
       </section>
 
-      <CartSummary totalItems={totalItems} subtotal={subtotal} />
+      <CartSummary
+        totalItems={totalItems}
+        subtotal={subtotal}
+      />
 
-      <button type="button" onClick={() => router.push("/menu")}>
-        Seguir comprando
-      </button>
+      <div className={styles.actions}>
+        <button
+          type="button"
+          onClick={() => router.push("/menu")}
+        >
+          Seguir comprando
+        </button>
 
-      <button type="button" onClick={clearCart}>
-        Vaciar carrito
-      </button>
+        <button
+          type="button"
+          onClick={clearCart}
+        >
+          Vaciar carrito
+        </button>
 
-      <button type="button" onClick={() => router.push("/checkout")}>
-        Continuar al checkout
-      </button>
+        <button
+          type="button"
+          onClick={() =>
+            router.push("/checkout")
+          }
+        >
+          Continuar al checkout
+        </button>
+      </div>
     </main>
   );
 }

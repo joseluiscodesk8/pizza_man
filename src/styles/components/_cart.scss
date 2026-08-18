@@ -1,0 +1,612 @@
+// ============================================================
+// VARIABLES
+// ============================================================
+
+// ------------------------------------------------------------
+// COLORES
+// ------------------------------------------------------------
+
+$color-background: #f8f8f8;
+$color-surface: #ffffff;
+
+$color-primary: #111111;
+$color-primary-hover: #333333;
+
+$color-border: #dddddd;
+$color-border-light: #cccccc;
+
+$color-text: #111111;
+$color-text-muted: #666666;
+
+$color-background-light: #f1f1f1;
+$color-background-soft: #f7f7f7;
+
+$color-success: #16803c;
+$color-danger: #c62828;
+$color-danger-hover: #a61b1b;
+
+// ------------------------------------------------------------
+// SOMBRAS
+// ------------------------------------------------------------
+
+$shadow-card:
+  0 2px 8px rgba(0, 0, 0, 0.08);
+
+// ------------------------------------------------------------
+// BREAKPOINTS
+// ------------------------------------------------------------
+
+$breakpoint-mobile: 599px;
+$breakpoint-tablet: 600px;
+$breakpoint-desktop: 1024px;
+
+
+// ============================================================
+// CART
+// ============================================================
+
+.cart {
+  width: 100%;
+  min-height: 100vh;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  padding: 2rem 1rem;
+
+  background-color: $color-background;
+
+  // ----------------------------------------------------------
+  // TÍTULO
+  // ----------------------------------------------------------
+
+  h1 {
+    margin: 0 0 2rem;
+
+    color: $color-text;
+
+    font-size: 2rem;
+    text-align: center;
+  }
+
+  // ==========================================================
+  // CARRITO VACÍO
+  // ==========================================================
+
+  .emptyCart {
+    width: 100%;
+    max-width: 500px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 2rem;
+
+    border: 1px solid $color-border;
+    border-radius: 1rem;
+
+    background-color: $color-surface;
+
+    box-shadow: $shadow-card;
+
+    // --------------------------------------------------------
+    // MENSAJE
+    // --------------------------------------------------------
+
+    p {
+      margin: 0 0 1.5rem;
+
+      color: $color-text-muted;
+
+      font-size: 1rem;
+      text-align: center;
+    }
+
+    // --------------------------------------------------------
+    // BOTÓN
+    // --------------------------------------------------------
+
+    button {
+      width: 100%;
+      max-width: 300px;
+
+      padding: 0.8rem 1rem;
+
+      border: none;
+      border-radius: 0.5rem;
+
+      background-color: $color-primary;
+      color: $color-surface;
+
+      font-size: 0.95rem;
+      font-weight: 600;
+
+      cursor: pointer;
+
+      transition:
+        background-color 0.2s ease,
+        transform 0.2s ease;
+
+      &:hover {
+        background-color: $color-primary-hover;
+      }
+
+      &:active {
+        transform: scale(0.98);
+      }
+    }
+  }
+
+  // ==========================================================
+  // LISTA DE ITEMS
+  // ==========================================================
+
+  .items {
+    width: 100%;
+    max-width: 900px;
+
+    display: grid;
+
+    grid-template-columns:
+      repeat(
+        auto-fit,
+        minmax(280px, 1fr)
+      );
+
+    gap: 1.5rem;
+
+    margin-bottom: 2rem;
+  }
+
+  // ==========================================================
+  // ACCIONES
+  // ==========================================================
+
+  .actions {
+    width: 100%;
+    max-width: 900px;
+
+    display: flex;
+    justify-content: center;
+
+    gap: 1rem;
+
+    margin-top: 1.5rem;
+
+    // --------------------------------------------------------
+    // BOTONES
+    // --------------------------------------------------------
+
+    button {
+      flex: 1 1 0;
+
+      min-height: 44px;
+
+      padding: 0.75rem 1rem;
+
+      border: none;
+      border-radius: 0.5rem;
+
+      background-color: $color-primary;
+      color: $color-surface;
+
+      font-size: 0.9rem;
+      font-weight: 600;
+
+      cursor: pointer;
+
+      transition:
+        background-color 0.2s ease,
+        transform 0.2s ease;
+
+      &:hover {
+        background-color: $color-primary-hover;
+      }
+
+      &:active {
+        transform: scale(0.98);
+      }
+
+      // ------------------------------------------------------
+      // BOTÓN VACIAR
+      // ------------------------------------------------------
+
+      &:nth-child(2) {
+        background-color: $color-danger;
+
+        &:hover {
+          background-color: $color-danger-hover;
+        }
+      }
+    }
+  }
+
+  // ==========================================================
+  // RESPONSIVE - MOBILE
+  // ==========================================================
+
+  @media (max-width: $breakpoint-mobile) {
+    padding: 1.5rem 1rem;
+
+    h1 {
+      margin-bottom: 1.5rem;
+
+      font-size: 1.75rem;
+    }
+
+    // --------------------------------------------------------
+    // CARRITO VACÍO
+    // --------------------------------------------------------
+
+    .emptyCart {
+      padding: 1.5rem 1rem;
+    }
+
+    // --------------------------------------------------------
+    // ITEMS
+    // --------------------------------------------------------
+
+    .items {
+      grid-template-columns: 1fr;
+
+      gap: 1rem;
+    }
+
+    // --------------------------------------------------------
+    // ACCIONES
+    // --------------------------------------------------------
+
+    .actions {
+      flex-direction: column;
+
+      gap: 0.75rem;
+
+      button {
+        width: 100%;
+      }
+    }
+  }
+
+  // ==========================================================
+  // RESPONSIVE - TABLET
+  // ==========================================================
+
+  @media (
+    min-width: $breakpoint-tablet
+  ) and (
+    max-width: 1023px
+  ) {
+    padding: 2.5rem 1.5rem;
+
+    .items {
+      grid-template-columns:
+        repeat(
+          2,
+          minmax(0, 1fr)
+        );
+
+      gap: 1.25rem;
+    }
+
+    .actions {
+      gap: 0.75rem;
+    }
+  }
+
+  // ==========================================================
+  // RESPONSIVE - DESKTOP
+  // ==========================================================
+
+  @media (min-width: $breakpoint-desktop) {
+    padding: 3rem 2rem;
+
+    h1 {
+      font-size: 2.5rem;
+    }
+
+    .items {
+      gap: 2rem;
+    }
+  }
+}
+
+
+// ============================================================
+// CART ITEM
+// ============================================================
+
+.cartItem {
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  padding: 1.25rem;
+
+  border: 1px solid $color-border;
+  border-radius: 1rem;
+
+  background-color: $color-surface;
+
+  box-shadow: $shadow-card;
+
+  // ----------------------------------------------------------
+  // NOMBRE DEL PRODUCTO
+  // ----------------------------------------------------------
+
+  h3 {
+    width: 100%;
+
+    margin: 0 0 0.75rem;
+
+    color: $color-text;
+
+    font-size: 1.2rem;
+    text-align: center;
+  }
+
+  // ----------------------------------------------------------
+  // INFORMACIÓN DEL PRODUCTO
+  // ----------------------------------------------------------
+
+  > p {
+    width: 100%;
+
+    margin: 0 0 0.5rem;
+
+    color: $color-text-muted;
+
+    font-size: 0.9rem;
+
+    text-align: center;
+  }
+
+  // ----------------------------------------------------------
+  // ADICIONES
+  // ----------------------------------------------------------
+
+  ul {
+    width: 100%;
+
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+
+    gap: 0.4rem;
+
+    margin: 0 0 1rem;
+    padding: 0;
+
+    list-style: none;
+  }
+
+  li {
+    padding: 0.35rem 0.6rem;
+
+    border-radius: 999px;
+
+    background-color: $color-background-light;
+
+    color: $color-text;
+
+    font-size: 0.8rem;
+  }
+
+  // ==========================================================
+  // CANTIDAD
+  // ==========================================================
+
+  .quantity {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 0.75rem;
+
+    margin: 0.75rem 0 1rem;
+
+    // --------------------------------------------------------
+    // BOTONES + / -
+    // --------------------------------------------------------
+
+    button {
+      width: 36px;
+      height: 36px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      padding: 0;
+
+      border: 1px solid $color-border-light;
+      border-radius: 0.5rem;
+
+      background-color: $color-surface;
+      color: $color-text;
+
+      font-size: 1.1rem;
+      font-weight: 600;
+
+      cursor: pointer;
+
+      transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+
+      &:hover {
+        border-color: $color-primary;
+
+        background-color: $color-background-soft;
+      }
+    }
+
+    // --------------------------------------------------------
+    // CANTIDAD
+    // --------------------------------------------------------
+
+    span {
+      min-width: 32px;
+
+      color: $color-text;
+
+      font-size: 1rem;
+      font-weight: 600;
+
+      text-align: center;
+    }
+  }
+
+  // ==========================================================
+  // TOTAL
+  // ==========================================================
+
+  > strong {
+    margin-bottom: 1rem;
+
+    color: $color-text;
+
+    font-size: 1.1rem;
+  }
+
+  // ==========================================================
+  // BOTÓN ELIMINAR
+  // ==========================================================
+
+  > button {
+    width: 100%;
+
+    padding: 0.7rem 1rem;
+
+    border: none;
+    border-radius: 0.5rem;
+
+    background-color: $color-danger;
+    color: $color-surface;
+
+    font-size: 0.9rem;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+      background-color 0.2s ease,
+      transform 0.2s ease;
+
+    &:hover {
+      background-color: $color-danger-hover;
+    }
+
+    &:active {
+      transform: scale(0.98);
+    }
+  }
+
+  // ==========================================================
+  // RESPONSIVE MOBILE
+  // ==========================================================
+
+  @media (max-width: $breakpoint-mobile) {
+    padding: 1rem;
+
+    h3 {
+      font-size: 1.1rem;
+    }
+  }
+}
+
+
+// ============================================================
+// CART SUMMARY
+// ============================================================
+
+.summary {
+  width: 100%;
+  max-width: 900px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  padding: 1.5rem;
+
+  border: 1px solid $color-border;
+  border-radius: 1rem;
+
+  background-color: $color-surface;
+
+  box-shadow: $shadow-card;
+
+  // ----------------------------------------------------------
+  // TÍTULO
+  // ----------------------------------------------------------
+
+  h2 {
+    margin: 0 0 1rem;
+
+    color: $color-text;
+
+    font-size: 1.35rem;
+    text-align: center;
+  }
+
+  // ----------------------------------------------------------
+  // INFORMACIÓN
+  // ----------------------------------------------------------
+
+  p {
+    width: 100%;
+
+    display: flex;
+    justify-content: space-between;
+
+    margin: 0 0 0.75rem;
+
+    color: $color-text-muted;
+
+    font-size: 0.95rem;
+  }
+
+  // ----------------------------------------------------------
+  // TOTAL
+  // ----------------------------------------------------------
+
+  strong {
+    width: 100%;
+
+    display: flex;
+    justify-content: space-between;
+
+    margin-top: 0.5rem;
+    padding-top: 1rem;
+
+    border-top: 1px solid $color-border;
+
+    color: $color-text;
+
+    font-size: 1.2rem;
+  }
+
+  // ==========================================================
+  // RESPONSIVE MOBILE
+  // ==========================================================
+
+  @media (max-width: $breakpoint-mobile) {
+    padding: 1.25rem 1rem;
+
+    h2 {
+      font-size: 1.2rem;
+    }
+
+    p {
+      font-size: 0.9rem;
+    }
+
+    strong {
+      font-size: 1.1rem;
+    }
+  }
+}

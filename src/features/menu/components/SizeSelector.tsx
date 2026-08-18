@@ -2,6 +2,8 @@
 
 import type { Size } from "@/features/menu";
 
+import styles from "../../../styles/index.module.scss";
+
 interface SizeSelectorProps {
   sizes: Size[];
   selectedSizeId: string;
@@ -14,7 +16,7 @@ export function SizeSelector({
   onChange
 }: SizeSelectorProps) {
   return (
-    <div>
+    <div className={styles.sizeSelector}>
       <h4>Tamaño</h4>
 
       <div>
@@ -22,8 +24,13 @@ export function SizeSelector({
           <button
             key={size.id}
             type="button"
-            onClick={() => onChange(size.id)}
-            aria-pressed={selectedSizeId === size.id}
+            onClick={() =>
+              onChange(size.id)
+            }
+            aria-pressed={
+              selectedSizeId ===
+              size.id
+            }
           >
             {size.name}
             {" - "}

@@ -2,6 +2,8 @@
 
 import type { CartItemData } from "@/features/cart";
 
+import styles from "../../../styles/index.module.scss";
+
 interface OrderSummaryProps {
   items: CartItemData[];
   subtotal: number;
@@ -12,7 +14,9 @@ export function OrderSummary({
   subtotal
 }: OrderSummaryProps) {
   return (
-    <section>
+    <section
+      className={styles.orderSummary}
+    >
       <h2>Resumen del pedido</h2>
 
       {items.map((item) => {

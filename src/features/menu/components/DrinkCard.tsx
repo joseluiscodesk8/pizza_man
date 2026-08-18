@@ -2,9 +2,13 @@
 
 import type { Drink } from "@/features/menu";
 
+import styles from "../../../styles/index.module.scss";
+
 interface DrinkCardProps {
   drink: Drink;
-  onAdd: (drinkId: string) => void;
+  onAdd: (
+    drinkId: string
+  ) => void;
 }
 
 export function DrinkCard({
@@ -12,7 +16,7 @@ export function DrinkCard({
   onAdd
 }: DrinkCardProps) {
   return (
-    <article>
+    <article className={styles.drinkCard}>
       {drink.image && (
         <img
           src={drink.image}
@@ -25,16 +29,23 @@ export function DrinkCard({
       <h3>{drink.name}</h3>
 
       {drink.description && (
-        <p>{drink.description}</p>
+        <p>
+          {drink.description}
+        </p>
       )}
 
       <strong>
-        ${drink.price.toLocaleString("es-CO")}
+        $
+        {drink.price.toLocaleString(
+          "es-CO"
+        )}
       </strong>
 
       <button
         type="button"
-        onClick={() => onAdd(drink.id)}
+        onClick={() =>
+          onAdd(drink.id)
+        }
       >
         Agregar
       </button>
