@@ -1,43 +1,29 @@
 [
   {
-    "id": "tomato-sauce",
-    "name": "Salsa de tomate",
-    "description": "Salsa de tomate de la casa",
+    "id": "napolitana",
+    "name": "Napolitana",
+    "description": "Salsa napolitana de tomate de la casa",
     "price": 0,
     "available": true
   },
   {
-    "id": "mozzarella",
-    "name": "Queso mozzarella",
-    "description": "Queso mozzarella",
+    "id": "queso",
+    "name": "Queso",
+    "description": "Queso para pizza",
     "price": 0,
     "available": true
   },
   {
-    "id": "ham",
-    "name": "Jamón",
-    "description": "Jamón de cerdo",
-    "price": 4000,
-    "available": true
-  },
-  {
-    "id": "bacon",
-    "name": "Tocineta",
-    "description": "Tocineta crocante",
-    "price": 5000,
-    "available": true
-  },
-  {
-    "id": "pineapple",
-    "name": "Piña",
-    "description": "Piña en trozos",
+    "id": "albahaca",
+    "name": "Albahaca",
+    "description": "Albahaca fresca",
     "price": 3000,
     "available": true
   },
   {
-    "id": "mushrooms",
-    "name": "Champiñones",
-    "description": "Champiñones frescos",
+    "id": "parmesano",
+    "name": "Parmesano",
+    "description": "Queso parmesano",
     "price": 4000,
     "available": true
   },
@@ -49,9 +35,128 @@
     "available": true
   },
   {
-    "id": "onion",
+    "id": "crema",
+    "name": "Crema",
+    "description": "Crema de la casa",
+    "price": 3000,
+    "available": true
+  },
+  {
+    "id": "queso-azul",
+    "name": "Queso Azul",
+    "description": "Queso azul",
+    "price": 5000,
+    "available": true
+  },
+  {
+    "id": "mozzarella",
+    "name": "Mozzarella",
+    "description": "Queso mozzarella",
+    "price": 4000,
+    "available": true
+  },
+  {
+    "id": "jamon",
+    "name": "Jamón",
+    "description": "Jamón de cerdo",
+    "price": 4000,
+    "available": true
+  },
+  {
+    "id": "pina",
+    "name": "Piña",
+    "description": "Piña en trozos",
+    "price": 3000,
+    "available": true
+  },
+  {
+    "id": "hierbas-provenzales",
+    "name": "Hierbas Provenzales",
+    "description": "Mezcla de hierbas provenzales",
+    "price": 2000,
+    "available": true
+  },
+  {
+    "id": "champinones",
+    "name": "Champiñones",
+    "description": "Champiñones frescos",
+    "price": 4000,
+    "available": true
+  },
+  {
+    "id": "tomaticos",
+    "name": "Tomaticos",
+    "description": "Tomates frescos en trozos",
+    "price": 3000,
+    "available": true
+  },
+  {
+    "id": "gratinada",
+    "name": "Gratinada",
+    "description": "Queso gratinado",
+    "price": 3000,
+    "available": true
+  },
+  {
+    "id": "salami",
+    "name": "Salami",
+    "description": "Salami tradicional",
+    "price": 5000,
+    "available": true
+  },
+  {
+    "id": "cabano",
+    "name": "Cábano",
+    "description": "Cábano tradicional",
+    "price": 5000,
+    "available": true
+  },
+  {
+    "id": "cebolla",
     "name": "Cebolla",
     "description": "Cebolla fresca",
+    "price": 2000,
+    "available": true
+  },
+  {
+    "id": "pimenton",
+    "name": "Pimentón",
+    "description": "Pimentón fresco",
+    "price": 3000,
+    "available": true
+  },
+  {
+    "id": "maiz",
+    "name": "Maíz",
+    "description": "Maíz dulce",
+    "price": 3000,
+    "available": true
+  },
+  {
+    "id": "aceituna",
+    "name": "Aceituna",
+    "description": "Aceitunas",
+    "price": 3000,
+    "available": true
+  },
+  {
+    "id": "borde-de-chia",
+    "name": "Borde de Chía",
+    "description": "Borde de pizza con semillas de chía",
+    "price": 3000,
+    "available": true
+  },
+  {
+    "id": "pesto",
+    "name": "Pesto",
+    "description": "Pesto de la casa",
+    "price": 4000,
+    "available": true
+  },
+  {
+    "id": "ajonjoli",
+    "name": "Ajonjolí",
+    "description": "Semillas de ajonjolí",
     "price": 2000,
     "available": true
   }

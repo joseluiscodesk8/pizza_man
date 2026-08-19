@@ -1,68 +1,14 @@
 [
   {
-    "id": "classic",
-    "name": "Clásica",
-    "description": "Una combinación tradicional de salsa de tomate, mozzarella y jamón.",
+    "id": "Margarita",
+    "name": "Margarita",
+    "description": "Pizza de estilo napolitano con queso, albahaca y parmesano.",
     "image": "/images/pizzas/pizza.webp",
     "ingredientIds": [
-      "tomato-sauce",
-      "mozzarella",
-      "ham"
-    ],
-    "available": true,
-    "featured": true,
-    "prices": [
-      {
-        "sizeId": "small",
-        "price": 25000
-      },
-      {
-        "sizeId": "medium",
-        "price": 32000
-      },
-      {
-        "sizeId": "large",
-        "price": 40000
-      }
-    ]
-  },
-  {
-    "id": "hawaiian",
-    "name": "Hawaiana",
-    "description": "La combinación clásica de jamón, piña, salsa de tomate y mozzarella.",
-    "image": "/images/pizzas/pizza.webp",
-    "ingredientIds": [
-      "tomato-sauce",
-      "mozzarella",
-      "ham",
-      "pineapple"
-    ],
-    "available": true,
-    "featured": true,
-    "prices": [
-      {
-        "sizeId": "small",
-        "price": 27000
-      },
-      {
-        "sizeId": "medium",
-        "price": 34000
-      },
-      {
-        "sizeId": "large",
-        "price": 42000
-      }
-    ]
-  },
-  {
-    "id": "pepperoni",
-    "name": "Pepperoni",
-    "description": "Mozzarella, salsa de tomate y abundante pepperoni.",
-    "image": "/images/pizzas/pizza.webp",
-    "ingredientIds": [
-      "tomato-sauce",
-      "mozzarella",
-      "pepperoni"
+      "napolitana",
+      "queso",
+      "albahaca",
+      "parmesano"
     ],
     "available": true,
     "featured": true,
@@ -82,30 +28,262 @@
     ]
   },
   {
-    "id": "vegetarian",
-    "name": "Vegetariana",
-    "description": "Mozzarella, champiñones, cebolla y salsa de tomate.",
+    "id": "Pepperoni",
+    "name": "Pepperoni",
+    "description": "Pizza de estilo napolitano con queso y abundante pepperoni.",
     "image": "/images/pizzas/pizza.webp",
     "ingredientIds": [
-      "tomato-sauce",
-      "mozzarella",
-      "mushrooms",
-      "onion"
+      "napolitana",
+      "queso",
+      "pepperoni"
     ],
     "available": true,
-    "featured": false,
+    "featured": true,
     "prices": [
       {
         "sizeId": "small",
-        "price": 26000
+        "price": 35000
       },
       {
         "sizeId": "medium",
-        "price": 33000
+        "price": 42000
       },
       {
         "sizeId": "large",
-        "price": 41000
+        "price": 50000
+      }
+    ]
+  },
+  {
+    "id": "3 Quesos",
+    "name": "3 Quesos",
+    "description": "Pizza cremosa con crema, queso, parmesano y queso azul.",
+    "image": "/images/pizzas/pizza.webp",
+    "ingredientIds": [
+      "crema",
+      "queso",
+      "parmesano",
+      "queso-azul"
+    ],
+    "available": true,
+    "featured": true,
+    "prices": [
+      {
+        "sizeId": "small",
+        "price": 30000
+      },
+      {
+        "sizeId": "medium",
+        "price": 37000
+      },
+      {
+        "sizeId": "large",
+        "price": 45000
+      }
+    ]
+  },
+  {
+    "id": "Hawaiana",
+    "name": "Hawaiana",
+    "description": "Pizza de estilo napolitano con mozzarella, jamón y piña.",
+    "image": "/images/pizzas/pizza.webp",
+    "ingredientIds": [
+      "napolitana",
+      "mozzarella",
+      "ham",
+      "pina"
+    ],
+    "available": true,
+    "featured": true,
+    "prices": [
+      {
+        "sizeId": "small",
+        "price": 28000
+      },
+      {
+        "sizeId": "medium",
+        "price": 35000
+      },
+      {
+        "sizeId": "large",
+        "price": 43000
+      }
+    ]
+  },
+  {
+    "id": "Silvestre",
+    "name": "Silvestre",
+    "description": "Pizza aromática con crema o salsa napolitana, hierbas provenzales, champiñones y mozzarella.",
+    "image": "/images/pizzas/pizza.webp",
+    "ingredientIds": [
+      "crema",
+      "napolitana",
+      "hierbas-provenzales",
+      "champinones",
+      "mozzarella"
+    ],
+    "available": true,
+    "featured": true,
+    "prices": [
+      {
+        "sizeId": "small",
+        "price": 27000
+      },
+      {
+        "sizeId": "medium",
+        "price": 34000
+      },
+      {
+        "sizeId": "large",
+        "price": 42000
+      }
+    ]
+  },
+  {
+    "id": "Margherita Inversa",
+    "name": "Margherita Inversa",
+    "description": "Una versión diferente de la clásica Margherita con crema, tomates, albahaca, queso y gratinado.",
+    "image": "/images/pizzas/pizza.webp",
+    "ingredientIds": [
+      "crema",
+      "tomaticos",
+      "albahaca",
+      "queso",
+      "gratinada"
+    ],
+    "available": true,
+    "featured": true,
+    "prices": [
+      {
+        "sizeId": "small",
+        "price": 25000
+      },
+      {
+        "sizeId": "medium",
+        "price": 32000
+      },
+      {
+        "sizeId": "large",
+        "price": 40000
+      }
+    ]
+  },
+  {
+    "id": "Mix Carnivoro",
+    "name": "Mix Carnivoro",
+    "description": "Pizza cargada de sabores y carnes con mozzarella, pepperoni, salami, cabano, jamón, cebolla y pimentón.",
+    "image": "/images/pizzas/pizza.webp",
+    "ingredientIds": [
+      "napolitana",
+      "mozzarella",
+      "pepperoni",
+      "salami",
+      "cabano",
+      "jamon",
+      "cebolla",
+      "pimenton"
+    ],
+    "available": true,
+    "featured": true,
+    "prices": [
+      {
+        "sizeId": "small",
+        "price": 35000
+      },
+      {
+        "sizeId": "medium",
+        "price": 43000
+      },
+      {
+        "sizeId": "large",
+        "price": 52000
+      }
+    ]
+  },
+  {
+    "id": "Maiz y Tocino",
+    "name": "Maiz y Tocino",
+    "description": "Pizza de estilo napolitano con mozzarella, maíz y tocino.",
+    "image": "/images/pizzas/pizza.webp",
+    "ingredientIds": [
+      "napolitana",
+      "mozzarella",
+      "maiz",
+      "tocino"
+    ],
+    "available": true,
+    "featured": true,
+    "prices": [
+      {
+        "sizeId": "small",
+        "price": 27000
+      },
+      {
+        "sizeId": "medium",
+        "price": 34000
+      },
+      {
+        "sizeId": "large",
+        "price": 42000
+      }
+    ]
+  },
+  {
+    "id": "Vegetariana",
+    "name": "Vegetariana",
+    "description": "Pizza vegetariana con base napolitana, mozzarella, aceitunas, pimentón, cebolla y champiñones.",
+    "image": "/images/pizzas/pizza.webp",
+    "ingredientIds": [
+      "napolitana",
+      "mozzarella",
+      "aceituna",
+      "pimenton",
+      "cebolla",
+      "champinones"
+    ],
+    "available": true,
+    "featured": true,
+    "prices": [
+      {
+        "sizeId": "small",
+        "price": 29000
+      },
+      {
+        "sizeId": "medium",
+        "price": 36000
+      },
+      {
+        "sizeId": "large",
+        "price": 44000
+      }
+    ]
+  },
+  {
+    "id": "Green Pizza Vegana",
+    "name": "Green Pizza Vegana",
+    "description": "Pizza vegana con borde de chía, pesto, tomaticos, champiñones y ajonjolí.",
+    "image": "/images/pizzas/pizza.webp",
+    "ingredientIds": [
+      "borde-de-chia",
+      "pesto",
+      "tomaticos",
+      "champinones",
+      "ajonjoli"
+    ],
+    "available": true,
+    "featured": true,
+    "prices": [
+      {
+        "sizeId": "small",
+        "price": 30000
+      },
+      {
+        "sizeId": "medium",
+        "price": 37000
+      },
+      {
+        "sizeId": "large",
+        "price": 45000
       }
     ]
   }
