@@ -8,7 +8,7 @@ export function Header() {
   return (
     <header className={styles.header}>
       <nav className={styles.nav}>
-        <Link href="/menu">
+        <Link href="/">
           🍕 Pizzería
         </Link>
 

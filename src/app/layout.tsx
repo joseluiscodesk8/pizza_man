@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import { Header } from "@/shared";
 
-import "../globals.scss";
+import "./globals.scss";
 
 export const metadata: Metadata = {
   title: "Pizzería",
