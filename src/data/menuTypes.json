@@ -1,0 +1,8 @@
+[
+  {
+    "id": "pizza",
+    "name": "Pizzas",
+    "description": "Nuestras pizzas artesanales",
+    "available": true
+  }
+]

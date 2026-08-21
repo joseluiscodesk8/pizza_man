@@ -3,6 +3,7 @@ import type {
   Category,
   Drink,
   Ingredient,
+  MenuType,
   Pizza,
   PizzaDetails,
   Promotion,
@@ -21,10 +22,6 @@ export class MenuService {
   async getPizzas(): Promise<Pizza[]> {
     return this.repository.getPizzas();
   }
-
-  async getCategories(): Promise<Category[]> {
-  return this.repository.getCategories();
-}
 
   async getAvailablePizzas(): Promise<Pizza[]> {
     const pizzas = await this.repository.getPizzas();
@@ -94,6 +91,14 @@ export class MenuService {
 
   async getAdditions(): Promise<Addition[]> {
     return this.repository.getAdditions();
+  }
+
+  async getCategories(): Promise<Category[]> {
+    return this.repository.getCategories();
+  }
+
+  async getMenuTypes(): Promise<MenuType[]> {
+    return this.repository.getMenuTypes();
   }
 }
 

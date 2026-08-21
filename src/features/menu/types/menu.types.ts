@@ -77,4 +77,12 @@ export interface Category {
   id: string;
   name: string;
   description?: string;
+  typeId: string;
+}
+
+export interface MenuType {
+  id: string;
+  name: string;
+  description?: string;
+  available: boolean;
 }

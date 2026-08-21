@@ -1,0 +1,58 @@
+.typeNav {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+}
+
+.typeTab {
+  flex-shrink: 0;
+  border: none;
+  border-radius: 999px;
+  padding: 0.5rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  background: #f1efe9;
+  color: #57534e;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+
+  &:hover {
+    background: #e7e5e0;
+  }
+}
+
+.typeTabActive {
+  background: #d97706;
+  color: #fff;
+}
+
+.categoryNav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid #e7e5e0;
+}
+
+.categoryTab {
+  border: 1px solid #e7e5e0;
+  border-radius: 6px;
+  padding: 0.35rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  background: transparent;
+  color: #78716c;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+
+  &:hover {
+    border-color: #a8a29e;
+  }
+}
+
+.categoryTabActive {
+  border-color: #d97706;
+  background: #fef3e2;
+  color: #b45309;
+}

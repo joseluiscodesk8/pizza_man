@@ -1,19 +1,25 @@
 "use client";
 
+import { useMemo, useState } from "react";
+
 import Link from "next/link";
 
 import styles from "../../../styles/index.module.scss";
 
 import type {
   Addition,
+  Category,
   Drink,
+  MenuType,
   PizzaDetails,
   Promotion
 } from "@/features/menu";
 
 import { useCartStore } from "@/features/cart";
 
+import { CategoryNav } from "./CategoryNav";
 import { DrinkCard } from "./DrinkCard";
+import { MenuTypeNav } from "./MenuTypeNav";
 import { PizzaCard } from "./PizzaCard";
 import { PromotionCard } from "./PromotionCard";
 
@@ -22,13 +28,17 @@ interface MenuProps {
   drinks: Drink[];
   promotions: Promotion[];
   additions: Addition[];
+  categories: Category[];
+  menuTypes: MenuType[];
 }
 
 export function Menu({
   pizzas,
   drinks,
   promotions,
-  additions
+  additions,
+  categories,
+  menuTypes
 }: MenuProps) {
   const addPizza = useCartStore(
     (state) => state.addPizza
@@ -41,6 +51,64 @@ export function Menu({
   const addPromotion = useCartStore(
     (state) => state.addPromotion
   );
+
+  // =====================================================
+  // NAVEGACIÓN DE TIPOS Y CATEGORÍAS
+  // =====================================================
+
+  const availableTypes = useMemo(
+    () =>
+      menuTypes.filter(
+        (menuType) => menuType.available
+      ),
+    [menuTypes]
+  );
+
+  const [selectedTypeId, setSelectedTypeId] =
+    useState(() => availableTypes[0]?.id ?? "");
+
+  const categoriesForType = useMemo(
+    () =>
+      categories.filter(
+        (category) =>
+          category.typeId === selectedTypeId
+      ),
+    [categories, selectedTypeId]
+  );
+
+  const [
+    selectedCategoryId,
+    setSelectedCategoryId
+  ] = useState(
+    () => categoriesForType[0]?.id ?? ""
+  );
+
+  function handleSelectType(typeId: string) {
+    setSelectedTypeId(typeId);
+
+    const firstCategoryOfType = categories.find(
+      (category) => category.typeId === typeId
+    );
+
+    setSelectedCategoryId(
+      firstCategoryOfType?.id ?? ""
+    );
+  }
+
+  const selectedCategory = categoriesForType.find(
+    (category) => category.id === selectedCategoryId
+  );
+
+  // TODO: cuando agregues un nuevo tipo de menú (ej. "hamburguesas"),
+  // extiende esta condición para mostrar su propio arreglo de productos
+  // (necesitarás recibirlo como prop, ej. burgers, y su propia card).
+  const pizzasToShow =
+    selectedTypeId === "pizza"
+      ? pizzas.filter(
+          (pizza) =>
+            pizza.categoryId === selectedCategoryId
+        )
+      : [];
 
   const handleAddPizza = (item: {
     pizzaId: string;
@@ -152,22 +220,47 @@ export function Menu({
       </Link>
 
       {/* =====================================================
-          PIZZAS
+          NAVEGACIÓN: TIPO DE MENÚ + CATEGORÍA
+          ===================================================== */}
+
+      <MenuTypeNav
+        menuTypes={availableTypes}
+        selectedTypeId={selectedTypeId}
+        onSelect={handleSelectType}
+      />
+
+      <CategoryNav
+        categories={categoriesForType}
+        selectedCategoryId={selectedCategoryId}
+        onSelect={setSelectedCategoryId}
+      />
+
+      {/* =====================================================
+          PIZZAS (filtradas por categoría seleccionada)
           ===================================================== */}
 
       <section className={styles.section}>
-        <h2>Pizzas</h2>
+        <h2>
+          {selectedCategory?.name ?? "Pizzas"}
+        </h2>
 
-        <div className={styles.products}>
-          {pizzas.map((pizza) => (
-            <PizzaCard
-              key={pizza.id}
-              pizza={pizza}
-              additions={additions}
-              onAdd={handleAddPizza}
-            />
-          ))}
-        </div>
+        {pizzasToShow.length === 0 ? (
+          <p>
+            No hay productos disponibles en esta
+            categoría todavía.
+          </p>
+        ) : (
+          <div className={styles.products}>
+            {pizzasToShow.map((pizza) => (
+              <PizzaCard
+                key={pizza.id}
+                pizza={pizza}
+                additions={additions}
+                onAdd={handleAddPizza}
+              />
+            ))}
+          </div>
+        )}
       </section>
 
       {/* =====================================================

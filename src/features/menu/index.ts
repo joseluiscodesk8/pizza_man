@@ -1,9 +1,10 @@
 export type {
   Addition,
+  Category,
   Drink,
   Ingredient,
+  MenuType,
   Pizza,
-  Category,
   PizzaDetails,
   PizzaPrice,
   Promotion,
@@ -17,6 +18,8 @@ export {
 } from "./services/menu.service";
 
 export { Menu } from "./components/Menu";
+export { MenuTypeNav } from "./components/MenuTypeNav";
+export { CategoryNav } from "./components/CategoryNav";
 export { PizzaCard } from "./components/PizzaCard";
 export { DrinkCard } from "./components/DrinkCard";
 export { PromotionCard } from "./components/PromotionCard";

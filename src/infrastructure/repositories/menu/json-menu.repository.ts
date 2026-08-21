@@ -4,13 +4,15 @@ import sizesData from "@/data/sizes.json";
 import drinksData from "@/data/drinks.json";
 import promotionsData from "@/data/promotions.json";
 import additionsData from "@/data/additions.json";
-import categoriesData from "@/data/categories.json"; 
+import categoriesData from "@/data/categories.json";
+import menuTypesData from "@/data/menuTypes.json";
 
 import type {
   Addition,
-  Category, // 👈 nuevo
+  Category,
   Drink,
   Ingredient,
+  MenuType,
   Pizza,
   Promotion,
   PromotionItem,
@@ -83,7 +85,11 @@ export class JsonMenuRepository
     return additionsData;
   }
 
-  async getCategories(): Promise<Category[]> { // 👈 nuevo
+  async getCategories(): Promise<Category[]> {
     return categoriesData;
+  }
+
+  async getMenuTypes(): Promise<MenuType[]> {
+    return menuTypesData;
   }
 }

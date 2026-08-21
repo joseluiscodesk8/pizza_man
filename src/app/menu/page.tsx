@@ -8,12 +8,16 @@ export default async function MenuPage() {
     pizzas,
     drinks,
     promotions,
-    additions
+    additions,
+    categories,
+    menuTypes
   ] = await Promise.all([
     menuService.getPizzaDetails(),
     menuService.getDrinks(),
     menuService.getPromotions(),
-    menuService.getAdditions()
+    menuService.getAdditions(),
+    menuService.getCategories(),
+    menuService.getMenuTypes()
   ]);
 
   return (
@@ -22,6 +26,8 @@ export default async function MenuPage() {
       drinks={drinks}
       promotions={promotions}
       additions={additions}
+      categories={categories}
+      menuTypes={menuTypes}
     />
   );
 }
