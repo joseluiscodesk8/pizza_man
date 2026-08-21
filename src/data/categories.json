@@ -1,0 +1,17 @@
+[
+  {
+    "id": "clasicas",
+    "name": "Clásicas",
+    "description": "Las pizzas clásicas de la casa."
+  },
+  {
+    "id": "especiales",
+    "name": "Especiales",
+    "description": "Pizzas especiales con combinaciones únicas."
+  },
+  {
+    "id": "de-autor",
+    "name": "De Autor",
+    "description": "Pizzas de autor con ingredientes premium."
+  }
+]

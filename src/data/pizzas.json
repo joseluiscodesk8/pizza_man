@@ -25,7 +25,8 @@
         "sizeId": "large",
         "price": 43000
       }
-    ]
+    ],
+    "categoryId": "clasicas"
   },
   {
     "id": "Pepperoni",
@@ -52,7 +53,8 @@
         "sizeId": "large",
         "price": 50000
       }
-    ]
+    ],
+    "categoryId": "clasicas"
   },
   {
     "id": "3 Quesos",
@@ -80,7 +82,8 @@
         "sizeId": "large",
         "price": 45000
       }
-    ]
+    ],
+    "categoryId": "clasicas"
   },
   {
     "id": "Hawaiana",
@@ -108,7 +111,8 @@
         "sizeId": "large",
         "price": 43000
       }
-    ]
+    ],
+    "categoryId": "clasicas"
   },
   {
     "id": "Silvestre",
@@ -137,7 +141,8 @@
         "sizeId": "large",
         "price": 42000
       }
-    ]
+    ],
+    "categoryId": "clasicas"
   },
   {
     "id": "Margherita Inversa",
@@ -166,7 +171,8 @@
         "sizeId": "large",
         "price": 40000
       }
-    ]
+    ],
+    "categoryId": "clasicas"
   },
   {
     "id": "Mix Carnivoro",
@@ -198,7 +204,8 @@
         "sizeId": "large",
         "price": 52000
       }
-    ]
+    ],
+    "categoryId": "clasicas"
   },
   {
     "id": "Maiz y Tocino",
@@ -226,7 +233,8 @@
         "sizeId": "large",
         "price": 42000
       }
-    ]
+    ],
+    "categoryId": "clasicas"
   },
   {
     "id": "Vegetariana",
@@ -256,7 +264,8 @@
         "sizeId": "large",
         "price": 44000
       }
-    ]
+    ],
+    "categoryId": "clasicas"
   },
   {
     "id": "Green Pizza Vegana",
@@ -285,6 +294,403 @@
         "sizeId": "large",
         "price": 45000
       }
-    ]
+    ],
+    "categoryId": "clasicas"
+  },
+  {
+    "id": "Alla BBQ",
+    "name": "Alla BBQ",
+    "description": "Pizza con base napolitana, mozzarella, chorizo santa rosano, pimentón, cebolla y salsa BBQ.",
+    "image": "/images/pizzas/pizza.webp",
+    "ingredientIds": [
+      "napolitana",
+      "mozzarella",
+      "chorizo-santa-rosano",
+      "pimenton",
+      "cebolla",
+      "bbq"
+    ],
+    "available": true,
+    "featured": false,
+    "prices": [
+      {
+        "sizeId": "small",
+        "price": 23000
+      },
+      {
+        "sizeId": "medium",
+        "price": 30000
+      },
+      {
+        "sizeId": "large",
+        "price": 38000
+      }
+    ],
+    "categoryId": "especiales"
+  },
+  {
+    "id": "Diavola del Man",
+    "name": "Diavola del Man",
+    "description": "Pizza con base napolitana, mozzarella, chorizo vela y ajíes agridulces.",
+    "image": "/images/pizzas/pizza.webp",
+    "ingredientIds": [
+      "napolitana",
+      "mozzarella",
+      "chorizo-vela",
+      "ajies-agridulces"
+    ],
+    "available": true,
+    "featured": false,
+    "prices": [
+      {
+        "sizeId": "small",
+        "price": 33000
+      },
+      {
+        "sizeId": "medium",
+        "price": 40000
+      },
+      {
+        "sizeId": "large",
+        "price": 48000
+      }
+    ],
+    "categoryId": "especiales"
+  },
+  {
+    "id": "Italianisima",
+    "name": "Italianisima",
+    "description": "Pizza con base napolitana, mozzarella, tomaticos y pesto.",
+    "image": "/images/pizzas/pizza.webp",
+    "ingredientIds": [
+      "napolitana",
+      "mozzarella",
+      "tomaticos",
+      "pesto"
+    ],
+    "available": true,
+    "featured": false,
+    "prices": [
+      {
+        "sizeId": "small",
+        "price": 21000
+      },
+      {
+        "sizeId": "medium",
+        "price": 28000
+      },
+      {
+        "sizeId": "large",
+        "price": 36000
+      }
+    ],
+    "categoryId": "especiales"
+  },
+  {
+    "id": "Mexicana",
+    "name": "Mexicana",
+    "description": "Pizza con base napolitana, mozzarella, carne molida, mix de vegetales y salsa de cilantro de la casa.",
+    "image": "/images/pizzas/pizza.webp",
+    "ingredientIds": [
+      "napolitana",
+      "mozzarella",
+      "carne-molida",
+      "mix-vegetales",
+      "salsa-cilantro"
+    ],
+    "available": true,
+    "featured": false,
+    "prices": [
+      {
+        "sizeId": "small",
+        "price": 23000
+      },
+      {
+        "sizeId": "medium",
+        "price": 30000
+      },
+      {
+        "sizeId": "large",
+        "price": 38000
+      }
+    ],
+    "categoryId": "especiales"
+  },
+  {
+    "id": "Stufato BBQ",
+    "name": "Stufato BBQ",
+    "description": "Pizza con base napolitana, mozzarella, pollo y tocino, estofada con salsa BBQ.",
+    "image": "/images/pizzas/pizza.webp",
+    "ingredientIds": [
+      "napolitana",
+      "mozzarella",
+      "pollo",
+      "tocino",
+      "bbq"
+    ],
+    "available": true,
+    "featured": false,
+    "prices": [
+      {
+        "sizeId": "small",
+        "price": 23000
+      },
+      {
+        "sizeId": "medium",
+        "price": 30000
+      },
+      {
+        "sizeId": "large",
+        "price": 38000
+      }
+    ],
+    "categoryId": "especiales"
+  },
+  {
+    "id": "Pollo Champiñon",
+    "name": "Pollo Champiñon",
+    "description": "Pizza cremosa con mozzarella, champiñones, pollo y gratinada.",
+    "image": "/images/pizzas/pizza.webp",
+    "ingredientIds": [
+      "crema",
+      "mozzarella",
+      "champinones",
+      "pollo",
+      "gratinada"
+    ],
+    "available": true,
+    "featured": false,
+    "prices": [
+      {
+        "sizeId": "small",
+        "price": 22000
+      },
+      {
+        "sizeId": "medium",
+        "price": 29000
+      },
+      {
+        "sizeId": "large",
+        "price": 37000
+      }
+    ],
+    "categoryId": "especiales"
+  },
+  {
+    "id": "Tropical",
+    "name": "Tropical",
+    "description": "Pizza con salsa BBQ, mozzarella, tocineta, piña y sal de ajo.",
+    "image": "/images/pizzas/pizza.webp",
+    "ingredientIds": [
+      "bbq",
+      "mozzarella",
+      "tocino",
+      "pina",
+      "sal-de-ajo"
+    ],
+    "available": true,
+    "featured": false,
+    "prices": [
+      {
+        "sizeId": "small",
+        "price": 21000
+      },
+      {
+        "sizeId": "medium",
+        "price": 28000
+      },
+      {
+        "sizeId": "large",
+        "price": 36000
+      }
+    ],
+    "categoryId": "especiales"
+  },
+  {
+    "id": "Neo Fugazetta",
+    "name": "Neo Fugazetta",
+    "description": "Pizza cremosa con mozzarella, cebolla y gratinado al parmesano.",
+    "image": "/images/pizzas/pizza.webp",
+    "ingredientIds": [
+      "crema",
+      "mozzarella",
+      "cebolla",
+      "gratinada",
+      "parmesano"
+    ],
+    "available": true,
+    "featured": false,
+    "prices": [
+      {
+        "sizeId": "small",
+        "price": 22000
+      },
+      {
+        "sizeId": "medium",
+        "price": 29000
+      },
+      {
+        "sizeId": "large",
+        "price": 37000
+      }
+    ],
+    "categoryId": "especiales"
+  },
+  {
+    "id": "Coppa Umami",
+    "name": "Coppa Umami",
+    "description": "Pizza cremosa con hongos, parmesano, jamón serrano y straciatella.",
+    "image": "/images/pizzas/pizza.webp",
+    "ingredientIds": [
+      "crema",
+      "hongos",
+      "parmesano",
+      "jamon-serrano",
+      "straciatella"
+    ],
+    "available": true,
+    "featured": false,
+    "prices": [
+      {
+        "sizeId": "small",
+        "price": 33000
+      },
+      {
+        "sizeId": "medium",
+        "price": 40000
+      },
+      {
+        "sizeId": "large",
+        "price": 48000
+      }
+    ],
+    "categoryId": "de-autor"
+  },
+  {
+    "id": "Straciabella",
+    "name": "Straciabella",
+    "description": "Pizza con base napolitana, mozzarella, rúcula, pepperoni, salami, straciatella y sal de tomate.",
+    "image": "/images/pizzas/pizza.webp",
+    "ingredientIds": [
+      "napolitana",
+      "mozzarella",
+      "rucula",
+      "pepperoni",
+      "salami",
+      "straciatella",
+      "sal-de-tomate"
+    ],
+    "available": true,
+    "featured": false,
+    "prices": [
+      {
+        "sizeId": "small",
+        "price": 27000
+      },
+      {
+        "sizeId": "medium",
+        "price": 34000
+      },
+      {
+        "sizeId": "large",
+        "price": 42000
+      }
+    ],
+    "categoryId": "de-autor"
+  },
+  {
+    "id": "Green Straciatella",
+    "name": "Green Straciatella",
+    "description": "Pizza con crema de pesto, rúcula, espinaca, mozzarella, jamón serrano, straciatella y sal de tomate.",
+    "image": "/images/pizzas/pizza.webp",
+    "ingredientIds": [
+      "crema",
+      "pesto",
+      "rucula",
+      "espinaca",
+      "mozzarella",
+      "jamon-serrano",
+      "straciatella",
+      "sal-de-tomate"
+    ],
+    "available": true,
+    "featured": false,
+    "prices": [
+      {
+        "sizeId": "small",
+        "price": 28000
+      },
+      {
+        "sizeId": "medium",
+        "price": 35000
+      },
+      {
+        "sizeId": "large",
+        "price": 43000
+      }
+    ],
+    "categoryId": "de-autor"
+  },
+  {
+    "id": "Grand Margherita",
+    "name": "Grand Margherita",
+    "description": "Pizza con base napolitana, mozzarella, albahaca, parmesano y burrata especial rellena de straciatella.",
+    "image": "/images/pizzas/pizza.webp",
+    "ingredientIds": [
+      "napolitana",
+      "mozzarella",
+      "albahaca",
+      "parmesano",
+      "burrata"
+    ],
+    "available": true,
+    "featured": false,
+    "prices": [
+      {
+        "sizeId": "small",
+        "price": 48000
+      },
+      {
+        "sizeId": "medium",
+        "price": 55000
+      },
+      {
+        "sizeId": "large",
+        "price": 63000
+      }
+    ],
+    "categoryId": "de-autor"
+  },
+  {
+    "id": "Don Corleone",
+    "name": "Don Corleone",
+    "description": "Pizza con base napolitana, mozzarella, pepperoni americano, pepperoni italiano, albahaca, parmesano y burrata especial rellena de straciatella.",
+    "image": "/images/pizzas/pizza.webp",
+    "ingredientIds": [
+      "napolitana",
+      "mozzarella",
+      "pepperoni-americano",
+      "pepperoni-italiano",
+      "albahaca",
+      "parmesano",
+      "burrata"
+    ],
+    "available": true,
+    "featured": false,
+    "prices": [
+      {
+        "sizeId": "small",
+        "price": 51000
+      },
+      {
+        "sizeId": "medium",
+        "price": 58000
+      },
+      {
+        "sizeId": "large",
+        "price": 66000
+      }
+    ],
+    "categoryId": "de-autor"
   }
 ]

@@ -4,9 +4,11 @@ import sizesData from "@/data/sizes.json";
 import drinksData from "@/data/drinks.json";
 import promotionsData from "@/data/promotions.json";
 import additionsData from "@/data/additions.json";
+import categoriesData from "@/data/categories.json"; 
 
 import type {
   Addition,
+  Category, // 👈 nuevo
   Drink,
   Ingredient,
   Pizza,
@@ -79,5 +81,9 @@ export class JsonMenuRepository
 
   async getAdditions(): Promise<Addition[]> {
     return additionsData;
+  }
+
+  async getCategories(): Promise<Category[]> { // 👈 nuevo
+    return categoriesData;
   }
 }

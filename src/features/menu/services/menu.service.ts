@@ -1,5 +1,6 @@
 import type {
   Addition,
+  Category,
   Drink,
   Ingredient,
   Pizza,
@@ -20,6 +21,10 @@ export class MenuService {
   async getPizzas(): Promise<Pizza[]> {
     return this.repository.getPizzas();
   }
+
+  async getCategories(): Promise<Category[]> {
+  return this.repository.getCategories();
+}
 
   async getAvailablePizzas(): Promise<Pizza[]> {
     const pizzas = await this.repository.getPizzas();

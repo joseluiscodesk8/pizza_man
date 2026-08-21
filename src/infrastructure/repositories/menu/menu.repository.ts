@@ -2,6 +2,7 @@ import type {
   Addition,
   Drink,
   Ingredient,
+  Category,
   Pizza,
   Promotion,
   Size
@@ -14,4 +15,5 @@ export interface MenuRepository {
   getDrinks(): Promise<Drink[]>;
   getPromotions(): Promise<Promotion[]>;
   getAdditions(): Promise<Addition[]>;
+  getCategories(): Promise<Category[]>;
 }

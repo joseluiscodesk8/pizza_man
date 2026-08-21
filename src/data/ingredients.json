@@ -159,5 +159,138 @@
     "description": "Semillas de ajonjolí",
     "price": 2000,
     "available": true
+  },
+  {
+    "id": "chorizo-santa-rosano",
+    "name": "Chorizo Santa Rosano",
+    "description": "Chorizo estilo santa rosano",
+    "price": 5000,
+    "available": true
+  },
+  {
+    "id": "bbq",
+    "name": "Salsa BBQ",
+    "description": "Salsa barbacoa de la casa",
+    "price": 2000,
+    "available": true
+  },
+  {
+    "id": "chorizo-vela",
+    "name": "Chorizo Vela",
+    "description": "Chorizo estilo vela",
+    "price": 5000,
+    "available": true
+  },
+  {
+    "id": "ajies-agridulces",
+    "name": "Ajíes Agridulces",
+    "description": "Ajíes en salsa agridulce",
+    "price": 3000,
+    "available": true
+  },
+  {
+    "id": "carne-molida",
+    "name": "Carne Molida",
+    "description": "Carne de res molida",
+    "price": 6000,
+    "available": true
+  },
+  {
+    "id": "mix-vegetales",
+    "name": "Mix de Vegetales",
+    "description": "Mezcla de vegetales salteados",
+    "price": 3000,
+    "available": true
+  },
+  {
+    "id": "salsa-cilantro",
+    "name": "Salsa de Cilantro de la Casa",
+    "description": "Salsa de cilantro preparada en casa",
+    "price": 3000,
+    "available": true
+  },
+  {
+    "id": "pollo",
+    "name": "Pollo",
+    "description": "Pechuga de pollo desmechada",
+    "price": 5000,
+    "available": true
+  },
+  {
+    "id": "tocino",
+    "name": "Tocino",
+    "description": "Tocino / tocineta crocante",
+    "price": 4000,
+    "available": true
+  },
+  {
+    "id": "sal-de-ajo",
+    "name": "Sal de Ajo",
+    "description": "Sal saborizada con ajo",
+    "price": 1500,
+    "available": true
+  },
+  {
+    "id": "hongos",
+    "name": "Hongos",
+    "description": "Hongos salteados",
+    "price": 4000,
+    "available": true
+  },
+  {
+    "id": "jamon-serrano",
+    "name": "Jamón Serrano",
+    "description": "Jamón serrano curado",
+    "price": 6000,
+    "available": true
+  },
+  {
+    "id": "straciatella",
+    "name": "Straciatella",
+    "description": "Queso straciatella cremoso",
+    "price": 7000,
+    "available": true
+  },
+  {
+    "id": "rucula",
+    "name": "Rúcula",
+    "description": "Rúcula fresca",
+    "price": 3000,
+    "available": true
+  },
+  {
+    "id": "sal-de-tomate",
+    "name": "Sal de Tomate",
+    "description": "Sal saborizada con tomate",
+    "price": 2000,
+    "available": true
+  },
+  {
+    "id": "espinaca",
+    "name": "Espinaca",
+    "description": "Espinaca fresca",
+    "price": 3000,
+    "available": true
+  },
+  {
+    "id": "burrata",
+    "name": "Burrata Especial Rellena de Straciatella",
+    "description": "Burrata especial rellena de straciatella",
+    "price": 10000,
+    "available": true
+  },
+  {
+    "id": "pepperoni-americano",
+    "name": "Pepperoni Americano",
+    "description": "Pepperoni estilo americano",
+    "price": 5000,
+    "available": true
+  },
+  {
+    "id": "pepperoni-italiano",
+    "name": "Pepperoni Italiano",
+    "description": "Pepperoni estilo italiano",
+    "price": 6000,
+    "available": true
   }
 ]

@@ -21,6 +21,7 @@ export interface Pizza {
   name: string;
   description: string;
   image?: string;
+  categoryId: string;
   ingredientIds: string[];
   available: boolean;
   featured: boolean;
@@ -70,4 +71,10 @@ export interface PromotionItem {
 export interface PizzaDetails extends Pizza {
   ingredients: Ingredient[];
   sizes: Size[];
+}
+
+export interface Category {
+  id: string;
+  name: string;
+  description?: string;
 }

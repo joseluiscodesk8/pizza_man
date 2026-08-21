@@ -3,6 +3,7 @@ export type {
   Drink,
   Ingredient,
   Pizza,
+  Category,
   PizzaDetails,
   PizzaPrice,
   Promotion,
