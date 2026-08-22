@@ -16,5 +16,11 @@
     "name": "De Autor",
     "description": "Pizzas de autor con ingredientes premium.",
     "typeId": "pizza"
+  },
+  {
+    "id": "artesanales",
+    "name": "Artesanales",
+    "description": "Pastas artesanales de la casa.",
+    "typeId": "pasta"
   }
 ]

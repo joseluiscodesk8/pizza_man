@@ -1,0 +1,16 @@
+[
+  {
+    "id": "pollo",
+    "name": "Pollo",
+    "description": "Extra de pollo salteado",
+    "price": 6000,
+    "available": true
+  },
+  {
+    "id": "camaron",
+    "name": "Camarón",
+    "description": "Extra de camarón salteado",
+    "price": 9000,
+    "available": true
+  }
+]

@@ -1,5 +1,6 @@
 export type CartItemType =
   | "pizza"
+  | "pasta"
   | "drink"
   | "promotion";
 
@@ -18,6 +19,9 @@ export interface CartItemData {
 
   sizeId?: string;
   sizeName?: string;
+
+  pastaTypeId?: string;
+  pastaTypeName?: string;
 
   unitPrice: number;
 

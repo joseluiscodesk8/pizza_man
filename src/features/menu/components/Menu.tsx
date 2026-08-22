@@ -11,6 +11,8 @@ import type {
   Category,
   Drink,
   MenuType,
+  PastaDetails,
+  PastaType,
   PizzaDetails,
   Promotion
 } from "@/features/menu";
@@ -20,11 +22,13 @@ import { useCartStore } from "@/features/cart";
 import { CategoryNav } from "./CategoryNav";
 import { DrinkCard } from "./DrinkCard";
 import { MenuTypeNav } from "./MenuTypeNav";
+import { PastaCard } from "./PastaCard";
 import { PizzaCard } from "./PizzaCard";
 import { PromotionCard } from "./PromotionCard";
 
 interface MenuProps {
   pizzas: PizzaDetails[];
+  pastas: PastaDetails[];
   drinks: Drink[];
   promotions: Promotion[];
   additions: Addition[];
@@ -34,6 +38,7 @@ interface MenuProps {
 
 export function Menu({
   pizzas,
+  pastas,
   drinks,
   promotions,
   additions,
@@ -50,6 +55,12 @@ export function Menu({
 
   const addPromotion = useCartStore(
     (state) => state.addPromotion
+  );
+
+  // NOTA: asumo que agregarás una acción `addPasta` en tu useCartStore,
+  // análoga a `addPizza`. Si tu store se llama distinto, ajusta esta línea.
+  const addPasta = useCartStore(
+    (state) => state.addPasta
   );
 
   // =====================================================
@@ -99,14 +110,21 @@ export function Menu({
     (category) => category.id === selectedCategoryId
   );
 
-  // TODO: cuando agregues un nuevo tipo de menú (ej. "hamburguesas"),
-  // extiende esta condición para mostrar su propio arreglo de productos
-  // (necesitarás recibirlo como prop, ej. burgers, y su propia card).
+  // TODO: cuando agregues un tercer tipo de menú (ej. "hamburguesas"),
+  // agrega otra rama aquí siguiendo el mismo patrón que pizza/pasta.
   const pizzasToShow =
     selectedTypeId === "pizza"
       ? pizzas.filter(
           (pizza) =>
             pizza.categoryId === selectedCategoryId
+        )
+      : [];
+
+  const pastasToShow =
+    selectedTypeId === "pasta"
+      ? pastas.filter(
+          (pasta) =>
+            pasta.categoryId === selectedCategoryId
         )
       : [];
 
@@ -175,6 +193,67 @@ export function Menu({
     });
   };
 
+  // NOTA: análogo a handleAddPizza, pero sin size (la pasta tiene
+  // precio único). Ajusta la forma del payload a lo que espere
+  // tu addPasta real una vez me compartas el store.
+  const handleAddPasta = (item: {
+    pastaId: string;
+    pastaTypeId: string;
+    additionIds: string[];
+    quantity: number;
+  }) => {
+    const pasta = pastas.find(
+      (pasta) => pasta.id === item.pastaId
+    );
+
+    if (!pasta) {
+      return;
+    }
+
+    const pastaType = pasta.pastaTypes.find(
+      (pastaType) =>
+        pastaType.id === item.pastaTypeId
+    );
+
+    if (!pastaType) {
+      return;
+    }
+
+    const selectedAdditions =
+      item.additionIds
+        .map((additionId) =>
+          additions.find(
+            (addition) =>
+              addition.id === additionId
+          )
+        )
+        .filter(
+          (
+            addition
+          ): addition is Addition =>
+            addition !== undefined
+        )
+        .map((addition) => ({
+          id: addition.id,
+          name: addition.name,
+          price: addition.price
+        }));
+
+    addPasta({
+      productId: pasta.id,
+      productName: pasta.name,
+
+      pastaTypeId: pastaType.id,
+      pastaTypeName: pastaType.name,
+
+      unitPrice: pasta.price,
+
+      additions: selectedAdditions,
+
+      quantity: item.quantity
+    });
+  };
+
   const handleAddDrink = (
     drinkId: string
   ) => {
@@ -215,10 +294,6 @@ export function Menu({
     <main className={styles.menu}>
       <h1>Menú</h1>
 
-      <Link href="/cart">
-        🛒 Ver carrito
-      </Link>
-
       {/* =====================================================
           NAVEGACIÓN: TIPO DE MENÚ + CATEGORÍA
           ===================================================== */}
@@ -236,32 +311,64 @@ export function Menu({
       />
 
       {/* =====================================================
-          PIZZAS (filtradas por categoría seleccionada)
+          PIZZAS (solo si el tipo seleccionado es "pizza")
           ===================================================== */}
 
-      <section className={styles.section}>
-        <h2>
-          {selectedCategory?.name ?? "Pizzas"}
-        </h2>
+      {selectedTypeId === "pizza" && (
+        <section className={styles.section}>
+          <h2>
+            {selectedCategory?.name ?? "Pizzas"}
+          </h2>
 
-        {pizzasToShow.length === 0 ? (
-          <p>
-            No hay productos disponibles en esta
-            categoría todavía.
-          </p>
-        ) : (
-          <div className={styles.products}>
-            {pizzasToShow.map((pizza) => (
-              <PizzaCard
-                key={pizza.id}
-                pizza={pizza}
-                additions={additions}
-                onAdd={handleAddPizza}
-              />
-            ))}
-          </div>
-        )}
-      </section>
+          {pizzasToShow.length === 0 ? (
+            <p>
+              No hay productos disponibles en esta
+              categoría todavía.
+            </p>
+          ) : (
+            <div className={styles.products}>
+              {pizzasToShow.map((pizza) => (
+                <PizzaCard
+                  key={pizza.id}
+                  pizza={pizza}
+                  additions={additions}
+                  onAdd={handleAddPizza}
+                />
+              ))}
+            </div>
+          )}
+        </section>
+      )}
+
+      {/* =====================================================
+          PASTAS (solo si el tipo seleccionado es "pasta")
+          ===================================================== */}
+
+      {selectedTypeId === "pasta" && (
+        <section className={styles.section}>
+          <h2>
+            {selectedCategory?.name ?? "Pastas"}
+          </h2>
+
+          {pastasToShow.length === 0 ? (
+            <p>
+              No hay productos disponibles en esta
+              categoría todavía.
+            </p>
+          ) : (
+            <div className={styles.products}>
+              {pastasToShow.map((pasta) => (
+                <PastaCard
+                  key={pasta.id}
+                  pasta={pasta}
+                  additions={additions}
+                  onAdd={handleAddPasta}
+                />
+              ))}
+            </div>
+          )}
+        </section>
+      )}
 
       {/* =====================================================
           BEBIDAS

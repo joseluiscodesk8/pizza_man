@@ -1,0 +1,86 @@
+[
+  {
+    "id": "Al Pesto",
+    "name": "Al Pesto",
+    "description": "Pasta a elección con pesto de albahaca (con maní), tomaticos salteados y parmesano.",
+    "image": "/images/pastas/pasta.webp",
+    "categoryId": "artesanales",
+    "ingredientIds": ["pesto", "mani", "tomaticos", "parmesano"],
+    "pastaTypeIds": ["espagueti", "fettuccine", "penne", "rigatoni"],
+    "available": true,
+    "featured": false,
+    "price": 20000
+  },
+  {
+    "id": "Napolitano",
+    "name": "Napolitano",
+    "description": "Pasta a elección salteada con tomaticos, ajo fileteado y albahaca en salsa napolitana de la casa, con parmesano.",
+    "image": "/images/pastas/pasta.webp",
+    "categoryId": "artesanales",
+    "ingredientIds": ["napolitana", "tomaticos", "ajo", "albahaca", "parmesano"],
+    "pastaTypeIds": ["espagueti", "fettuccine", "penne", "rigatoni"],
+    "available": true,
+    "featured": false,
+    "price": 20000
+  },
+  {
+    "id": "Carbonara del Man",
+    "name": "Carbonara del Man",
+    "description": "Pasta a elección con tocino, crema de quesos, pimienta fresca y parmesano. Puedes agregar pollo o camarón (proteína aparte).",
+    "image": "/images/pastas/pasta.webp",
+    "categoryId": "artesanales",
+    "ingredientIds": ["tocino", "crema", "parmesano", "pimienta"],
+    "pastaTypeIds": ["espagueti", "fettuccine", "penne", "rigatoni"],
+    "available": true,
+    "featured": false,
+    "price": 27000
+  },
+  {
+    "id": "Straciatella a Color",
+    "name": "Straciatella a Color",
+    "description": "Pasta a elección con salsa a elección (napolitana, pesto o crema), salteada con pollo, tomaticos, pimientos y rúcula, coronada con straciatella.",
+    "image": "/images/pastas/pasta.webp",
+    "categoryId": "artesanales",
+    "ingredientIds": ["napolitana", "pesto", "crema", "pollo", "tomaticos", "pimenton", "rucula", "straciatella"],
+    "pastaTypeIds": ["espagueti", "fettuccine", "penne", "rigatoni"],
+    "available": true,
+    "featured": false,
+    "price": 29000
+  },
+  {
+    "id": "Pasta del Man",
+    "name": "Pasta del Man",
+    "description": "Pasta a elección con pollo salteado, champiñones y espinaca en salsa Rosé (napolitana y crema), coronada con parmesano y albahaca fresca.",
+    "image": "/images/pastas/pasta.webp",
+    "categoryId": "artesanales",
+    "ingredientIds": ["pollo", "champinones", "espinaca", "napolitana", "crema", "parmesano", "albahaca"],
+    "pastaTypeIds": ["espagueti", "fettuccine", "penne", "rigatoni"],
+    "available": true,
+    "featured": false,
+    "price": 28000
+  },
+  {
+    "id": "Frutti di Mare",
+    "name": "Frutti di Mare",
+    "description": "Pasta a elección salteada con frutos del mar al ajillo. Elige tu salsa preferida entre crema o napolitana.",
+    "image": "/images/pastas/pasta.webp",
+    "categoryId": "artesanales",
+    "ingredientIds": ["frutos-del-mar", "ajo", "crema", "napolitana"],
+    "pastaTypeIds": ["espagueti", "fettuccine", "penne", "rigatoni"],
+    "available": true,
+    "featured": false,
+    "price": 35000
+  },
+  {
+    "id": "Putanesca de la Casa",
+    "name": "Putanesca de la Casa",
+    "description": "Pasta a elección salteada en salsa marinara de la casa con aceitunas, alcaparras, ajo, cebollita y un toque de pepperoni italiano.",
+    "image": "/images/pastas/pasta.webp",
+    "categoryId": "artesanales",
+    "ingredientIds": ["salsa-marinara", "aceituna", "alcaparras", "ajo", "cebolla", "pepperoni-italiano"],
+    "pastaTypeIds": ["espagueti", "fettuccine", "penne", "rigatoni"],
+    "available": true,
+    "featured": false,
+    "price": 30000
+  }
+]

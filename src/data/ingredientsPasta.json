@@ -1,0 +1,44 @@
+[
+  {
+    "id": "mani",
+    "name": "Maní",
+    "description": "Maní triturado",
+    "price": 2000,
+    "available": true
+  },
+  {
+    "id": "ajo",
+    "name": "Ajo",
+    "description": "Ajo fileteado o picado",
+    "price": 1500,
+    "available": true
+  },
+  {
+    "id": "pimienta",
+    "name": "Pimienta",
+    "description": "Pimienta negra fresca",
+    "price": 1000,
+    "available": true
+  },
+  {
+    "id": "frutos-del-mar",
+    "name": "Frutos del Mar",
+    "description": "Mezcla de mariscos",
+    "price": 12000,
+    "available": true
+  },
+  {
+    "id": "salsa-marinara",
+    "name": "Salsa Marinara",
+    "description": "Salsa marinara de la casa",
+    "price": 3000,
+    "available": true
+  },
+  {
+    "id": "alcaparras",
+    "name": "Alcaparras",
+    "description": "Alcaparras encurtidas",
+    "price": 3000,
+    "available": true
+  }
+]

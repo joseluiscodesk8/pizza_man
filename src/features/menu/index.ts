@@ -4,6 +4,9 @@ export type {
   Drink,
   Ingredient,
   MenuType,
+  Pasta,
+  PastaDetails,
+  PastaType,
   Pizza,
   PizzaDetails,
   PizzaPrice,
@@ -21,6 +24,8 @@ export { Menu } from "./components/Menu";
 export { MenuTypeNav } from "./components/MenuTypeNav";
 export { CategoryNav } from "./components/CategoryNav";
 export { PizzaCard } from "./components/PizzaCard";
+export { PastaCard } from "./components/PastaCard";
+export { PastaTypeSelector } from "./components/PastaTypeSelector";
 export { DrinkCard } from "./components/DrinkCard";
 export { PromotionCard } from "./components/PromotionCard";
 export { SizeSelector } from "./components/SizeSelector";

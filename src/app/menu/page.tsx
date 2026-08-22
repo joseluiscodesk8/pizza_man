@@ -6,6 +6,7 @@ export default async function MenuPage() {
 
   const [
     pizzas,
+    pastas,
     drinks,
     promotions,
     additions,
@@ -13,6 +14,7 @@ export default async function MenuPage() {
     menuTypes
   ] = await Promise.all([
     menuService.getPizzaDetails(),
+    menuService.getPastaDetails(),
     menuService.getDrinks(),
     menuService.getPromotions(),
     menuService.getAdditions(),
@@ -23,6 +25,7 @@ export default async function MenuPage() {
   return (
     <Menu
       pizzas={pizzas}
+      pastas={pastas}
       drinks={drinks}
       promotions={promotions}
       additions={additions}

@@ -1,0 +1,6 @@
+[
+  { "id": "espagueti", "name": "Espagueti", "available": true },
+  { "id": "fettuccine", "name": "Fettuccine", "available": true },
+  { "id": "penne", "name": "Penne", "available": true },
+  { "id": "rigatoni", "name": "Rigatoni", "available": true }
+]

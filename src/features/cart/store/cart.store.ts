@@ -20,6 +20,20 @@ interface AddPizzaInput {
   quantity?: number;
 }
 
+interface AddPastaInput {
+  productId: string;
+  productName: string;
+
+  pastaTypeId: string;
+  pastaTypeName: string;
+
+  unitPrice: number;
+
+  additions?: CartItemAddition[];
+
+  quantity?: number;
+}
+
 interface AddDrinkInput {
   productId: string;
   productName: string;
@@ -44,6 +58,7 @@ interface CartState {
   hasHydrated: boolean;
 
   addPizza: (input: AddPizzaInput) => void;
+  addPasta: (input: AddPastaInput) => void;
   addDrink: (input: AddDrinkInput) => void;
   addPromotion: (
     input: AddPromotionInput
@@ -80,6 +95,23 @@ function createPizzaItemId(
   return [
     productId,
     sizeId,
+    additionIds || "no-additions"
+  ].join("-");
+}
+
+function createPastaItemId(
+  productId: string,
+  pastaTypeId: string,
+  additions: CartItemAddition[]
+): string {
+  const additionIds = additions
+    .map((addition) => addition.id)
+    .sort()
+    .join("-");
+
+  return [
+    productId,
+    pastaTypeId,
     additionIds || "no-additions"
   ].join("-");
 }
@@ -147,6 +179,80 @@ export const useCartStore =
 
             sizeName:
               input.sizeName,
+
+            unitPrice:
+              input.unitPrice,
+
+            additions,
+
+            quantity:
+              input.quantity ?? 1
+          };
+
+          set((state) => ({
+            items: [
+              ...state.items,
+              newItem
+            ]
+          }));
+        },
+
+        // ====================================================
+        // ADD PASTA
+        // ====================================================
+
+        addPasta: (input) => {
+          const additions =
+            input.additions ?? [];
+
+          const itemId =
+            createPastaItemId(
+              input.productId,
+              input.pastaTypeId,
+              additions
+            );
+
+          const existingItem =
+            get().items.find(
+              (item) =>
+                item.id === itemId
+            );
+
+          if (existingItem) {
+            set((state) => ({
+              items: state.items.map(
+                (item) =>
+                  item.id === itemId
+                    ? {
+                        ...item,
+                        quantity:
+                          item.quantity +
+                          (input.quantity ??
+                            1)
+                      }
+                    : item
+              )
+            }));
+
+            return;
+          }
+
+          const newItem: CartItemData = {
+            id: itemId,
+
+            type: "pasta",
+
+            productId:
+              input.productId,
+
+            productName:
+              input.productName,
+
+            pastaTypeId:
+              input.pastaTypeId,
+
+            pastaTypeName:
+              input.pastaTypeName,
 
             unitPrice:
               input.unitPrice,

@@ -4,5 +4,11 @@
     "name": "Pizzas",
     "description": "Nuestras pizzas artesanales",
     "available": true
+  },
+  {
+    "id": "pasta",
+    "name": "Pastas",
+    "description": "Nuestras pastas artesanales",
+    "available": true
   }
 ]

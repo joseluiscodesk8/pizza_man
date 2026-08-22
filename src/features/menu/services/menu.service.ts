@@ -4,6 +4,9 @@ import type {
   Drink,
   Ingredient,
   MenuType,
+  Pasta,
+  PastaDetails,
+  PastaType,
   Pizza,
   PizzaDetails,
   Promotion,
@@ -99,6 +102,58 @@ export class MenuService {
 
   async getMenuTypes(): Promise<MenuType[]> {
     return this.repository.getMenuTypes();
+  }
+
+  async getPastas(): Promise<Pasta[]> {
+    return this.repository.getPastas();
+  }
+
+  async getPastaTypes(): Promise<PastaType[]> {
+    return this.repository.getPastaTypes();
+  }
+
+  async getPastaDetails(): Promise<PastaDetails[]> {
+    const [
+      pastas,
+      ingredients,
+      pastaTypes
+    ] = await Promise.all([
+      this.repository.getPastas(),
+      this.repository.getIngredients(),
+      this.repository.getPastaTypes()
+    ]);
+
+    return pastas
+      .filter((pasta) => pasta.available)
+      .map((pasta) => {
+        const pastaIngredients = pasta.ingredientIds
+          .map((ingredientId) =>
+            ingredients.find(
+              (ingredient) => ingredient.id === ingredientId
+            )
+          )
+          .filter(
+            (ingredient): ingredient is Ingredient =>
+              ingredient !== undefined
+          );
+
+        const pastaPastaTypes = pasta.pastaTypeIds
+          .map((pastaTypeId) =>
+            pastaTypes.find(
+              (pastaType) => pastaType.id === pastaTypeId
+            )
+          )
+          .filter(
+            (pastaType): pastaType is PastaType =>
+              pastaType !== undefined
+          );
+
+        return {
+          ...pasta,
+          ingredients: pastaIngredients,
+          pastaTypes: pastaPastaTypes
+        };
+      });
   }
 }
 

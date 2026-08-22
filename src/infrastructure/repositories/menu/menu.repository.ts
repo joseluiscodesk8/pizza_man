@@ -4,6 +4,8 @@ import type {
   Ingredient,
   Category,
   MenuType,
+  Pasta,
+  PastaType,
   Pizza,
   Promotion,
   Size
@@ -18,4 +20,6 @@ export interface MenuRepository {
   getAdditions(): Promise<Addition[]>;
   getCategories(): Promise<Category[]>;
   getMenuTypes(): Promise<MenuType[]>;
+  getPastas(): Promise<Pasta[]>;
+  getPastaTypes(): Promise<PastaType[]>;
 }

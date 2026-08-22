@@ -6,6 +6,8 @@ import promotionsData from "@/data/promotions.json";
 import additionsData from "@/data/additions.json";
 import categoriesData from "@/data/categories.json";
 import menuTypesData from "@/data/menuTypes.json";
+import pastasData from "@/data/pastas.json";
+import pastaTypesData from "@/data/pastaTypes.json";
 
 import type {
   Addition,
@@ -13,6 +15,8 @@ import type {
   Drink,
   Ingredient,
   MenuType,
+  Pasta,
+  PastaType,
   Pizza,
   Promotion,
   PromotionItem,
@@ -92,4 +96,12 @@ export class JsonMenuRepository
   async getMenuTypes(): Promise<MenuType[]> {
     return menuTypesData;
   }
+
+  async getPastas(): Promise<Pasta[]> {
+  return pastasData;
+}
+
+async getPastaTypes(): Promise<PastaType[]> {
+  return pastaTypesData;
+}
 }
