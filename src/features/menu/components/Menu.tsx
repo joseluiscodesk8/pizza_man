@@ -19,12 +19,12 @@ import type {
 
 import { useCartStore } from "@/features/cart";
 
-import { CategoryNav } from "./CategoryNav";
-import { DrinkCard } from "./DrinkCard";
-import { MenuTypeNav } from "./MenuTypeNav";
-import { PastaCard } from "./PastaCard";
-import { PizzaCard } from "./PizzaCard";
-import { PromotionCard } from "./PromotionCard";
+import { CategoryNav } from "./shared/CategoryNav";
+import { DrinkCard } from "./shared/DrinkCard";
+import { MenuTypeNav } from "./shared/MenuTypeNav";
+import { PastaCard } from "./pasta/PastaCard";
+import { PizzaCard } from "./pizza/PizzaCard";
+import { PromotionCard } from "./shared/PromotionCard";
 
 interface MenuProps {
   pizzas: PizzaDetails[];

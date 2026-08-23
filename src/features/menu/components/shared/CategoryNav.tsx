@@ -1,6 +1,6 @@
 "use client";
 
-import styles from "../../../styles/index.module.scss";
+import styles from "../../../../styles/index.module.scss";
 
 import type { Category } from "@/features/menu";
 

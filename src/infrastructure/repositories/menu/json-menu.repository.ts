@@ -1,13 +1,13 @@
-import pizzasData from "@/data/pizzas.json";
-import ingredientsData from "@/data/ingredients.json";
-import sizesData from "@/data/sizes.json";
-import drinksData from "@/data/drinks.json";
-import promotionsData from "@/data/promotions.json";
-import additionsData from "@/data/additions.json";
-import categoriesData from "@/data/categories.json";
-import menuTypesData from "@/data/menuTypes.json";
-import pastasData from "@/data/pastas.json";
-import pastaTypesData from "@/data/pastaTypes.json";
+import pizzasData from "@/data/pizza/pizzas.json";
+import ingredientsData from "@/data/shared/ingredients.json";
+import sizesData from "@/data/pizza/sizes.json";
+import drinksData from "@/data/shared/drinks.json";
+import promotionsData from "@/data/shared/promotions.json";
+import additionsData from "@/data/shared/additions.json";
+import categoriesData from "@/data/shared/categories.json";
+import menuTypesData from "@/data/shared/menuTypes.json";
+import pastasData from "@/data/pasta/pastas.json";
+import pastaTypesData from "@/data/pasta/pastaTypes.json";
 
 import type {
   Addition,

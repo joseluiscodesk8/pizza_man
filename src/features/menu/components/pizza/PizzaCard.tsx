@@ -7,11 +7,11 @@ import type {
   PizzaDetails
 } from "@/features/menu";
 
-import styles from "../../../styles/index.module.scss";
+import styles from "../../../../styles/index.module.scss";
 
-import { AdditionSelector } from "./AdditionSelector";
-import { IngredientSelector } from "./IngredientSelector";
-import { SizeSelector } from "./SizeSelector";
+import { AdditionSelector } from "../shared/AdditionSelector";
+import { IngredientSelector } from "../shared/IngredientSelector";
+import { SizeSelector } from "../pizza/SizeSelector";
 
 interface PizzaCardProps {
   pizza: PizzaDetails;

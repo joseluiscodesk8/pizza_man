@@ -7,10 +7,10 @@ import type {
   PastaDetails
 } from "@/features/menu";
 
-import styles from "../../../styles/index.module.scss";
+import styles from "../../../../styles/index.module.scss";
 
-import { AdditionSelector } from "./AdditionSelector";
-import { IngredientSelector } from "./IngredientSelector";
+import { AdditionSelector } from "../shared/AdditionSelector";
+import { IngredientSelector } from "../shared/IngredientSelector";
 import { PastaTypeSelector } from "./PastaTypeSelector";
 
 interface PastaCardProps {
