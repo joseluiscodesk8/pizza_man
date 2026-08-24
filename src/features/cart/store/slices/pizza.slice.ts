@@ -2,7 +2,7 @@ import type { StateCreator } from "zustand";
 
 import type {
   CartItemAddition,
-  CartItemData
+  PizzaCartItem
 } from "../../types/cart.types";
 
 import type {
@@ -66,7 +66,7 @@ export const createPizzaCartSlice: StateCreator<
       return;
     }
 
-    const newItem: CartItemData = {
+    const newItem: PizzaCartItem = {
       id: itemId,
 
       type: "pizza",

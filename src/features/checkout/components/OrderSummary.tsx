@@ -2,6 +2,11 @@
 
 import type { CartItemData } from "@/features/cart";
 
+import {
+  getItemAdditions,
+  getItemUnitTotal
+} from "@/features/cart/utils/cart-item.utils";
+
 import styles from "../../../styles/index.module.scss";
 
 interface OrderSummaryProps {
@@ -20,16 +25,10 @@ export function OrderSummary({
       <h2>Resumen del pedido</h2>
 
       {items.map((item) => {
-        const additionsTotal =
-          item.additions.reduce(
-            (total, addition) =>
-              total + addition.price,
-            0
-          );
+        const additions = getItemAdditions(item);
 
         const unitTotal =
-          item.unitPrice +
-          additionsTotal;
+          getItemUnitTotal(item);
 
         const itemTotal =
           unitTotal * item.quantity;
@@ -40,9 +39,27 @@ export function OrderSummary({
               {item.productName}
             </h3>
 
-            {item.sizeName && (
+            {item.type === "pizza" && (
               <p>
                 Tamaño: {item.sizeName}
+              </p>
+            )}
+
+            {item.type === "pasta" && (
+              <p>
+                Tipo: {item.pastaTypeName}
+              </p>
+            )}
+
+            {additions.length > 0 && (
+              <p>
+                Adiciones:{" "}
+                {additions
+                  .map(
+                    (addition) =>
+                      addition.name
+                  )
+                  .join(", ")}
               </p>
             )}
 

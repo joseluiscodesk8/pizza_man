@@ -5,6 +5,8 @@ import type {
   ItemsSlice
 } from "../../types/cart.state.types";
 
+import { getItemUnitTotal } from "../../utils/cart-item.utils";
+
 export const createItemsSlice: StateCreator<
   CartState,
   [],
@@ -85,24 +87,10 @@ export const createItemsSlice: StateCreator<
   getSubtotal: () => {
     return get().items.reduce(
       (total, item) => {
-        const additionsTotal =
-          item.additions.reduce(
-            (
-              additionTotal,
-              addition
-            ) =>
-              additionTotal +
-              addition.price,
-            0
-          );
-
-        const itemUnitTotal =
-          item.unitPrice +
-          additionsTotal;
-
         return (
           total +
-          itemUnitTotal * item.quantity
+          getItemUnitTotal(item) *
+            item.quantity
         );
       },
       0

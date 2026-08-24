@@ -1,7 +1,11 @@
 export type {
   CartItemData,
   CartItemAddition,
-  CartItemType
+  CartItemType,
+  PizzaCartItem,
+  PastaCartItem,
+  DrinkCartItem,
+  PromotionCartItem
 } from "./types/cart.types";
 
 export {

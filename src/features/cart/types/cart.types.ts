@@ -10,22 +10,57 @@ export interface CartItemAddition {
   price: number;
 }
 
-export interface CartItemData {
+// ====================================================
+// BASE — campos comunes a cualquier item del carrito
+// ====================================================
+
+interface BaseCartItemData {
   id: string;
-  type: CartItemType;
 
   productId: string;
   productName: string;
 
-  sizeId?: string;
-  sizeName?: string;
-
-  pastaTypeId?: string;
-  pastaTypeName?: string;
-
   unitPrice: number;
-
-  additions: CartItemAddition[];
 
   quantity: number;
 }
+
+// ====================================================
+// VARIANTES — una por tipo de producto
+// ====================================================
+
+export interface PizzaCartItem extends BaseCartItemData {
+  type: "pizza";
+
+  sizeId: string;
+  sizeName: string;
+
+  additions: CartItemAddition[];
+}
+
+export interface PastaCartItem extends BaseCartItemData {
+  type: "pasta";
+
+  pastaTypeId: string;
+  pastaTypeName: string;
+
+  additions: CartItemAddition[];
+}
+
+export interface DrinkCartItem extends BaseCartItemData {
+  type: "drink";
+}
+
+export interface PromotionCartItem extends BaseCartItemData {
+  type: "promotion";
+}
+
+// ====================================================
+// UNION DISCRIMINADA — el discriminante es `type`
+// ====================================================
+
+export type CartItemData =
+  | PizzaCartItem
+  | PastaCartItem
+  | DrinkCartItem
+  | PromotionCartItem;

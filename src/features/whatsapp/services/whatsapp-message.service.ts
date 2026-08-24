@@ -1,5 +1,10 @@
 import type { Order } from "@/features/checkout";
 import { AddressService } from "@/features/checkout";
+import {
+  getItemAdditions,
+  getItemTotal,
+  getItemUnitTotal
+} from "@/features/cart/utils/cart-item.utils";
 
 export class WhatsAppMessageService {
   generate(order: Order): string {
@@ -22,29 +27,30 @@ export class WhatsAppMessageService {
     for (const item of order.items) {
       lines.push(`${item.quantity}x ${item.productName}`);
 
-      if (item.sizeName) {
+      if (item.type === "pizza") {
         lines.push(`   Tamaño: ${item.sizeName}`);
       }
 
-      if (item.additions.length > 0) {
-        const additions = item.additions
+      if (item.type === "pasta") {
+        lines.push(`   Tipo de pasta: ${item.pastaTypeName}`);
+      }
+
+      const additions = getItemAdditions(item);
+
+      if (additions.length > 0) {
+        const additionsText = additions
           .map(
             (addition) =>
               `${addition.name} (${this.formatCurrency(addition.price)})`,
           )
           .join(", ");
 
-        lines.push(`   Adiciones: ${additions}`);
+        lines.push(`   Adiciones: ${additionsText}`);
       }
 
-      const additionsTotal = item.additions.reduce(
-        (total, addition) => total + addition.price,
-        0,
-      );
+      const unitTotal = getItemUnitTotal(item);
 
-      const unitTotal = item.unitPrice + additionsTotal;
-
-      const itemTotal = unitTotal * item.quantity;
+      const itemTotal = getItemTotal(item);
 
       lines.push(`   Precio unitario: ${this.formatCurrency(unitTotal)}`);
 

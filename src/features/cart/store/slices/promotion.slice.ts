@@ -1,6 +1,6 @@
 import type { StateCreator } from "zustand";
 
-import type { CartItemData } from "../../types/cart.types";
+import type { PromotionCartItem } from "../../types/cart.types";
 
 import type {
   CartState,
@@ -39,7 +39,7 @@ export const createPromotionCartSlice: StateCreator<
       return;
     }
 
-    const newItem: CartItemData = {
+    const newItem: PromotionCartItem = {
       id: itemId,
 
       type: "promotion",
@@ -49,8 +49,6 @@ export const createPromotionCartSlice: StateCreator<
       productName: input.productName,
 
       unitPrice: input.unitPrice,
-
-      additions: [],
 
       quantity: input.quantity ?? 1
     };
