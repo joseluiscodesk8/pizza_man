@@ -1,13 +1,9 @@
-import pizzasData from "@/data/pizza/pizzas.json";
 import ingredientsData from "@/data/shared/ingredients.json";
-import sizesData from "@/data/pizza/sizes.json";
 import drinksData from "@/data/shared/drinks.json";
 import promotionsData from "@/data/shared/promotions.json";
 import additionsData from "@/data/shared/additions.json";
 import categoriesData from "@/data/shared/categories.json";
 import menuTypesData from "@/data/shared/menuTypes.json";
-import pastasData from "@/data/pasta/pastas.json";
-import pastaTypesData from "@/data/pasta/pastaTypes.json";
 
 import type {
   Addition,
@@ -24,6 +20,8 @@ import type {
 } from "@/features/menu";
 
 import type { MenuRepository } from "./menu.repository";
+import { JsonPastaRepository } from "./json-pasta.repository";
+import { JsonPizzaRepository } from "./json-pizza.repository";
 
 function mapPromotionItem(
   item: {
@@ -58,16 +56,42 @@ function mapPromotionItem(
 export class JsonMenuRepository
   implements MenuRepository
 {
-  async getPizzas(): Promise<Pizza[]> {
-    return pizzasData;
-  }
+  private readonly pizzaRepository =
+    new JsonPizzaRepository();
 
-  async getIngredients(): Promise<Ingredient[]> {
-    return ingredientsData;
+  private readonly pastaRepository =
+    new JsonPastaRepository();
+
+  // ====================================================
+  // PIZZA (delegado a JsonPizzaRepository)
+  // ====================================================
+
+  async getPizzas(): Promise<Pizza[]> {
+    return this.pizzaRepository.getPizzas();
   }
 
   async getSizes(): Promise<Size[]> {
-    return sizesData;
+    return this.pizzaRepository.getSizes();
+  }
+
+  // ====================================================
+  // PASTA (delegado a JsonPastaRepository)
+  // ====================================================
+
+  async getPastas(): Promise<Pasta[]> {
+    return this.pastaRepository.getPastas();
+  }
+
+  async getPastaTypes(): Promise<PastaType[]> {
+    return this.pastaRepository.getPastaTypes();
+  }
+
+  // ====================================================
+  // COMPARTIDO
+  // ====================================================
+
+  async getIngredients(): Promise<Ingredient[]> {
+    return ingredientsData;
   }
 
   async getDrinks(): Promise<Drink[]> {
@@ -96,12 +120,4 @@ export class JsonMenuRepository
   async getMenuTypes(): Promise<MenuType[]> {
     return menuTypesData;
   }
-
-  async getPastas(): Promise<Pasta[]> {
-  return pastasData;
-}
-
-async getPastaTypes(): Promise<PastaType[]> {
-  return pastaTypesData;
-}
 }

@@ -1,25 +1,22 @@
 import type {
   Addition,
+  Category,
   Drink,
   Ingredient,
-  Category,
   MenuType,
-  Pasta,
-  PastaType,
-  Pizza,
-  Promotion,
-  Size
+  Promotion
 } from "@/features/menu";
 
-export interface MenuRepository {
-  getPizzas(): Promise<Pizza[]>;
+import type { PastaRepository } from "./pasta.repository";
+import type { PizzaRepository } from "./pizza.repository";
+
+export interface MenuRepository
+  extends PizzaRepository,
+    PastaRepository {
   getIngredients(): Promise<Ingredient[]>;
-  getSizes(): Promise<Size[]>;
   getDrinks(): Promise<Drink[]>;
   getPromotions(): Promise<Promotion[]>;
   getAdditions(): Promise<Addition[]>;
   getCategories(): Promise<Category[]>;
   getMenuTypes(): Promise<MenuType[]>;
-  getPastas(): Promise<Pasta[]>;
-  getPastaTypes(): Promise<PastaType[]>;
 }
