@@ -12,6 +12,7 @@ import type {
 import { useCartStore } from "@/features/cart";
 
 import { CategoryNav } from "./shared/CategoryNav";
+import { DessertCard } from "./dessert/DessertCard";
 import { DrinkCard } from "./shared/DrinkCard";
 import { MenuTypeNav } from "./shared/MenuTypeNav";
 import { PastaCard } from "./pasta/PastaCard";
@@ -27,6 +28,7 @@ export function Menu({
   specialties,
   drinks,
   promotions,
+  desserts,
   additions,
   extras,
   categories,
@@ -50,6 +52,10 @@ export function Menu({
 
   const addSpecialty = useCartStore(
     (state) => state.addSpecialty
+  );
+
+  const addDessert = useCartStore(
+    (state) => state.addDessert
   );
 
   // =====================================================
@@ -139,6 +145,15 @@ export function Menu({
       ? specialties.filter(
           (specialty) =>
             specialty.categoryId ===
+            selectedCategoryId
+        )
+      : [];
+
+  const dessertsToShow =
+    selectedTypeId === "dessert"
+      ? desserts.filter(
+          (dessert) =>
+            dessert.categoryId ===
             selectedCategoryId
         )
       : [];
@@ -350,6 +365,24 @@ export function Menu({
     });
   };
 
+  const handleAddDessert = (
+    dessertId: string
+  ) => {
+    const dessert = desserts.find(
+      (item) => item.id === dessertId
+    );
+
+    if (!dessert) {
+      return;
+    }
+
+    addDessert({
+      productId: dessert.id,
+      productName: dessert.name,
+      unitPrice: dessert.price
+    });
+  };
+
   return (
     <main className={styles.menu}>
       <h1>Menú</h1>
@@ -511,6 +544,35 @@ export function Menu({
                   key={promotion.id}
                   promotion={promotion}
                   onAdd={handleAddPromotion}
+                />
+              ))}
+            </div>
+          )}
+        </section>
+      )}
+
+      {/* =====================================================
+          POSTRES (solo si el tipo seleccionado es "dessert")
+          ===================================================== */}
+
+      {selectedTypeId === "dessert" && (
+        <section className={styles.section}>
+          <h2>
+            {selectedCategory?.name ?? "Postres"}
+          </h2>
+
+          {dessertsToShow.length === 0 ? (
+            <p>
+              No hay productos disponibles en esta
+              categoría todavía.
+            </p>
+          ) : (
+            <div className={styles.products}>
+              {dessertsToShow.map((dessert) => (
+                <DessertCard
+                  key={dessert.id}
+                  dessert={dessert}
+                  onAdd={handleAddDessert}
                 />
               ))}
             </div>

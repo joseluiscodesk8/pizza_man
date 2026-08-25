@@ -40,5 +40,11 @@
     "name": "Combos",
     "description": "Combos especiales para compartir.",
     "typeId": "promotion"
+  },
+  {
+    "id": "postres",
+    "name": "Postres",
+    "description": "Postres para disfrutar.",
+    "typeId": "dessert"
   }
 ]

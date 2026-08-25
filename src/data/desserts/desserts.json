@@ -1,0 +1,20 @@
+[
+  {
+    "id": "marquesa-choco",
+    "name": "Marquesa di Choco",
+    "description": "",
+    "image": "/images/desserts/postres.webp",
+    "categoryId": "postres",
+    "price": 10000,
+    "available": true
+  },
+  {
+    "id": "marquesa-black-white",
+    "name": "Marquesa Black & White",
+    "description": "",
+    "image": "/images/desserts/postres.webp",
+    "categoryId": "postres",
+    "price": 10000,
+    "available": true
+  }
+]

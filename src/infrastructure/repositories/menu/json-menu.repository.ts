@@ -8,6 +8,7 @@ import menuTypesData from "@/data/shared/menuTypes.json";
 import type {
   Addition,
   Category,
+  Dessert,
   Drink,
   Ingredient,
   MenuType,
@@ -21,6 +22,7 @@ import type {
 } from "@/features/menu";
 
 import type { MenuRepository } from "./menu.repository";
+import { JsonDessertRepository } from "./json-dessert.repository";
 import { JsonPastaRepository } from "./json-pasta.repository";
 import { JsonPizzaRepository } from "./json-pizza.repository";
 import { JsonSpecialtyRepository } from "./json-specialty.repository";
@@ -67,6 +69,9 @@ export class JsonMenuRepository
   private readonly specialtyRepository =
     new JsonSpecialtyRepository();
 
+  private readonly dessertRepository =
+    new JsonDessertRepository();
+
   // ====================================================
   // PIZZA (delegado a JsonPizzaRepository)
   // ====================================================
@@ -101,6 +106,14 @@ export class JsonMenuRepository
 
   async getExtras(): Promise<Addition[]> {
     return this.specialtyRepository.getExtras();
+  }
+
+  // ====================================================
+  // POSTRES (delegado a JsonDessertRepository)
+  // ====================================================
+
+  async getDesserts(): Promise<Dessert[]> {
+    return this.dessertRepository.getDesserts();
   }
 
   // ====================================================

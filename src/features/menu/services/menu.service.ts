@@ -1,6 +1,7 @@
 import type {
   Addition,
   Category,
+  Dessert,
   Drink,
   Ingredient,
   MenuType,
@@ -20,6 +21,7 @@ import {
 
 import type { MenuRepository } from "@/infrastructure/repositories/menu/menu.repository";
 
+import { DessertService } from "./dessert.service";
 import { PastaService } from "./pasta.service";
 import { PizzaService } from "./pizza.service";
 import { SpecialtyService } from "./specialty.service";
@@ -35,6 +37,7 @@ export interface MenuPageData {
   specialties: Specialty[];
   drinks: Drink[];
   promotions: Promotion[];
+  desserts: Dessert[];
   additions: Addition[];
   extras: Addition[];
   categories: Category[];
@@ -45,11 +48,13 @@ export class MenuService {
   private readonly pizzaService: PizzaService;
   private readonly pastaService: PastaService;
   private readonly specialtyService: SpecialtyService;
+  private readonly dessertService: DessertService;
 
   constructor(private readonly repository: MenuRepository) {
     this.pizzaService = new PizzaService(repository);
     this.pastaService = new PastaService(repository);
     this.specialtyService = new SpecialtyService(repository);
+    this.dessertService = new DessertService(repository);
   }
 
   // ====================================================
@@ -101,6 +106,14 @@ export class MenuService {
   }
 
   // ====================================================
+  // POSTRES (delegado a DessertService)
+  // ====================================================
+
+  async getDesserts(): Promise<Dessert[]> {
+    return this.dessertService.getDesserts();
+  }
+
+  // ====================================================
   // COMPARTIDO (sin lógica propia, pasa directo al repositorio)
   // ====================================================
 
@@ -140,6 +153,7 @@ export class MenuService {
       specialties,
       drinks,
       promotions,
+      desserts,
       additions,
       extras,
       categories,
@@ -150,6 +164,7 @@ export class MenuService {
       this.getSpecialties(),
       this.getDrinks(),
       this.getPromotions(),
+      this.getDesserts(),
       this.getAdditions(),
       this.getExtras(),
       this.getCategories(),
@@ -162,6 +177,7 @@ export class MenuService {
       specialties,
       drinks,
       promotions,
+      desserts,
       additions,
       extras,
       categories,

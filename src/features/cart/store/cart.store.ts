@@ -3,6 +3,7 @@ import { persist } from "zustand/middleware";
 
 import type { CartState } from "../types/cart.state.types";
 
+import { createDessertCartSlice } from "./slices/dessert.slice";
 import { createDrinkCartSlice } from "./slices/drink.slice";
 import { createItemsSlice } from "./slices/items.slice";
 import { createPastaCartSlice } from "./slices/pasta.slice";
@@ -22,6 +23,9 @@ export const useCartStore =
           ...args
         ),
         ...createSpecialtyCartSlice(
+          ...args
+        ),
+        ...createDessertCartSlice(
           ...args
         )
       }),

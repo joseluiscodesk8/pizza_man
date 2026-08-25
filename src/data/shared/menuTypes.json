@@ -28,5 +28,11 @@
     "name": "Promociones",
     "description": "Combos y ofertas especiales",
     "available": true
+  },
+  {
+    "id": "dessert",
+    "name": "Postres",
+    "description": "Postres para disfrutar",
+    "available": true
   }
 ]

@@ -133,6 +133,23 @@ export interface SpecialtyCartSlice {
 }
 
 // ====================================================
+// DESSERT
+// ====================================================
+
+export interface AddDessertInput {
+  productId: string;
+  productName: string;
+
+  unitPrice: number;
+
+  quantity?: number;
+}
+
+export interface DessertCartSlice {
+  addDessert: (input: AddDessertInput) => void;
+}
+
+// ====================================================
 // COMBINADO — lo que finalmente expone useCartStore
 // ====================================================
 
@@ -142,4 +159,5 @@ export type CartState =
     PastaCartSlice &
     DrinkCartSlice &
     PromotionCartSlice &
-    SpecialtyCartSlice;
+    SpecialtyCartSlice &
+    DessertCartSlice;
