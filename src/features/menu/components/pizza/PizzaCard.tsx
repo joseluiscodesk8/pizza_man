@@ -7,11 +7,8 @@ import type {
   PizzaDetails
 } from "@/features/menu";
 
-import styles from "../../../../styles/index.module.scss";
-
-import { AdditionSelector } from "../shared/AdditionSelector";
-import { IngredientSelector } from "../shared/IngredientSelector";
 import { SizeSelector } from "../pizza/SizeSelector";
+import { ProductCard } from "../shared/ProductCard";
 
 interface PizzaCardProps {
   pizza: PizzaDetails;
@@ -38,14 +35,6 @@ export function PizzaCard({
     setSelectedSizeId
   ] = useState(defaultSizeId);
 
-  const [
-    selectedAdditionIds,
-    setSelectedAdditionIds
-  ] = useState<string[]>([]);
-
-  const [added, setAdded] =
-    useState(false);
-
   const selectedPrice = useMemo(() => {
     return (
       pizza.prices.find(
@@ -58,53 +47,9 @@ export function PizzaCard({
     selectedSizeId
   ]);
 
-  const additionsPrice = useMemo(() => {
-    return selectedAdditionIds.reduce(
-      (total, additionId) => {
-        const addition =
-          additions.find(
-            (item) =>
-              item.id === additionId
-          );
-
-        return (
-          total +
-          (addition?.price ?? 0)
-        );
-      },
-      0
-    );
-  }, [
-    additions,
-    selectedAdditionIds
-  ]);
-
-  const totalPrice =
-    selectedPrice + additionsPrice;
-
-  const handleAdditionChange = (
-    additionId: string
+  const handleAdd = (
+    additionIds: string[]
   ) => {
-    setSelectedAdditionIds(
-      (current) => {
-        if (
-          current.includes(additionId)
-        ) {
-          return current.filter(
-            (id) =>
-              id !== additionId
-          );
-        }
-
-        return [
-          ...current,
-          additionId
-        ];
-      }
-    );
-  };
-
-  const handleAdd = () => {
     if (!selectedSizeId) {
       return;
     }
@@ -112,78 +57,32 @@ export function PizzaCard({
     onAdd({
       pizzaId: pizza.id,
       sizeId: selectedSizeId,
-      additionIds:
-        selectedAdditionIds,
+      additionIds,
       quantity: 1
     });
-
-    setAdded(true);
-
-    setTimeout(() => {
-      setAdded(false);
-    }, 2000);
   };
 
   return (
-    <article className={styles.pizzaCard}>
-      {pizza.image && (
-        <img
-          src={pizza.image}
-          alt={pizza.name}
-          width={300}
-          height={200}
+    <ProductCard
+      imageUrl={pizza.image}
+      name={pizza.name}
+      description={pizza.description}
+      ingredients={pizza.ingredients}
+      variantSelector={
+        <SizeSelector
+          sizes={pizza.sizes}
+          selectedSizeId={
+            selectedSizeId
+          }
+          onChange={
+            setSelectedSizeId
+          }
         />
-      )}
-
-      <h3>{pizza.name}</h3>
-
-      <p>{pizza.description}</p>
-
-      <IngredientSelector
-        ingredients={
-          pizza.ingredients
-        }
-      />
-
-      <SizeSelector
-        sizes={pizza.sizes}
-        selectedSizeId={
-          selectedSizeId
-        }
-        onChange={
-          setSelectedSizeId
-        }
-      />
-
-      <AdditionSelector
-        additions={additions}
-        selectedAdditionIds={
-          selectedAdditionIds
-        }
-        onChange={
-          handleAdditionChange
-        }
-      />
-
-      <strong>
-        $
-        {totalPrice.toLocaleString(
-          "es-CO"
-        )}
-      </strong>
-
-      <button
-        type="button"
-        onClick={handleAdd}
-      >
-        Agregar al pedido
-      </button>
-
-      {added && (
-        <p>
-          ✓ Pizza agregada al carrito
-        </p>
-      )}
-    </article>
+      }
+      unitPrice={selectedPrice}
+      additions={additions}
+      addedLabel="✓ Pizza agregada al carrito"
+      onAdd={handleAdd}
+    />
   );
 }

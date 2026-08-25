@@ -1,17 +1,14 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 
 import type {
   Addition,
   PastaDetails
 } from "@/features/menu";
 
-import styles from "../../../../styles/index.module.scss";
-
-import { AdditionSelector } from "../shared/AdditionSelector";
-import { IngredientSelector } from "../shared/IngredientSelector";
 import { PastaTypeSelector } from "./PastaTypeSelector";
+import { ProductCard } from "../shared/ProductCard";
 
 interface PastaCardProps {
   pasta: PastaDetails;
@@ -38,61 +35,9 @@ export function PastaCard({
     setSelectedPastaTypeId
   ] = useState(defaultPastaTypeId);
 
-  const [
-    selectedAdditionIds,
-    setSelectedAdditionIds
-  ] = useState<string[]>([]);
-
-  const [added, setAdded] =
-    useState(false);
-
-  const additionsPrice = useMemo(() => {
-    return selectedAdditionIds.reduce(
-      (total, additionId) => {
-        const addition =
-          additions.find(
-            (item) =>
-              item.id === additionId
-          );
-
-        return (
-          total +
-          (addition?.price ?? 0)
-        );
-      },
-      0
-    );
-  }, [
-    additions,
-    selectedAdditionIds
-  ]);
-
-  const totalPrice =
-    pasta.price + additionsPrice;
-
-  const handleAdditionChange = (
-    additionId: string
+  const handleAdd = (
+    additionIds: string[]
   ) => {
-    setSelectedAdditionIds(
-      (current) => {
-        if (
-          current.includes(additionId)
-        ) {
-          return current.filter(
-            (id) =>
-              id !== additionId
-          );
-        }
-
-        return [
-          ...current,
-          additionId
-        ];
-      }
-    );
-  };
-
-  const handleAdd = () => {
     if (!selectedPastaTypeId) {
       return;
     }
@@ -100,78 +45,32 @@ export function PastaCard({
     onAdd({
       pastaId: pasta.id,
       pastaTypeId: selectedPastaTypeId,
-      additionIds:
-        selectedAdditionIds,
+      additionIds,
       quantity: 1
     });
-
-    setAdded(true);
-
-    setTimeout(() => {
-      setAdded(false);
-    }, 2000);
   };
 
   return (
-    <article className={styles.pizzaCard}>
-      {pasta.image && (
-        <img
-          src={pasta.image}
-          alt={pasta.name}
-          width={300}
-          height={200}
+    <ProductCard
+      imageUrl={pasta.image}
+      name={pasta.name}
+      description={pasta.description}
+      ingredients={pasta.ingredients}
+      variantSelector={
+        <PastaTypeSelector
+          pastaTypes={pasta.pastaTypes}
+          selectedPastaTypeId={
+            selectedPastaTypeId
+          }
+          onChange={
+            setSelectedPastaTypeId
+          }
         />
-      )}
-
-      <h3>{pasta.name}</h3>
-
-      <p>{pasta.description}</p>
-
-      <IngredientSelector
-        ingredients={
-          pasta.ingredients
-        }
-      />
-
-      <PastaTypeSelector
-        pastaTypes={pasta.pastaTypes}
-        selectedPastaTypeId={
-          selectedPastaTypeId
-        }
-        onChange={
-          setSelectedPastaTypeId
-        }
-      />
-
-      <AdditionSelector
-        additions={additions}
-        selectedAdditionIds={
-          selectedAdditionIds
-        }
-        onChange={
-          handleAdditionChange
-        }
-      />
-
-      <strong>
-        $
-        {totalPrice.toLocaleString(
-          "es-CO"
-        )}
-      </strong>
-
-      <button
-        type="button"
-        onClick={handleAdd}
-      >
-        Agregar al pedido
-      </button>
-
-      {added && (
-        <p>
-          ✓ Pasta agregada al carrito
-        </p>
-      )}
-    </article>
+      }
+      unitPrice={pasta.price}
+      additions={additions}
+      addedLabel="✓ Pasta agregada al carrito"
+      onAdd={handleAdd}
+    />
   );
 }
