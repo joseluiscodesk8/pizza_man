@@ -26,6 +26,8 @@ export {
   createMenuService
 } from "./services/menu.service";
 
+export type { MenuPageData } from "./services/menu.service";
+
 export { Menu } from "./components/Menu";
 
 export { MenuTypeNav } from "./components/shared/MenuTypeNav";

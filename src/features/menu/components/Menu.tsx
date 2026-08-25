@@ -2,19 +2,11 @@
 
 import { useMemo, useState } from "react";
 
-import Link from "next/link";
-
 import styles from "../../../styles/index.module.scss";
 
 import type {
   Addition,
-  Category,
-  Drink,
-  MenuType,
-  PastaDetails,
-  PastaType,
-  PizzaDetails,
-  Promotion
+  MenuPageData
 } from "@/features/menu";
 
 import { useCartStore } from "@/features/cart";
@@ -26,15 +18,7 @@ import { PastaCard } from "./pasta/PastaCard";
 import { PizzaCard } from "./pizza/PizzaCard";
 import { PromotionCard } from "./shared/PromotionCard";
 
-interface MenuProps {
-  pizzas: PizzaDetails[];
-  pastas: PastaDetails[];
-  drinks: Drink[];
-  promotions: Promotion[];
-  additions: Addition[];
-  categories: Category[];
-  menuTypes: MenuType[];
-}
+type MenuProps = MenuPageData;
 
 export function Menu({
   pizzas,

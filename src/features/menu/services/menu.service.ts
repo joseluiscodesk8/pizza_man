@@ -22,6 +22,21 @@ import type { MenuRepository } from "@/infrastructure/repositories/menu/menu.rep
 import { PastaService } from "./pasta.service";
 import { PizzaService } from "./pizza.service";
 
+// ====================================================
+// DATOS DE LA PÁGINA DEL MENÚ — todo lo que page.tsx
+// necesita en una sola llamada
+// ====================================================
+
+export interface MenuPageData {
+  pizzas: PizzaDetails[];
+  pastas: PastaDetails[];
+  drinks: Drink[];
+  promotions: Promotion[];
+  additions: Addition[];
+  categories: Category[];
+  menuTypes: MenuType[];
+}
+
 export class MenuService {
   private readonly pizzaService: PizzaService;
   private readonly pastaService: PastaService;
@@ -93,6 +108,41 @@ export class MenuService {
 
   async getMenuTypes(): Promise<MenuType[]> {
     return this.repository.getMenuTypes();
+  }
+
+  // ====================================================
+  // PÁGINA DEL MENÚ — agrega aquí cada Promise.all nuevo
+  // cuando agregues un tipo de producto (page.tsx no cambia)
+  // ====================================================
+
+  async getMenuPageData(): Promise<MenuPageData> {
+    const [
+      pizzas,
+      pastas,
+      drinks,
+      promotions,
+      additions,
+      categories,
+      menuTypes
+    ] = await Promise.all([
+      this.getPizzaDetails(),
+      this.getPastaDetails(),
+      this.getDrinks(),
+      this.getPromotions(),
+      this.getAdditions(),
+      this.getCategories(),
+      this.getMenuTypes()
+    ]);
+
+    return {
+      pizzas,
+      pastas,
+      drinks,
+      promotions,
+      additions,
+      categories,
+      menuTypes
+    };
   }
 }
 
