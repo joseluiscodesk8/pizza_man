@@ -1,38 +1,47 @@
 [
   {
-    "id": "coca-cola-400",
-    "name": "Coca-Cola",
-    "description": "Coca-Cola 400 ml",
+    "id": "coca-cola-lata",
+    "name": "Coca Cola Lata",
+    "description": "",
     "image": "/images/drinks/limonada.jpg",
     "categoryId": "gaseosas",
-    "price": 5000,
+    "price": 6000,
     "available": true
   },
   {
-    "id": "coca-cola-zero-400",
-    "name": "Coca-Cola Zero",
-    "description": "Coca-Cola Zero 400 ml",
+    "id": "gaseosas-1lt",
+    "name": "Gaseosas 1LT",
+    "description": "",
     "image": "/images/drinks/limonada.jpg",
     "categoryId": "gaseosas",
-    "price": 5000,
+    "price": 7000,
     "available": true
   },
   {
-    "id": "sprite-400",
-    "name": "Sprite",
-    "description": "Sprite 400 ml",
+    "id": "juguito-hit",
+    "name": "Juguito Hit",
+    "description": "Frutos amarillos / Frutos rojos",
     "image": "/images/drinks/limonada.jpg",
     "categoryId": "gaseosas",
-    "price": 5000,
+    "price": 3000,
     "available": true
   },
   {
-    "id": "water-600",
-    "name": "Agua",
-    "description": "Agua mineral 600 ml",
+    "id": "agua-mineral",
+    "name": "Agua Mineral",
+    "description": "",
     "image": "/images/drinks/limonada.jpg",
     "categoryId": "gaseosas",
-    "price": 4000,
+    "price": 3000,
+    "available": true
+  },
+  {
+    "id": "cerveza-nacional",
+    "name": "Cerveza Nacional",
+    "description": "Opciones: Águila normal, Águila light, Andina, Poker",
+    "image": "/images/drinks/limonada.jpg",
+    "categoryId": "gaseosas",
+    "price": 5000,
     "available": true
   }
 ]
