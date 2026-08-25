@@ -19,7 +19,7 @@ interface ProductCardProps {
   imageUrl?: string;
   name: string;
   description: string;
-  ingredients: Ingredient[];
+  ingredients?: Ingredient[];
 
   // Selector específico del producto (tamaño para pizza,
   // tipo de pasta para pasta)
@@ -147,9 +147,11 @@ export function ProductCard({
 
       <p>{description}</p>
 
-      <IngredientSelector
-        ingredients={ingredients}
-      />
+      {ingredients && ingredients.length > 0 && (
+        <IngredientSelector
+          ingredients={ingredients}
+        />
+      )}
 
       {variantSelector}
 

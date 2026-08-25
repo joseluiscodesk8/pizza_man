@@ -5,7 +5,8 @@ export type {
   PizzaCartItem,
   PastaCartItem,
   DrinkCartItem,
-  PromotionCartItem
+  PromotionCartItem,
+  SpecialtyCartItem
 } from "./types/cart.types";
 
 export {

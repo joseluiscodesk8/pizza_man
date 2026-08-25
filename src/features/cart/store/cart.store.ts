@@ -8,6 +8,7 @@ import { createItemsSlice } from "./slices/items.slice";
 import { createPastaCartSlice } from "./slices/pasta.slice";
 import { createPizzaCartSlice } from "./slices/pizza.slice";
 import { createPromotionCartSlice } from "./slices/promotion.slice";
+import { createSpecialtyCartSlice } from "./slices/specialty.slice";
 
 export const useCartStore =
   create<CartState>()(
@@ -18,6 +19,9 @@ export const useCartStore =
         ...createPastaCartSlice(...args),
         ...createDrinkCartSlice(...args),
         ...createPromotionCartSlice(
+          ...args
+        ),
+        ...createSpecialtyCartSlice(
           ...args
         )
       }),

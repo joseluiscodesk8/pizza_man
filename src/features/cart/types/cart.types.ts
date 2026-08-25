@@ -2,7 +2,8 @@ export type CartItemType =
   | "pizza"
   | "pasta"
   | "drink"
-  | "promotion";
+  | "promotion"
+  | "specialty";
 
 export interface CartItemAddition {
   id: string;
@@ -55,6 +56,12 @@ export interface PromotionCartItem extends BaseCartItemData {
   type: "promotion";
 }
 
+export interface SpecialtyCartItem extends BaseCartItemData {
+  type: "specialty";
+
+  additions: CartItemAddition[];
+}
+
 // ====================================================
 // UNION DISCRIMINADA — el discriminante es `type`
 // ====================================================
@@ -63,4 +70,5 @@ export type CartItemData =
   | PizzaCartItem
   | PastaCartItem
   | DrinkCartItem
-  | PromotionCartItem;
+  | PromotionCartItem
+  | SpecialtyCartItem;

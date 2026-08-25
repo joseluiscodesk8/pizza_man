@@ -16,12 +16,14 @@ import type {
   Pizza,
   Promotion,
   PromotionItem,
-  Size
+  Size,
+  Specialty
 } from "@/features/menu";
 
 import type { MenuRepository } from "./menu.repository";
 import { JsonPastaRepository } from "./json-pasta.repository";
 import { JsonPizzaRepository } from "./json-pizza.repository";
+import { JsonSpecialtyRepository } from "./json-specialty.repository";
 
 function mapPromotionItem(
   item: {
@@ -62,6 +64,9 @@ export class JsonMenuRepository
   private readonly pastaRepository =
     new JsonPastaRepository();
 
+  private readonly specialtyRepository =
+    new JsonSpecialtyRepository();
+
   // ====================================================
   // PIZZA (delegado a JsonPizzaRepository)
   // ====================================================
@@ -84,6 +89,18 @@ export class JsonMenuRepository
 
   async getPastaTypes(): Promise<PastaType[]> {
     return this.pastaRepository.getPastaTypes();
+  }
+
+  // ====================================================
+  // ESPECIALIDADES (delegado a JsonSpecialtyRepository)
+  // ====================================================
+
+  async getSpecialties(): Promise<Specialty[]> {
+    return this.specialtyRepository.getSpecialties();
+  }
+
+  async getExtras(): Promise<Addition[]> {
+    return this.specialtyRepository.getExtras();
   }
 
   // ====================================================

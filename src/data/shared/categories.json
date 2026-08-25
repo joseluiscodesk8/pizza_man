@@ -24,6 +24,12 @@
     "typeId": "pasta"
   },
   {
+    "id": "especiales-del-man",
+    "name": "Especiales del Man",
+    "description": "Pizzandwiches, burgers y más.",
+    "typeId": "specialty"
+  },
+  {
     "id": "gaseosas",
     "name": "Gaseosas",
     "description": "Bebidas gaseosas frías.",

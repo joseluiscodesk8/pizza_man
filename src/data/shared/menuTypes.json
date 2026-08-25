@@ -12,6 +12,12 @@
     "available": true
   },
   {
+    "id": "specialty",
+    "name": "Especiales del Man",
+    "description": "Especialidades de la casa",
+    "available": true
+  },
+  {
     "id": "drink",
     "name": "Bebidas",
     "description": "Bebidas para acompañar tu pedido",

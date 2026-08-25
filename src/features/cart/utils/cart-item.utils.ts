@@ -4,7 +4,7 @@ import type {
 } from "../types/cart.types";
 
 // ====================================================
-// ADDITIONS — solo pizza y pasta tienen adiciones
+// ADDITIONS — pizza, pasta y specialty tienen adiciones
 // ====================================================
 
 export function getItemAdditions(
@@ -12,7 +12,8 @@ export function getItemAdditions(
 ): CartItemAddition[] {
   if (
     item.type === "pizza" ||
-    item.type === "pasta"
+    item.type === "pasta" ||
+    item.type === "specialty"
   ) {
     return item.additions;
   }

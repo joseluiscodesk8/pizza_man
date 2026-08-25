@@ -10,7 +10,8 @@ import type {
   Pizza,
   PizzaDetails,
   Promotion,
-  Size
+  Size,
+  Specialty
 } from "@/features/menu";
 
 import {
@@ -21,6 +22,7 @@ import type { MenuRepository } from "@/infrastructure/repositories/menu/menu.rep
 
 import { PastaService } from "./pasta.service";
 import { PizzaService } from "./pizza.service";
+import { SpecialtyService } from "./specialty.service";
 
 // ====================================================
 // DATOS DE LA PÁGINA DEL MENÚ — todo lo que page.tsx
@@ -30,9 +32,11 @@ import { PizzaService } from "./pizza.service";
 export interface MenuPageData {
   pizzas: PizzaDetails[];
   pastas: PastaDetails[];
+  specialties: Specialty[];
   drinks: Drink[];
   promotions: Promotion[];
   additions: Addition[];
+  extras: Addition[];
   categories: Category[];
   menuTypes: MenuType[];
 }
@@ -40,10 +44,12 @@ export interface MenuPageData {
 export class MenuService {
   private readonly pizzaService: PizzaService;
   private readonly pastaService: PastaService;
+  private readonly specialtyService: SpecialtyService;
 
   constructor(private readonly repository: MenuRepository) {
     this.pizzaService = new PizzaService(repository);
     this.pastaService = new PastaService(repository);
+    this.specialtyService = new SpecialtyService(repository);
   }
 
   // ====================================================
@@ -83,6 +89,18 @@ export class MenuService {
   }
 
   // ====================================================
+  // ESPECIALIDADES (delegado a SpecialtyService)
+  // ====================================================
+
+  async getSpecialties(): Promise<Specialty[]> {
+    return this.specialtyService.getSpecialties();
+  }
+
+  async getExtras(): Promise<Addition[]> {
+    return this.specialtyService.getExtras();
+  }
+
+  // ====================================================
   // COMPARTIDO (sin lógica propia, pasa directo al repositorio)
   // ====================================================
 
@@ -119,17 +137,21 @@ export class MenuService {
     const [
       pizzas,
       pastas,
+      specialties,
       drinks,
       promotions,
       additions,
+      extras,
       categories,
       menuTypes
     ] = await Promise.all([
       this.getPizzaDetails(),
       this.getPastaDetails(),
+      this.getSpecialties(),
       this.getDrinks(),
       this.getPromotions(),
       this.getAdditions(),
+      this.getExtras(),
       this.getCategories(),
       this.getMenuTypes()
     ]);
@@ -137,9 +159,11 @@ export class MenuService {
     return {
       pizzas,
       pastas,
+      specialties,
       drinks,
       promotions,
       additions,
+      extras,
       categories,
       menuTypes
     };

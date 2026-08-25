@@ -17,15 +17,18 @@ import { MenuTypeNav } from "./shared/MenuTypeNav";
 import { PastaCard } from "./pasta/PastaCard";
 import { PizzaCard } from "./pizza/PizzaCard";
 import { PromotionCard } from "./shared/PromotionCard";
+import { SpecialtyCard } from "./specialty/SpecialtyCard";
 
 type MenuProps = MenuPageData;
 
 export function Menu({
   pizzas,
   pastas,
+  specialties,
   drinks,
   promotions,
   additions,
+  extras,
   categories,
   menuTypes
 }: MenuProps) {
@@ -41,10 +44,12 @@ export function Menu({
     (state) => state.addPromotion
   );
 
-  // NOTA: asumo que agregarás una acción `addPasta` en tu useCartStore,
-  // análoga a `addPizza`. Si tu store se llama distinto, ajusta esta línea.
   const addPasta = useCartStore(
     (state) => state.addPasta
+  );
+
+  const addSpecialty = useCartStore(
+    (state) => state.addSpecialty
   );
 
   // =====================================================
@@ -125,6 +130,15 @@ export function Menu({
       ? promotions.filter(
           (promotion) =>
             promotion.categoryId ===
+            selectedCategoryId
+        )
+      : [];
+
+  const specialtiesToShow =
+    selectedTypeId === "specialty"
+      ? specialties.filter(
+          (specialty) =>
+            specialty.categoryId ===
             selectedCategoryId
         )
       : [];
@@ -291,6 +305,51 @@ export function Menu({
     });
   };
 
+  const handleAddSpecialty = (item: {
+    specialtyId: string;
+    additionIds: string[];
+    quantity: number;
+  }) => {
+    const specialty = specialties.find(
+      (s) => s.id === item.specialtyId
+    );
+
+    if (!specialty) {
+      return;
+    }
+
+    const selectedAdditions =
+      item.additionIds
+        .map((additionId) =>
+          extras.find(
+            (extra) =>
+              extra.id === additionId
+          )
+        )
+        .filter(
+          (
+            extra
+          ): extra is Addition =>
+            extra !== undefined
+        )
+        .map((extra) => ({
+          id: extra.id,
+          name: extra.name,
+          price: extra.price
+        }));
+
+    addSpecialty({
+      productId: specialty.id,
+      productName: specialty.name,
+
+      unitPrice: specialty.price,
+
+      additions: selectedAdditions,
+
+      quantity: item.quantity
+    });
+  };
+
   return (
     <main className={styles.menu}>
       <h1>Menú</h1>
@@ -364,6 +423,36 @@ export function Menu({
                   pasta={pasta}
                   additions={additions}
                   onAdd={handleAddPasta}
+                />
+              ))}
+            </div>
+          )}
+        </section>
+      )}
+
+      {/* =====================================================
+          ESPECIALIDADES (solo si el tipo seleccionado es "specialty")
+          ===================================================== */}
+
+      {selectedTypeId === "specialty" && (
+        <section className={styles.section}>
+          <h2>
+            {selectedCategory?.name ?? "Especiales del Man"}
+          </h2>
+
+          {specialtiesToShow.length === 0 ? (
+            <p>
+              No hay productos disponibles en esta
+              categoría todavía.
+            </p>
+          ) : (
+            <div className={styles.products}>
+              {specialtiesToShow.map((specialty) => (
+                <SpecialtyCard
+                  key={specialty.id}
+                  specialty={specialty}
+                  extras={extras}
+                  onAdd={handleAddSpecialty}
                 />
               ))}
             </div>

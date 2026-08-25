@@ -21,6 +21,10 @@ export type {
   PastaType
 } from "./types/pasta.types";
 
+export type {
+  Specialty
+} from "./types/specialty.types";
+
 export {
   MenuService,
   createMenuService
@@ -42,3 +46,5 @@ export { SizeSelector } from "./components/pizza/SizeSelector";
 
 export { PastaCard } from "./components/pasta/PastaCard";
 export { PastaTypeSelector } from "./components/pasta/PastaTypeSelector";
+
+export { SpecialtyCard } from "./components/specialty/SpecialtyCard";

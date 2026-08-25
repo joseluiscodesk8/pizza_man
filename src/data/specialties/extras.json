@@ -1,0 +1,38 @@
+[
+  {
+    "id": "tocineta",
+    "name": "Tocineta",
+    "price": 3000,
+    "available": true
+  },
+  {
+    "id": "queso-cheddar",
+    "name": "Queso Cheddar",
+    "price": 2000,
+    "available": true
+  },
+  {
+    "id": "ripio",
+    "name": "Ripio",
+    "price": 0,
+    "available": true
+  },
+  {
+    "id": "peperoni",
+    "name": "Peperoni",
+    "price": 4000,
+    "available": true
+  },
+  {
+    "id": "combo-papas-gaseosa",
+    "name": "Combo (papas + gaseosa)",
+    "price": 8000,
+    "available": true
+  },
+  {
+    "id": "papas",
+    "name": "Papas",
+    "price": 7000,
+    "available": true
+  }
+]
