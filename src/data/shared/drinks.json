@@ -4,6 +4,7 @@
     "name": "Coca-Cola",
     "description": "Coca-Cola 400 ml",
     "image": "/images/drinks/limonada.jpg",
+    "categoryId": "gaseosas",
     "price": 5000,
     "available": true
   },
@@ -12,6 +13,7 @@
     "name": "Coca-Cola Zero",
     "description": "Coca-Cola Zero 400 ml",
     "image": "/images/drinks/limonada.jpg",
+    "categoryId": "gaseosas",
     "price": 5000,
     "available": true
   },
@@ -20,6 +22,7 @@
     "name": "Sprite",
     "description": "Sprite 400 ml",
     "image": "/images/drinks/limonada.jpg",
+    "categoryId": "gaseosas",
     "price": 5000,
     "available": true
   },
@@ -28,6 +31,7 @@
     "name": "Agua",
     "description": "Agua mineral 600 ml",
     "image": "/images/drinks/limonada.jpg",
+    "categoryId": "gaseosas",
     "price": 4000,
     "available": true
   }

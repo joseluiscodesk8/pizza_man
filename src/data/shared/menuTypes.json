@@ -10,5 +10,17 @@
     "name": "Pastas",
     "description": "Nuestras pastas artesanales",
     "available": true
+  },
+  {
+    "id": "drink",
+    "name": "Bebidas",
+    "description": "Bebidas para acompañar tu pedido",
+    "available": true
+  },
+  {
+    "id": "promotion",
+    "name": "Promociones",
+    "description": "Combos y ofertas especiales",
+    "available": true
   }
 ]

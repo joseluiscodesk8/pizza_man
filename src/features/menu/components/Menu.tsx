@@ -112,6 +112,23 @@ export function Menu({
         )
       : [];
 
+  const drinksToShow =
+    selectedTypeId === "drink"
+      ? drinks.filter(
+          (drink) =>
+            drink.categoryId === selectedCategoryId
+        )
+      : [];
+
+  const promotionsToShow =
+    selectedTypeId === "promotion"
+      ? promotions.filter(
+          (promotion) =>
+            promotion.categoryId ===
+            selectedCategoryId
+        )
+      : [];
+
   const handleAddPizza = (item: {
     pizzaId: string;
     sizeId: string;
@@ -355,40 +372,62 @@ export function Menu({
       )}
 
       {/* =====================================================
-          BEBIDAS
+          BEBIDAS (solo si el tipo seleccionado es "drink")
           ===================================================== */}
 
-      <section className={styles.section}>
-        <h2>Bebidas</h2>
+      {selectedTypeId === "drink" && (
+        <section className={styles.section}>
+          <h2>
+            {selectedCategory?.name ?? "Bebidas"}
+          </h2>
 
-        <div className={styles.products}>
-          {drinks.map((drink) => (
-            <DrinkCard
-              key={drink.id}
-              drink={drink}
-              onAdd={handleAddDrink}
-            />
-          ))}
-        </div>
-      </section>
+          {drinksToShow.length === 0 ? (
+            <p>
+              No hay productos disponibles en esta
+              categoría todavía.
+            </p>
+          ) : (
+            <div className={styles.products}>
+              {drinksToShow.map((drink) => (
+                <DrinkCard
+                  key={drink.id}
+                  drink={drink}
+                  onAdd={handleAddDrink}
+                />
+              ))}
+            </div>
+          )}
+        </section>
+      )}
 
       {/* =====================================================
-          PROMOCIONES
+          PROMOCIONES (solo si el tipo seleccionado es "promotion")
           ===================================================== */}
 
-      <section className={styles.section}>
-        <h2>Promociones</h2>
+      {selectedTypeId === "promotion" && (
+        <section className={styles.section}>
+          <h2>
+            {selectedCategory?.name ?? "Promociones"}
+          </h2>
 
-        <div className={styles.products}>
-          {promotions.map((promotion) => (
-            <PromotionCard
-              key={promotion.id}
-              promotion={promotion}
-              onAdd={handleAddPromotion}
-            />
-          ))}
-        </div>
-      </section>
+          {promotionsToShow.length === 0 ? (
+            <p>
+              No hay productos disponibles en esta
+              categoría todavía.
+            </p>
+          ) : (
+            <div className={styles.products}>
+              {promotionsToShow.map((promotion) => (
+                <PromotionCard
+                  key={promotion.id}
+                  promotion={promotion}
+                  onAdd={handleAddPromotion}
+                />
+              ))}
+            </div>
+          )}
+        </section>
+      )}
     </main>
   );
 }

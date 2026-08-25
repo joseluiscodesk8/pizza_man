@@ -4,6 +4,7 @@
     "name": "Combo Familiar",
     "description": "Una pizza grande, dos bebidas y una porción de queso extra.",
     "image": "/images/promotions/gohan.jpg",
+    "categoryId": "combos",
     "price": 55000,
     "available": true,
     "items": [
@@ -30,6 +31,7 @@
     "name": "Combo Pareja",
     "description": "Una pizza mediana y dos bebidas.",
     "image": "/images/promotions/gohan.jpg",
+    "categoryId": "combos",
     "price": 42000,
     "available": true,
     "items": [

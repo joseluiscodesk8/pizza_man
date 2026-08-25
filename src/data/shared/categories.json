@@ -22,5 +22,17 @@
     "name": "Artesanales",
     "description": "Pastas artesanales de la casa.",
     "typeId": "pasta"
+  },
+  {
+    "id": "gaseosas",
+    "name": "Gaseosas",
+    "description": "Bebidas gaseosas frías.",
+    "typeId": "drink"
+  },
+  {
+    "id": "combos",
+    "name": "Combos",
+    "description": "Combos especiales para compartir.",
+    "typeId": "promotion"
   }
 ]

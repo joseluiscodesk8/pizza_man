@@ -21,6 +21,7 @@ export interface Drink {
   name: string;
   description?: string;
   image?: string;
+  categoryId: string;
   price: number;
   available: boolean;
 }
@@ -30,6 +31,7 @@ export interface Promotion {
   name: string;
   description: string;
   image?: string;
+  categoryId: string;
   price: number;
   available: boolean;
   items: PromotionItem[];
