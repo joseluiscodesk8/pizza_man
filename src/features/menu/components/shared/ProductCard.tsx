@@ -10,6 +10,8 @@ import type {
 
 import styles from "@/styles/index.module.scss";
 
+import { FadeInImage } from "@/shared";
+
 import { AdditionSelector } from "./AdditionSelector";
 import { IngredientSelector } from "./IngredientSelector";
 
@@ -135,7 +137,7 @@ export function ProductCard({
   return (
     <article className={styles.productCard}>
       {imageUrl && (
-        <img
+        <FadeInImage
           src={imageUrl}
           alt={name}
           width={300}

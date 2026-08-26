@@ -1,3 +1,5 @@
+import { PageTransition } from "@/shared";
+
 import { Menu, createMenuService } from "@/features/menu";
 
 export default async function MenuPage() {
@@ -6,5 +8,9 @@ export default async function MenuPage() {
   const menuPageData =
     await menuService.getMenuPageData();
 
-  return <Menu {...menuPageData} />;
+  return (
+    <PageTransition>
+      <Menu {...menuPageData} />
+    </PageTransition>
+  );
 }

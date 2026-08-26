@@ -2,6 +2,8 @@
 
 import { useRouter } from "next/navigation";
 
+import { AnimatePresence, motion } from "motion/react";
+
 import { useCartStore } from "@/features/cart";
 
 import styles from "@/styles/index.module.scss";
@@ -67,15 +69,25 @@ export function Cart() {
       <h1>Carrito</h1>
 
       <section className={styles.items}>
-        {items.map((item) => (
-          <CartItem
-            key={item.id}
-            item={item}
-            onIncrease={increaseQuantity}
-            onDecrease={decreaseQuantity}
-            onRemove={removeItem}
-          />
-        ))}
+        <AnimatePresence mode="popLayout">
+          {items.map((item) => (
+            <motion.div
+              key={item.id}
+              layout
+              initial={{ opacity: 0, x: -40 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: 80, scale: 0.9 }}
+              transition={{ duration: 0.3, ease: "easeOut" }}
+            >
+              <CartItem
+                item={item}
+                onIncrease={increaseQuantity}
+                onDecrease={decreaseQuantity}
+                onRemove={removeItem}
+              />
+            </motion.div>
+          ))}
+        </AnimatePresence>
       </section>
 
       <CartSummary

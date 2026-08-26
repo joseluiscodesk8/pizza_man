@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 
+import { AnimatePresence, motion } from "motion/react";
+
 import type { CartItemData } from "@/features/cart";
 
 import {
@@ -47,13 +49,26 @@ export function OrderSummary({
             setIsExpanded((prev) => !prev)
           }
         >
-          {isExpanded ? "−" : "+"}
+          <motion.span
+            animate={{ rotate: isExpanded ? 180 : 0 }}
+            transition={{ duration: 0.3, ease: "easeOut" }}
+            style={{ display: "inline-block" }}
+          >
+            ▾
+          </motion.span>
         </button>
       </div>
 
-      {isExpanded && (
-        <>
-          {items.map((item) => {
+      <AnimatePresence initial={false}>
+        {isExpanded && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.3, ease: "easeInOut" }}
+            style={{ overflow: "hidden" }}
+          >
+            {items.map((item) => {
             const additions =
               getItemAdditions(item);
 
@@ -108,8 +123,9 @@ export function OrderSummary({
           })}
 
           <hr />
-        </>
-      )}
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       <strong>
         Total: $

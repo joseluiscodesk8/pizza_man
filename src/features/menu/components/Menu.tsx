@@ -2,6 +2,8 @@
 
 import { useMemo, useState } from "react";
 
+import { AnimatePresence, motion, type Variants } from "motion/react";
+
 import styles from "@/styles/index.module.scss";
 
 import type {
@@ -383,6 +385,47 @@ export function Menu({
     });
   };
 
+  const sectionVariants: Variants = {
+    hidden: {
+      opacity: 0,
+      y: 30,
+    },
+
+    visible: {
+      opacity: 1,
+      y: 0,
+
+      transition: {
+        duration: 0.4,
+        ease: "easeOut",
+
+        staggerChildren: 0.08,
+      },
+    },
+
+    exit: {
+      opacity: 0,
+      y: -20,
+
+      transition: {
+        duration: 0.25,
+        ease: "easeIn",
+      },
+    },
+  };
+
+  const itemVariants: Variants = {
+    hidden: {
+      opacity: 0,
+      y: 30,
+    },
+
+    visible: {
+      opacity: 1,
+      y: 0,
+    },
+  };
+
   return (
     <main className={styles.menu}>
       <h1>Menú</h1>
@@ -403,12 +446,20 @@ export function Menu({
         onSelect={setSelectedCategoryId}
       />
 
+      <AnimatePresence mode="wait">
       {/* =====================================================
           PIZZAS (solo si el tipo seleccionado es "pizza")
           ===================================================== */}
 
       {selectedTypeId === "pizza" && (
-        <section className={styles.section}>
+        <motion.section
+          key="pizza"
+          className={styles.section}
+          variants={sectionVariants}
+          initial="hidden"
+          animate="visible"
+          exit="exit"
+        >
           <h2>
             {selectedCategory?.name ?? "Pizzas"}
           </h2>
@@ -421,17 +472,17 @@ export function Menu({
           ) : (
             <ul className={styles.products}>
               {pizzasToShow.map((pizza) => (
-                <li key={pizza.id}>
+                <motion.li key={pizza.id} variants={itemVariants}>
                   <PizzaCard
                     pizza={pizza}
                     additions={additions}
                     onAdd={handleAddPizza}
                   />
-                </li>
+                </motion.li>
               ))}
             </ul>
           )}
-        </section>
+        </motion.section>
       )}
 
       {/* =====================================================
@@ -439,7 +490,14 @@ export function Menu({
           ===================================================== */}
 
       {selectedTypeId === "pasta" && (
-        <section className={styles.section}>
+        <motion.section
+          key="pasta"
+          className={styles.section}
+          variants={sectionVariants}
+          initial="hidden"
+          animate="visible"
+          exit="exit"
+        >
           <h2>
             {selectedCategory?.name ?? "Pastas"}
           </h2>
@@ -452,17 +510,17 @@ export function Menu({
           ) : (
             <ul className={styles.products}>
               {pastasToShow.map((pasta) => (
-                <li key={pasta.id}>
+                <motion.li key={pasta.id} variants={itemVariants}>
                   <PastaCard
                     pasta={pasta}
                     additions={additions}
                     onAdd={handleAddPasta}
                   />
-                </li>
+                </motion.li>
               ))}
             </ul>
           )}
-        </section>
+        </motion.section>
       )}
 
       {/* =====================================================
@@ -470,7 +528,14 @@ export function Menu({
           ===================================================== */}
 
       {selectedTypeId === "specialty" && (
-        <section className={styles.section}>
+        <motion.section
+          key="specialty"
+          className={styles.section}
+          variants={sectionVariants}
+          initial="hidden"
+          animate="visible"
+          exit="exit"
+        >
           <h2>
             {selectedCategory?.name ?? "Especiales del Man"}
           </h2>
@@ -483,17 +548,17 @@ export function Menu({
           ) : (
             <ul className={styles.products}>
               {specialtiesToShow.map((specialty) => (
-                <li key={specialty.id}>
+                <motion.li key={specialty.id} variants={itemVariants}>
                   <SpecialtyCard
                     specialty={specialty}
                     extras={extras}
                     onAdd={handleAddSpecialty}
                   />
-                </li>
+                </motion.li>
               ))}
             </ul>
           )}
-        </section>
+        </motion.section>
       )}
 
       {/* =====================================================
@@ -501,7 +566,14 @@ export function Menu({
           ===================================================== */}
 
       {selectedTypeId === "drink" && (
-        <section className={styles.section}>
+        <motion.section
+          key="drink"
+          className={styles.section}
+          variants={sectionVariants}
+          initial="hidden"
+          animate="visible"
+          exit="exit"
+        >
           <h2>
             {selectedCategory?.name ?? "Bebidas"}
           </h2>
@@ -514,16 +586,16 @@ export function Menu({
           ) : (
             <ul className={styles.products}>
               {drinksToShow.map((drink) => (
-                <li key={drink.id}>
+                <motion.li key={drink.id} variants={itemVariants}>
                   <DrinkCard
                     drink={drink}
                     onAdd={handleAddDrink}
                   />
-                </li>
+                </motion.li>
               ))}
             </ul>
           )}
-        </section>
+        </motion.section>
       )}
 
       {/* =====================================================
@@ -531,7 +603,14 @@ export function Menu({
           ===================================================== */}
 
       {selectedTypeId === "promotion" && (
-        <section className={styles.section}>
+        <motion.section
+          key="promotion"
+          className={styles.section}
+          variants={sectionVariants}
+          initial="hidden"
+          animate="visible"
+          exit="exit"
+        >
           <h2>
             {selectedCategory?.name ?? "Promociones"}
           </h2>
@@ -544,16 +623,16 @@ export function Menu({
           ) : (
             <ul className={styles.products}>
               {promotionsToShow.map((promotion) => (
-                <li key={promotion.id}>
+                <motion.li key={promotion.id} variants={itemVariants}>
                   <PromotionCard
                     promotion={promotion}
                     onAdd={handleAddPromotion}
                   />
-                </li>
+                </motion.li>
               ))}
             </ul>
           )}
-        </section>
+        </motion.section>
       )}
 
       {/* =====================================================
@@ -561,7 +640,14 @@ export function Menu({
           ===================================================== */}
 
       {selectedTypeId === "dessert" && (
-        <section className={styles.section}>
+        <motion.section
+          key="dessert"
+          className={styles.section}
+          variants={sectionVariants}
+          initial="hidden"
+          animate="visible"
+          exit="exit"
+        >
           <h2>
             {selectedCategory?.name ?? "Postres"}
           </h2>
@@ -574,17 +660,18 @@ export function Menu({
           ) : (
             <ul className={styles.products}>
               {dessertsToShow.map((dessert) => (
-                <li key={dessert.id}>
+                <motion.li key={dessert.id} variants={itemVariants}>
                   <DessertCard
                     dessert={dessert}
                     onAdd={handleAddDessert}
                   />
-                </li>
+                </motion.li>
               ))}
             </ul>
           )}
-        </section>
+        </motion.section>
       )}
+      </AnimatePresence>
     </main>
   );
 }

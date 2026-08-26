@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 
+import { motion } from "motion/react";
+
 import { useCartStore } from "@/features/cart";
 import { WhatsAppButton } from "@/features/whatsapp";
 
@@ -174,8 +176,9 @@ export function CheckoutPage() {
           ====================================================== */}
 
       <div className={styles.deliveryModeToggle}>
-        <button
+        <motion.button
           type="button"
+          layout
           className={
             deliveryMode === "domicilio"
               ? `${styles.modeButton} ${styles.modeButtonActive}`
@@ -184,12 +187,15 @@ export function CheckoutPage() {
           onClick={() =>
             setDeliveryMode("domicilio")
           }
+          whileTap={{ scale: 0.95 }}
+          transition={{ duration: 0.2 }}
         >
           🏠 Domicilio
-        </button>
+        </motion.button>
 
-        <button
+        <motion.button
           type="button"
+          layout
           className={
             deliveryMode === "restaurante"
               ? `${styles.modeButton} ${styles.modeButtonActive}`
@@ -198,9 +204,11 @@ export function CheckoutPage() {
           onClick={() =>
             setDeliveryMode("restaurante")
           }
+          whileTap={{ scale: 0.95 }}
+          transition={{ duration: 0.2 }}
         >
           🍽️ Restaurante
-        </button>
+        </motion.button>
       </div>
 
       {deliveryMode === "domicilio" ? (

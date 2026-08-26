@@ -6,6 +6,8 @@ import type {
 
 import styles from "@/styles/index.module.scss";
 
+import { FadeInImage } from "@/shared";
+
 interface PromotionCardProps {
   promotion: Promotion;
   onAdd: (
@@ -20,11 +22,11 @@ export function PromotionCard({
   return (
     <article
       className={
-        styles.promotionCard
+        styles.productCard
       }
     >
       {promotion.image && (
-        <img
+        <FadeInImage
           src={promotion.image}
           alt={promotion.name}
           width={300}

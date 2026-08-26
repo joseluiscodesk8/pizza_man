@@ -4,6 +4,8 @@ import type { Drink } from "@/features/menu";
 
 import styles from "@/styles/index.module.scss";
 
+import { FadeInImage } from "@/shared";
+
 interface DrinkCardProps {
   drink: Drink;
   onAdd: (
@@ -16,9 +18,9 @@ export function DrinkCard({
   onAdd
 }: DrinkCardProps) {
   return (
-    <article className={styles.drinkCard}>
+    <article className={styles.productCard}>
       {drink.image && (
-        <img
+        <FadeInImage
           src={drink.image}
           alt={drink.name}
           width={200}
