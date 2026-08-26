@@ -1,5 +1,7 @@
 "use client";
 
+import { useState } from "react";
+
 import type { CartItemData } from "@/features/cart";
 
 import {
@@ -18,66 +20,96 @@ export function OrderSummary({
   items,
   subtotal
 }: OrderSummaryProps) {
+  const [isExpanded, setIsExpanded] =
+    useState(true);
+
   return (
     <section
       className={styles.orderSummary}
     >
-      <h2>Resumen del pedido</h2>
+      <div className={styles.orderSummaryHeader}>
+        <h2>Resumen del pedido</h2>
 
-      {items.map((item) => {
-        const additions = getItemAdditions(item);
+        <button
+          type="button"
+          className={
+            isExpanded
+              ? `${styles.toggleButton} ${styles.toggleButtonExpanded}`
+              : styles.toggleButton
+          }
+          aria-expanded={isExpanded}
+          aria-label={
+            isExpanded
+              ? "Ocultar detalle del pedido"
+              : "Mostrar detalle del pedido"
+          }
+          onClick={() =>
+            setIsExpanded((prev) => !prev)
+          }
+        >
+          {isExpanded ? "−" : "+"}
+        </button>
+      </div>
 
-        const unitTotal =
-          getItemUnitTotal(item);
+      {isExpanded && (
+        <>
+          {items.map((item) => {
+            const additions =
+              getItemAdditions(item);
 
-        const itemTotal =
-          unitTotal * item.quantity;
+            const unitTotal =
+              getItemUnitTotal(item);
 
-        return (
-          <article key={item.id}>
-            <h3>
-              {item.productName}
-            </h3>
+            const itemTotal =
+              unitTotal * item.quantity;
 
-            {item.type === "pizza" && (
-              <p>
-                Tamaño: {item.sizeName}
-              </p>
-            )}
+            return (
+              <article key={item.id}>
+                <h3>
+                  {item.productName}
+                </h3>
 
-            {item.type === "pasta" && (
-              <p>
-                Tipo: {item.pastaTypeName}
-              </p>
-            )}
+                {item.type === "pizza" && (
+                  <p>
+                    Tamaño: {item.sizeName}
+                  </p>
+                )}
 
-            {additions.length > 0 && (
-              <p>
-                Adiciones:{" "}
-                {additions
-                  .map(
-                    (addition) =>
-                      addition.name
-                  )
-                  .join(", ")}
-              </p>
-            )}
+                {item.type === "pasta" && (
+                  <p>
+                    Tipo: {item.pastaTypeName}
+                  </p>
+                )}
 
-            <p>
-              Cantidad: {item.quantity}
-            </p>
+                {additions.length > 0 && (
+                  <p>
+                    Adiciones:{" "}
+                    {additions
+                      .map(
+                        (addition) =>
+                          addition.name
+                      )
+                      .join(", ")}
+                  </p>
+                )}
 
-            <p>
-              $
-              {itemTotal.toLocaleString(
-                "es-CO"
-              )}
-            </p>
-          </article>
-        );
-      })}
+                <p>
+                  Cantidad: {item.quantity}
+                </p>
 
-      <hr />
+                <p>
+                  $
+                  {itemTotal.toLocaleString(
+                    "es-CO"
+                  )}
+                </p>
+              </article>
+            );
+          })}
+
+          <hr />
+        </>
+      )}
 
       <strong>
         Total: $

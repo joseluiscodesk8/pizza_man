@@ -15,6 +15,7 @@ import { OrderService } from "../services/order.service";
 
 import type {
   CheckoutFormData,
+  DeliveryMode,
   Order,
 } from "../types/checkout.types";
 
@@ -23,6 +24,9 @@ export function CheckoutPage() {
 
   const [order, setOrder] =
     useState<Order | null>(null);
+
+  const [deliveryMode, setDeliveryMode] =
+    useState<DeliveryMode>("domicilio");
 
   const items = useCartStore(
     (state) => state.items
@@ -43,6 +47,27 @@ export function CheckoutPage() {
     const newOrder =
       orderService.createOrder({
         checkout: data,
+        items,
+        subtotal,
+      });
+
+    setOrder(newOrder);
+  };
+
+  const handleDirectOrder = () => {
+    const orderService =
+      new OrderService();
+
+    const newOrder =
+      orderService.createOrder({
+        checkout: {
+          customer: {
+            name: "",
+            phone: "",
+          },
+          paymentMethod: "cash",
+          observations: "",
+        },
         items,
         subtotal,
       });
@@ -144,9 +169,56 @@ export function CheckoutPage() {
         Volver al carrito
       </button>
 
-      <CheckoutForm
-        onSubmit={handleSubmit}
-      />
+      {/* ======================================================
+          TOGGLE: RESTAURANTE / DOMICILIO
+          ====================================================== */}
+
+      <div className={styles.deliveryModeToggle}>
+        <button
+          type="button"
+          className={
+            deliveryMode === "domicilio"
+              ? `${styles.modeButton} ${styles.modeButtonActive}`
+              : styles.modeButton
+          }
+          onClick={() =>
+            setDeliveryMode("domicilio")
+          }
+        >
+          🏠 Domicilio
+        </button>
+
+        <button
+          type="button"
+          className={
+            deliveryMode === "restaurante"
+              ? `${styles.modeButton} ${styles.modeButtonActive}`
+              : styles.modeButton
+          }
+          onClick={() =>
+            setDeliveryMode("restaurante")
+          }
+        >
+          🍽️ Restaurante
+        </button>
+      </div>
+
+      {deliveryMode === "domicilio" ? (
+        <CheckoutForm
+          deliveryMode={deliveryMode}
+          onSubmit={handleSubmit}
+        />
+      ) : (
+        <div className={styles.directOrder}>
+          <button
+            className={styles.submitButton}
+            type="button"
+            onClick={handleDirectOrder}
+          >
+            Enviar pedido
+          </button>
+        </div>
+      )}
     </main>
   );
 }

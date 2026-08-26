@@ -4,6 +4,7 @@ import { useState } from "react";
 
 import type {
   CheckoutFormData,
+  DeliveryMode,
   PaymentMethod
 } from "../types/checkout.types";
 
@@ -14,6 +15,7 @@ import { AddressService } from "../services/address.service";
 import styles from "@/styles/index.module.scss";
 
 interface CheckoutFormProps {
+  deliveryMode: DeliveryMode;
   onSubmit: (data: CheckoutFormData) => void;
 }
 
@@ -21,19 +23,6 @@ const initialForm: CheckoutFormData = {
   customer: {
     name: "",
     phone: "",
-  },
-
-  deliveryAddress: {
-    streetType: "Calle",
-    streetNumber: 0,
-    streetLetter: "",
-    isSouth: false,
-    numberAfterHash: 0,
-    numberAfterHashLetter: "",
-    finalNumber: 0,
-    tower: "",
-    apartment: "",
-    references: "",
   },
 
   paymentMethod: "cash",
@@ -45,6 +34,7 @@ const addressService =
   new AddressService();
 
 export function CheckoutForm({
+  deliveryMode,
   onSubmit
 }: CheckoutFormProps) {
   const [form, setForm] =
@@ -100,20 +90,42 @@ export function CheckoutForm({
       ...current,
 
       deliveryAddress: {
-        ...current.deliveryAddress,
+        ...(current.deliveryAddress ?? {
+          streetType: "Calle",
+          streetNumber: 0,
+          streetLetter: "",
+          isSouth: false,
+          numberAfterHash: 0,
+          numberAfterHashLetter: "",
+          finalNumber: 0,
+          tower: "",
+          apartment: "",
+          references: "",
+        }),
         [field]: value,
       },
     }));
   };
 
   const handleAddressSave = (
-    address: CheckoutFormData["deliveryAddress"]
+    address: NonNullable<CheckoutFormData["deliveryAddress"]>
   ) => {
     setForm((current) => ({
       ...current,
 
       deliveryAddress: {
-        ...current.deliveryAddress,
+        ...(current.deliveryAddress ?? {
+          streetType: "Calle",
+          streetNumber: 0,
+          streetLetter: "",
+          isSouth: false,
+          numberAfterHash: 0,
+          numberAfterHashLetter: "",
+          finalNumber: 0,
+          tower: "",
+          apartment: "",
+          references: "",
+        }),
         ...address,
       },
     }));
@@ -163,32 +175,34 @@ export function CheckoutForm({
   ) => {
     event.preventDefault();
 
-    if (!hasAddress) {
-      alert(
-        "Debes agregar una dirección de entrega."
-      );
+    if (deliveryMode === "domicilio") {
+      if (!hasAddress) {
+        alert(
+          "Debes agregar una dirección de entrega."
+        );
 
-      return;
-    }
+        return;
+      }
 
-    if (
-      !form.deliveryAddress.tower.trim()
-    ) {
-      alert(
-        "Debes seleccionar una torre."
-      );
+      if (
+        !form.deliveryAddress?.tower.trim()
+      ) {
+        alert(
+          "Debes seleccionar una torre."
+        );
 
-      return;
-    }
+        return;
+      }
 
-    if (
-      !form.deliveryAddress.apartment.trim()
-    ) {
-      alert(
-        "Debes ingresar el número de Casa/Apart."
-      );
+      if (
+        !form.deliveryAddress?.apartment.trim()
+      ) {
+        alert(
+          "Debes ingresar el número de Casa/Apart."
+        );
 
-      return;
+        return;
+      }
     }
 
     if (!form.customer.name.trim()) {
@@ -209,6 +223,20 @@ export function CheckoutForm({
 
     onSubmit(form);
   };
+
+  const address =
+    form.deliveryAddress ?? {
+      streetType: "Calle" as const,
+      streetNumber: 0,
+      streetLetter: "" as const,
+      isSouth: false,
+      numberAfterHash: 0,
+      numberAfterHashLetter: "" as const,
+      finalNumber: 0,
+      tower: "",
+      apartment: "",
+      references: "",
+    };
 
   return (
     <form
@@ -266,140 +294,142 @@ export function CheckoutForm({
       </fieldset>
 
       {/* ======================================================
-          DIRECCIÓN DE ENTREGA
+          DIRECCIÓN DE ENTREGA (solo domicilio)
           ====================================================== */}
 
-      <fieldset>
-        <legend>
-          Dirección de entrega
-        </legend>
+      {deliveryMode === "domicilio" && (
+        <fieldset>
+          <legend>
+            Dirección de entrega
+          </legend>
 
-        <div className={styles.addressField}>
-          <span>Dirección *</span>
+          <div className={styles.addressField}>
+            <span>Dirección *</span>
 
-          {!hasAddress ? (
-            <button
-              type="button"
-              onClick={() =>
-                setIsAddressBuilderOpen(true)
-              }
-            >
-              + Agregar dirección
-            </button>
-          ) : (
-            <div className={styles.addressPreview}>
-              <p>
-                {addressService.format(
-                  form.deliveryAddress
-                )}
-              </p>
-
+            {!hasAddress ? (
               <button
                 type="button"
                 onClick={() =>
                   setIsAddressBuilderOpen(true)
                 }
               >
-                Modificar dirección
+                + Agregar dirección
               </button>
-            </div>
-          )}
-        </div>
+            ) : (
+              <div className={styles.addressPreview}>
+                <p>
+                  {addressService.format(
+                    address
+                  )}
+                </p>
 
-        <div>
-          <label htmlFor="tower">
-            Torre *
-          </label>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setIsAddressBuilderOpen(true)
+                  }
+                >
+                  Modificar dirección
+                </button>
+              </div>
+            )}
+          </div>
 
-          <select
-            id="tower"
-            name="tower"
-            value={
-              form.deliveryAddress.tower
-            }
-            onChange={(event) =>
-              updateAddress(
-                "tower",
-                event.target.value
-              )
-            }
-            required
-          >
-            <option value="">
-              Selecciona una torre
-            </option>
+          <div>
+            <label htmlFor="tower">
+              Torre *
+            </label>
 
-            <option value="torre unica">
-              Torre única
-            </option>
+            <select
+              id="tower"
+              name="tower"
+              value={
+                address.tower
+              }
+              onChange={(event) =>
+                updateAddress(
+                  "tower",
+                  event.target.value
+                )
+              }
+              required
+            >
+              <option value="">
+                Selecciona una torre
+              </option>
 
-            <option value="1">
-              Torre 1
-            </option>
+              <option value="torre unica">
+                Torre única
+              </option>
 
-            <option value="2">
-              Torre 2
-            </option>
+              <option value="1">
+                Torre 1
+              </option>
 
-            <option value="3">
-              Torre 3
-            </option>
+              <option value="2">
+                Torre 2
+              </option>
 
-            <option value="4">
-              Torre 4
-            </option>
+              <option value="3">
+                Torre 3
+              </option>
 
-            <option value="5">
-              Torre 5
-            </option>
+              <option value="4">
+                Torre 4
+              </option>
 
-            <option value="6">
-              Torre 6
-            </option>
-          </select>
-        </div>
+              <option value="5">
+                Torre 5
+              </option>
 
-        <div>
-          <label htmlFor="apartment">
-            Casa/Apart
-          </label>
+              <option value="6">
+                Torre 6
+              </option>
+            </select>
+          </div>
 
-          <input
-            id="apartment"
-            name="apartment"
-            type="text"
-            value={
-              form.deliveryAddress.apartment
-            }
-            onChange={(event) =>
-              updateAddress(
-                "apartment",
-                event.target.value
-              )
-            }
-          />
-        </div>
+          <div>
+            <label htmlFor="apartment">
+              Casa/Apart
+            </label>
 
-        <div>
-          <label htmlFor="references">
-            Referencias
-          </label>
+            <input
+              id="apartment"
+              name="apartment"
+              type="text"
+              value={
+                address.apartment
+              }
+              onChange={(event) =>
+                updateAddress(
+                  "apartment",
+                  event.target.value
+                )
+              }
+            />
+          </div>
 
-          <textarea
-            id="references"
-            name="references"
-            value={
-              form.deliveryAddress.references
-            }
-            onChange={(event) =>
-              updateAddress(
-                "references",
-                event.target.value
-              )
-            }
-          />
-        </div>
-      </fieldset>
+          <div>
+            <label htmlFor="references">
+              Referencias
+            </label>
+
+            <textarea
+              id="references"
+              name="references"
+              value={
+                address.references
+              }
+              onChange={(event) =>
+                updateAddress(
+                  "references",
+                  event.target.value
+                )
+              }
+            />
+          </div>
+        </fieldset>
+      )}
 
       {/* ======================================================
           ADDRESS BUILDER
@@ -409,7 +439,7 @@ export function CheckoutForm({
         <AddressBuilder
           initialAddress={
             hasAddress
-              ? form.deliveryAddress
+              ? address
               : undefined
           }
           onSave={handleAddressSave}

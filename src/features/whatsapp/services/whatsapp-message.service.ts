@@ -10,17 +10,15 @@ export class WhatsAppMessageService {
   generate(order: Order): string {
     const lines: string[] = [];
 
-    const addressService = new AddressService();
-
-    const formattedAddress = addressService.format(order.deliveryAddress);
-
     lines.push("🍕 PEDIDO - PIZZERÍA");
     lines.push("");
 
-    lines.push("👤 CLIENTE");
-    lines.push(`Nombre: ${order.customer.name}`);
-    lines.push(`Teléfono: ${order.customer.phone}`);
-    lines.push("");
+    if (order.customer) {
+      lines.push("👤 CLIENTE");
+      lines.push(`Nombre: ${order.customer.name}`);
+      lines.push(`Teléfono: ${order.customer.phone}`);
+      lines.push("");
+    }
 
     lines.push("📦 PEDIDO");
 
@@ -65,22 +63,27 @@ export class WhatsAppMessageService {
 
     lines.push(`Total: ${this.formatCurrency(order.total)}`);
 
-    lines.push("");
+    if (order.deliveryAddress) {
+      lines.push("");
 
-    lines.push("📍 ENTREGA");
+      lines.push("📍 ENTREGA");
 
-    lines.push(`Dirección: ${formattedAddress}`);
+      const addressService = new AddressService();
+      const formattedAddress = addressService.format(order.deliveryAddress);
 
-    if (order.deliveryAddress.tower) {
-      lines.push(`Torre: ${order.deliveryAddress.tower}`);
-    }
+      lines.push(`Dirección: ${formattedAddress}`);
 
-    if (order.deliveryAddress.apartment) {
-      lines.push(`Apartamento: ${order.deliveryAddress.apartment}`);
-    }
+      if (order.deliveryAddress.tower) {
+        lines.push(`Torre: ${order.deliveryAddress.tower}`);
+      }
 
-    if (order.deliveryAddress.references) {
-      lines.push(`Referencias: ${order.deliveryAddress.references}`);
+      if (order.deliveryAddress.apartment) {
+        lines.push(`Apartamento: ${order.deliveryAddress.apartment}`);
+      }
+
+      if (order.deliveryAddress.references) {
+        lines.push(`Referencias: ${order.deliveryAddress.references}`);
+      }
     }
 
     lines.push("");

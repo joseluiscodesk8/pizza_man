@@ -53,10 +53,14 @@ export interface DeliveryAddress {
   references: string;
 }
 
+export type DeliveryMode =
+  | "restaurante"
+  | "domicilio";
+
 export interface CheckoutFormData {
   customer: CustomerData;
 
-  deliveryAddress: DeliveryAddress;
+  deliveryAddress?: DeliveryAddress;
 
   paymentMethod: PaymentMethod;
 
@@ -66,9 +70,9 @@ export interface CheckoutFormData {
 export interface Order {
   id: string;
 
-  customer: CustomerData;
+  customer?: CustomerData;
 
-  deliveryAddress: DeliveryAddress;
+  deliveryAddress?: DeliveryAddress;
 
   paymentMethod: PaymentMethod;
 

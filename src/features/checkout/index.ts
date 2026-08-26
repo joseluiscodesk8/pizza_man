@@ -2,6 +2,7 @@ export type {
   CheckoutFormData,
   CustomerData,
   DeliveryAddress,
+  DeliveryMode,
   Order,
   PaymentMethod
 } from "./types/checkout.types";
