@@ -46,6 +46,8 @@ export interface DeliveryAddress {
 
   finalNumber: number;
 
+  buildingName: string;
+
   tower: string;
 
   apartment: string;

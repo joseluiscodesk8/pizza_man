@@ -77,6 +77,10 @@ export class WhatsAppMessageService {
         lines.push(`Torre: ${order.deliveryAddress.tower}`);
       }
 
+      if (order.deliveryAddress.buildingName) {
+        lines.push(`Edificio: ${order.deliveryAddress.buildingName}`);
+      }
+
       if (order.deliveryAddress.apartment) {
         lines.push(`Apartamento: ${order.deliveryAddress.apartment}`);
       }

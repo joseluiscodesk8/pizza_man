@@ -81,6 +81,7 @@ export function CheckoutForm({
       | "numberAfterHash"
       | "numberAfterHashLetter"
       | "finalNumber"
+      | "buildingName"
       | "tower"
       | "apartment"
       | "references",
@@ -98,6 +99,7 @@ export function CheckoutForm({
           numberAfterHash: 0,
           numberAfterHashLetter: "",
           finalNumber: 0,
+          buildingName: "",
           tower: "",
           apartment: "",
           references: "",
@@ -122,6 +124,7 @@ export function CheckoutForm({
           numberAfterHash: 0,
           numberAfterHashLetter: "",
           finalNumber: 0,
+          buildingName: "",
           tower: "",
           apartment: "",
           references: "",
@@ -233,6 +236,7 @@ export function CheckoutForm({
       numberAfterHash: 0,
       numberAfterHashLetter: "" as const,
       finalNumber: 0,
+      buildingName: "",
       tower: "",
       apartment: "",
       references: "",
@@ -389,14 +393,37 @@ export function CheckoutForm({
           </div>
 
           <div>
+            <label htmlFor="buildingName">
+              Nombre del edificio
+            </label>
+
+            <input
+              id="buildingName"
+              name="buildingName"
+              type="text"
+              placeholder="Edificio 6 Sur"
+              value={
+                address.buildingName
+              }
+              onChange={(event) =>
+                updateAddress(
+                  "buildingName",
+                  event.target.value
+                )
+              }
+            />
+          </div>
+
+          <div>
             <label htmlFor="apartment">
-              Casa/Apart
+              Casa/Apart *
             </label>
 
             <input
               id="apartment"
               name="apartment"
               type="text"
+              required
               value={
                 address.apartment
               }
@@ -417,6 +444,7 @@ export function CheckoutForm({
             <textarea
               id="references"
               name="references"
+              placeholder="Pega aquí tu link de Google Maps si tu dirección no aparece en los maps"
               value={
                 address.references
               }
@@ -508,6 +536,11 @@ export function CheckoutForm({
         <textarea
           id="observations"
           name="observations"
+          placeholder={
+            form.paymentMethod === "cash"
+              ? "Necesito cambio para un billete de 50"
+              : ""
+          }
           value={form.observations}
           onChange={(event) =>
             updateObservations(

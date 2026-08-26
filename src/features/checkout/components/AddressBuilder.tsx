@@ -57,6 +57,7 @@ const defaultAddress: DeliveryAddress = {
   numberAfterHash: 1,
   numberAfterHashLetter: "",
   finalNumber: 1,
+  buildingName: "",
   tower: "",
   apartment: "",
   references: "",
@@ -92,12 +93,13 @@ export function AddressBuilder({
     address.streetType === "Calle";
 
   return (
-    <fieldset
-      className={styles.addressBuilder}
-    >
-      <legend>
-        Construir dirección
-      </legend>
+    <div className={styles.addressBuilderOverlay}>
+      <fieldset
+        className={styles.addressBuilder}
+      >
+        <legend>
+          Construir dirección
+        </legend>
 
       {/* ======================================================
           TIPO DE VÍA
@@ -332,6 +334,7 @@ export function AddressBuilder({
           Guardar dirección
         </button>
       </div>
-    </fieldset>
+      </fieldset>
+    </div>
   );
 }

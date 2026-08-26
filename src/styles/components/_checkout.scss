@@ -698,13 +698,35 @@ $breakpoint-desktop: 1024px;
 
 
 // ============================================================
+// ADDRESS BUILDER OVERLAY
+// ============================================================
+
+.addressBuilderOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 1rem;
+
+  background-color: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+
+  overflow-y: auto;
+}
+
+
+// ============================================================
 // ADDRESS BUILDER
 // ============================================================
 
 .addressBuilder {
   width: 100%;
 
-  max-width: 900px;
+  max-width: 600px;
 
   display: grid;
 
@@ -716,7 +738,7 @@ $breakpoint-desktop: 1024px;
 
   gap: 1rem;
 
-  margin: 0 auto;
+  margin: auto 0;
 
   padding: 1.5rem;
 

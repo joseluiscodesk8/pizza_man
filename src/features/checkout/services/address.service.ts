@@ -21,10 +21,12 @@ export class AddressService {
         ? address.numberAfterHashLetter
         : "";
 
-    return [
+    const street = [
       `${address.streetType} ${address.streetNumber}${streetLetter}${south}`,
       `# ${address.numberAfterHash}${secondLetter}`,
       `- ${address.finalNumber}`
     ].join(" ");
+
+    return street;
   }
 }
