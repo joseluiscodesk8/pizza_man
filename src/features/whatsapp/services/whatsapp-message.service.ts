@@ -20,6 +20,33 @@ export class WhatsAppMessageService {
       lines.push("");
     }
 
+    if (order.deliveryAddress) {
+      lines.push("📍 ENTREGA");
+
+      const addressService = new AddressService();
+      const formattedAddress = addressService.format(order.deliveryAddress);
+
+      lines.push(`Dirección: ${formattedAddress}`);
+
+      if (order.deliveryAddress.tower) {
+        lines.push(`Torre: ${order.deliveryAddress.tower}`);
+      }
+
+      if (order.deliveryAddress.buildingName) {
+        lines.push(`Edificio: ${order.deliveryAddress.buildingName}`);
+      }
+
+      if (order.deliveryAddress.apartment) {
+        lines.push(`Apartamento: ${order.deliveryAddress.apartment}`);
+      }
+
+      if (order.deliveryAddress.references) {
+        lines.push(`Referencias: ${order.deliveryAddress.references}`);
+      }
+
+      lines.push("");
+    }
+
     lines.push("📦 PEDIDO");
 
     for (const item of order.items) {
@@ -62,33 +89,6 @@ export class WhatsAppMessageService {
     lines.push(`Subtotal: ${this.formatCurrency(order.subtotal)}`);
 
     lines.push(`Total: ${this.formatCurrency(order.total)}`);
-
-    if (order.deliveryAddress) {
-      lines.push("");
-
-      lines.push("📍 ENTREGA");
-
-      const addressService = new AddressService();
-      const formattedAddress = addressService.format(order.deliveryAddress);
-
-      lines.push(`Dirección: ${formattedAddress}`);
-
-      if (order.deliveryAddress.tower) {
-        lines.push(`Torre: ${order.deliveryAddress.tower}`);
-      }
-
-      if (order.deliveryAddress.buildingName) {
-        lines.push(`Edificio: ${order.deliveryAddress.buildingName}`);
-      }
-
-      if (order.deliveryAddress.apartment) {
-        lines.push(`Apartamento: ${order.deliveryAddress.apartment}`);
-      }
-
-      if (order.deliveryAddress.references) {
-        lines.push(`Referencias: ${order.deliveryAddress.references}`);
-      }
-    }
 
     lines.push("");
 
