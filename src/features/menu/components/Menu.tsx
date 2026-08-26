@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 
-import styles from "../../../styles/index.module.scss";
+import styles from "@/styles/index.module.scss";
 
 import type {
   Addition,
@@ -419,16 +419,17 @@ export function Menu({
               categoría todavía.
             </p>
           ) : (
-            <div className={styles.products}>
+            <ul className={styles.products}>
               {pizzasToShow.map((pizza) => (
-                <PizzaCard
-                  key={pizza.id}
-                  pizza={pizza}
-                  additions={additions}
-                  onAdd={handleAddPizza}
-                />
+                <li key={pizza.id}>
+                  <PizzaCard
+                    pizza={pizza}
+                    additions={additions}
+                    onAdd={handleAddPizza}
+                  />
+                </li>
               ))}
-            </div>
+            </ul>
           )}
         </section>
       )}
@@ -449,16 +450,17 @@ export function Menu({
               categoría todavía.
             </p>
           ) : (
-            <div className={styles.products}>
+            <ul className={styles.products}>
               {pastasToShow.map((pasta) => (
-                <PastaCard
-                  key={pasta.id}
-                  pasta={pasta}
-                  additions={additions}
-                  onAdd={handleAddPasta}
-                />
+                <li key={pasta.id}>
+                  <PastaCard
+                    pasta={pasta}
+                    additions={additions}
+                    onAdd={handleAddPasta}
+                  />
+                </li>
               ))}
-            </div>
+            </ul>
           )}
         </section>
       )}
@@ -479,16 +481,17 @@ export function Menu({
               categoría todavía.
             </p>
           ) : (
-            <div className={styles.products}>
+            <ul className={styles.products}>
               {specialtiesToShow.map((specialty) => (
-                <SpecialtyCard
-                  key={specialty.id}
-                  specialty={specialty}
-                  extras={extras}
-                  onAdd={handleAddSpecialty}
-                />
+                <li key={specialty.id}>
+                  <SpecialtyCard
+                    specialty={specialty}
+                    extras={extras}
+                    onAdd={handleAddSpecialty}
+                  />
+                </li>
               ))}
-            </div>
+            </ul>
           )}
         </section>
       )}
@@ -509,15 +512,16 @@ export function Menu({
               categoría todavía.
             </p>
           ) : (
-            <div className={styles.products}>
+            <ul className={styles.products}>
               {drinksToShow.map((drink) => (
-                <DrinkCard
-                  key={drink.id}
-                  drink={drink}
-                  onAdd={handleAddDrink}
-                />
+                <li key={drink.id}>
+                  <DrinkCard
+                    drink={drink}
+                    onAdd={handleAddDrink}
+                  />
+                </li>
               ))}
-            </div>
+            </ul>
           )}
         </section>
       )}
@@ -538,15 +542,16 @@ export function Menu({
               categoría todavía.
             </p>
           ) : (
-            <div className={styles.products}>
+            <ul className={styles.products}>
               {promotionsToShow.map((promotion) => (
-                <PromotionCard
-                  key={promotion.id}
-                  promotion={promotion}
-                  onAdd={handleAddPromotion}
-                />
+                <li key={promotion.id}>
+                  <PromotionCard
+                    promotion={promotion}
+                    onAdd={handleAddPromotion}
+                  />
+                </li>
               ))}
-            </div>
+            </ul>
           )}
         </section>
       )}
@@ -567,15 +572,16 @@ export function Menu({
               categoría todavía.
             </p>
           ) : (
-            <div className={styles.products}>
+            <ul className={styles.products}>
               {dessertsToShow.map((dessert) => (
-                <DessertCard
-                  key={dessert.id}
-                  dessert={dessert}
-                  onAdd={handleAddDessert}
-                />
+                <li key={dessert.id}>
+                  <DessertCard
+                    dessert={dessert}
+                    onAdd={handleAddDessert}
+                  />
+                </li>
               ))}
-            </div>
+            </ul>
           )}
         </section>
       )}

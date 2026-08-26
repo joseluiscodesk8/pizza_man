@@ -1,0 +1,50 @@
+// ============================================================
+// VARIABLES COMPARTIDAS
+// ============================================================
+
+// ------------------------------------------------------------
+// COLORES PRINCIPALES — tonos cálidos tipo pizza
+// ------------------------------------------------------------
+
+$color-background: #fffef9;
+$color-surface: #ffffff;
+
+$color-primary: #e85d2685;
+$color-primary-dark: #c94d1c;
+$color-primary-light: #fff0e8;
+$color-primary-hover: #c94d1c;
+
+$color-secondary: #ffc857;
+$color-secondary-dark: #e6b34d;
+$color-secondary-light: #fff8e7;
+
+$color-accent: #f5a623;
+$color-accent-dark: #d9901e;
+
+$color-border: #f0e6d3;
+$color-border-light: #f5edd8;
+
+$color-text: #2d2013;
+$color-text-muted: #7a6b5d;
+
+$color-background-light: #faf5eb;
+$color-background-soft: #f7f1e6;
+
+$color-success: #16803c;
+$color-danger: #c62828;
+$color-danger-hover: #a61b1b;
+
+// ------------------------------------------------------------
+// SOMBRAS
+// ------------------------------------------------------------
+
+$shadow-card: 0 2px 8px rgba(45, 32, 19, 0.08);
+$shadow-hover: 0 4px 16px rgba(45, 32, 19, 0.12);
+
+// ------------------------------------------------------------
+// BREAKPOINTS
+// ------------------------------------------------------------
+
+$breakpoint-mobile: 599px;
+$breakpoint-tablet: 600px;
+$breakpoint-desktop: 1024px;

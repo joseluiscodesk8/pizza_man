@@ -7,7 +7,7 @@ import {
   getItemUnitTotal
 } from "@/features/cart/utils/cart-item.utils";
 
-import styles from "../../../styles/index.module.scss";
+import styles from "@/styles/index.module.scss";
 
 interface OrderSummaryProps {
   items: CartItemData[];

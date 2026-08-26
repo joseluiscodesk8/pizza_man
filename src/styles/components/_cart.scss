@@ -1,45 +1,4 @@
-// ============================================================
-// VARIABLES
-// ============================================================
-
-// ------------------------------------------------------------
-// COLORES
-// ------------------------------------------------------------
-
-$color-background: #f8f8f8;
-$color-surface: #ffffff;
-
-$color-primary: #111111;
-$color-primary-hover: #333333;
-
-$color-border: #dddddd;
-$color-border-light: #cccccc;
-
-$color-text: #111111;
-$color-text-muted: #666666;
-
-$color-background-light: #f1f1f1;
-$color-background-soft: #f7f7f7;
-
-$color-success: #16803c;
-$color-danger: #c62828;
-$color-danger-hover: #a61b1b;
-
-// ------------------------------------------------------------
-// SOMBRAS
-// ------------------------------------------------------------
-
-$shadow-card:
-  0 2px 8px rgba(0, 0, 0, 0.08);
-
-// ------------------------------------------------------------
-// BREAKPOINTS
-// ------------------------------------------------------------
-
-$breakpoint-mobile: 599px;
-$breakpoint-tablet: 600px;
-$breakpoint-desktop: 1024px;
-
+@use "variables" as *;
 
 // ============================================================
 // CART

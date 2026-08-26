@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { useCartStore } from "@/features/cart";
 import { WhatsAppButton } from "@/features/whatsapp";
 
-import styles from "../../../styles/index.module.scss";
+import styles from "@/styles/index.module.scss";
 
 import { CheckoutForm } from "./CheckoutForm";
 import { OrderSummary } from "./OrderSummary";
@@ -59,7 +59,7 @@ export function CheckoutPage() {
       <main className={styles.checkout}>
         <h1>Checkout</h1>
 
-        <div className={styles.emptyCheckout}>
+        <section className={styles.emptyCheckout}>
           <p>
             No tienes productos en el carrito.
           </p>
@@ -72,7 +72,7 @@ export function CheckoutPage() {
           >
             Volver al menú
           </button>
-        </div>
+        </section>
       </main>
     );
   }

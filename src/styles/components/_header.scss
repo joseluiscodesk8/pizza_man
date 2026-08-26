@@ -63,11 +63,15 @@
     // MENÚ + CARRITO
     // --------------------------------------------------------
 
-    > div {
+    > .navLinks {
       display: flex;
       align-items: center;
 
       gap: 1.5rem;
+
+      list-style: none;
+      margin: 0;
+      padding: 0;
     }
   }
 
@@ -93,7 +97,7 @@
       // MENÚ + CARRITO
       // ------------------------------------------------------
 
-      > div {
+      > .navLinks {
         gap: 1rem;
 
         a {

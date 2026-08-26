@@ -1,58 +1,117 @@
+@use "variables" as *;
+
+// ============================================================
+// NAVIGATION DE TIPOS DE MENÚ
+// ============================================================
+
 .typeNav {
+  width: 100%;
+  max-width: 800px;
+
   display: flex;
   gap: 0.5rem;
   overflow-x: auto;
   padding-bottom: 0.5rem;
+  margin-bottom: 1rem;
+
+  // Suavizado de scroll en iOS
+  -webkit-overflow-scrolling: touch;
+
+  // Ocultar scrollbar pero mantener funcionalidad
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
 }
+
+// ============================================================
+// BOTÓN DE TIPO
+// ============================================================
 
 .typeTab {
   flex-shrink: 0;
+
   border: none;
   border-radius: 999px;
-  padding: 0.5rem 1.25rem;
-  font-size: 0.875rem;
+  padding: 0.625rem 1.25rem;
+
+  font-size: 0.9rem;
   font-weight: 600;
-  background: #f1efe9;
-  color: #57534e;
+
+  background: $color-background-light;
+  color: $color-text-muted;
+
   cursor: pointer;
+
   transition: background-color 0.15s ease, color 0.15s ease;
 
   &:hover {
-    background: #e7e5e0;
+    background: $color-background-soft;
+  }
+
+  @media (max-width: $breakpoint-mobile) {
+    padding: 0.5rem 1rem;
+    font-size: 0.85rem;
   }
 }
 
 .typeTabActive {
-  background: #d97706;
-  color: #fff;
+  background: $color-primary;
+  color: $color-surface;
+
+  &:hover {
+    background: $color-primary-hover;
+  }
 }
 
+// ============================================================
+// NAVIGATION DE CATEGORÍAS
+// ============================================================
+
 .categoryNav {
+  width: 100%;
+  max-width: 800px;
+
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
   padding-bottom: 0.75rem;
-  border-bottom: 1px solid #e7e5e0;
+  margin-bottom: 1.5rem;
+
+  border-bottom: 1px solid $color-background-soft;
 }
 
+// ============================================================
+// BOTÓN DE CATEGORÍA
+// ============================================================
+
 .categoryTab {
-  border: 1px solid #e7e5e0;
+  border: 1px solid $color-background-soft;
   border-radius: 6px;
-  padding: 0.35rem 1rem;
+  padding: 0.4rem 1rem;
+
   font-size: 0.875rem;
   font-weight: 500;
+
   background: transparent;
-  color: #78716c;
+  color: $color-text-muted;
+
   cursor: pointer;
+
   transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
 
   &:hover {
-    border-color: #a8a29e;
+    border-color: $color-border-light;
+  }
+
+  @media (max-width: $breakpoint-mobile) {
+    padding: 0.35rem 0.75rem;
+    font-size: 0.8rem;
   }
 }
 
 .categoryTabActive {
-  border-color: #d97706;
-  background: #fef3e2;
-  color: #b45309;
+  border-color: $color-primary;
+  background: rgba($color-primary, 0.05);
+  color: $color-primary;
 }

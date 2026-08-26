@@ -1,6 +1,6 @@
 "use client";
 
-import styles from "../../../../styles/index.module.scss";
+import styles from "@/styles/index.module.scss";
 
 import type { MenuType } from "@/features/menu";
 
@@ -22,6 +22,7 @@ export function MenuTypeNav({
   return (
     <nav
       aria-label="Tipos de menú"
+      role="tablist"
       className={styles.typeNav}
     >
       {menuTypes.map((menuType) => {

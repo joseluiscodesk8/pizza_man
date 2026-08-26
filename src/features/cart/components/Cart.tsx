@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 
 import { useCartStore } from "@/features/cart";
 
-import styles from "../../../styles/index.module.scss";
+import styles from "@/styles/index.module.scss";
 
 import { CartItem } from "./CartItem";
 import { CartSummary } from "./CartSummary";
@@ -48,7 +48,7 @@ export function Cart() {
       <main className={styles.cart}>
         <h1>Carrito</h1>
 
-        <div className={styles.emptyCart}>
+        <section className={styles.emptyCart}>
           <p>Tu carrito está vacío.</p>
 
           <button
@@ -57,7 +57,7 @@ export function Cart() {
           >
             Ir al menú
           </button>
-        </div>
+        </section>
       </main>
     );
   }
@@ -83,7 +83,7 @@ export function Cart() {
         subtotal={subtotal}
       />
 
-      <div className={styles.actions}>
+      <nav aria-label="Acciones del carrito" className={styles.actions}>
         <button
           type="button"
           onClick={() => router.push("/menu")}
@@ -106,7 +106,7 @@ export function Cart() {
         >
           Continuar al checkout
         </button>
-      </div>
+      </nav>
     </main>
   );
 }

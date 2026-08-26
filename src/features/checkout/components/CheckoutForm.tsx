@@ -11,7 +11,7 @@ import { AddressBuilder } from "./AddressBuilder";
 
 import { AddressService } from "../services/address.service";
 
-import styles from "../../../styles/index.module.scss";
+import styles from "@/styles/index.module.scss";
 
 interface CheckoutFormProps {
   onSubmit: (data: CheckoutFormData) => void;
@@ -275,7 +275,7 @@ export function CheckoutForm({
         </legend>
 
         <div className={styles.addressField}>
-          <label>Dirección *</label>
+          <span>Dirección *</span>
 
           {!hasAddress ? (
             <button
@@ -470,6 +470,10 @@ export function CheckoutForm({
         <legend>
           Observaciones
         </legend>
+
+        <label htmlFor="observations">
+          Observaciones
+        </label>
 
         <textarea
           id="observations"

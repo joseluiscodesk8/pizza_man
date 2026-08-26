@@ -1,6 +1,6 @@
 "use client";
 
-import styles from "../../../../styles/index.module.scss";
+import styles from "@/styles/index.module.scss";
 
 import type { Category } from "@/features/menu";
 
@@ -22,6 +22,7 @@ export function CategoryNav({
   return (
     <nav
       aria-label="Categorías"
+      role="tablist"
       className={styles.categoryNav}
     >
       {categories.map((category) => {

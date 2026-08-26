@@ -2,7 +2,7 @@
 
 import type { Addition } from "@/features/menu";
 
-import styles from "../../../../styles/index.module.scss";
+import styles from "@/styles/index.module.scss";
 
 interface AdditionSelectorProps {
   additions: Addition[];
@@ -18,10 +18,10 @@ export function AdditionSelector({
   onChange
 }: AdditionSelectorProps) {
   return (
-    <div className={styles.additionSelector}>
-      <h4>Adiciones</h4>
+    <fieldset className={styles.additionSelector}>
+      <legend>Adiciones</legend>
 
-      <div>
+      <ul>
         {additions.map(
           (addition) => {
             const selected =
@@ -30,31 +30,33 @@ export function AdditionSelector({
               );
 
             return (
-              <label
+              <li
                 key={addition.id}
               >
-                <input
-                  type="checkbox"
-                  checked={selected}
-                  onChange={() =>
-                    onChange(
-                      addition.id
-                    )
-                  }
-                />
+                <label>
+                  <input
+                    type="checkbox"
+                    checked={selected}
+                    onChange={() =>
+                      onChange(
+                        addition.id
+                      )
+                    }
+                  />
 
-                {addition.name}
+                  {addition.name}
 
-                {" +$"}
+                  {" +$"}
 
-                {addition.price.toLocaleString(
-                  "es-CO"
-                )}
-              </label>
+                  {addition.price.toLocaleString(
+                    "es-CO"
+                  )}
+                </label>
+              </li>
             );
           }
         )}
-      </div>
-    </div>
+      </ul>
+    </fieldset>
   );
 }

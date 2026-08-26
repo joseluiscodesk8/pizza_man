@@ -2,7 +2,7 @@
 
 import type { Size } from "@/features/menu";
 
-import styles from "../../../../styles/index.module.scss";
+import styles from "@/styles/index.module.scss";
 
 interface SizeSelectorProps {
   sizes: Size[];
@@ -16,8 +16,8 @@ export function SizeSelector({
   onChange
 }: SizeSelectorProps) {
   return (
-    <div className={styles.sizeSelector}>
-      <h4>Tamaño</h4>
+    <fieldset className={styles.sizeSelector}>
+      <legend>Tamaño</legend>
 
       <div>
         {sizes.map((size) => (
@@ -38,6 +38,6 @@ export function SizeSelector({
           </button>
         ))}
       </div>
-    </div>
+    </fieldset>
   );
 }

@@ -4,7 +4,7 @@ import type { CartItemData } from "@/features/cart";
 
 import { getItemAdditions, getItemUnitTotal } from "../utils/cart-item.utils";
 
-import styles from "../../../styles/index.module.scss";
+import styles from "@/styles/index.module.scss";
 
 interface CartItemProps {
   item: CartItemData;

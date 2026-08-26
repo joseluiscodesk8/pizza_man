@@ -1,6 +1,6 @@
 "use client";
 
-import styles from "../../../styles/index.module.scss";
+import styles from "@/styles/index.module.scss";
 
 interface CartSummaryProps {
   totalItems: number;

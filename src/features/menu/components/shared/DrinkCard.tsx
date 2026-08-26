@@ -2,7 +2,7 @@
 
 import type { Drink } from "@/features/menu";
 
-import styles from "../../../../styles/index.module.scss";
+import styles from "@/styles/index.module.scss";
 
 interface DrinkCardProps {
   drink: Drink;
