@@ -39,9 +39,10 @@ export function WhatsAppButton({
   return (
     <button
       type="button"
+      aria-label="Enviar pedido por WhatsApp"
       onClick={handleClick}
     >
-      🟢 Pedir por WhatsApp
+      <span aria-hidden="true">🟢</span> Enviar
     </button>
   );
 }

@@ -50,6 +50,7 @@ export function OrderSummary({
           }
         >
           <motion.span
+            aria-hidden="true"
             animate={{ rotate: isExpanded ? 180 : 0 }}
             transition={{ duration: 0.3, ease: "easeOut" }}
             style={{ display: "inline-block" }}

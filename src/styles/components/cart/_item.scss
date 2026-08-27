@@ -1,0 +1,206 @@
+@use "../variables" as *;
+
+// ============================================================
+// CART ITEM
+// ============================================================
+
+.cartItem {
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  padding: 1.25rem;
+
+  border: 1px solid $color-border;
+  border-radius: 1rem;
+
+  background-color: $color-surface;
+
+  box-shadow: $shadow-card;
+
+  // ----------------------------------------------------------
+  // NOMBRE DEL PRODUCTO
+  // ----------------------------------------------------------
+
+  h3 {
+    width: 100%;
+
+    margin: 0 0 0.75rem;
+
+    color: $color-text;
+
+    font-size: 1.2rem;
+    text-align: center;
+  }
+
+  // ----------------------------------------------------------
+  // INFORMACIÓN DEL PRODUCTO
+  // ----------------------------------------------------------
+
+  > p {
+    width: 100%;
+
+    margin: 0 0 0.5rem;
+
+    color: $color-text-muted;
+
+    font-size: 0.9rem;
+
+    text-align: center;
+  }
+
+  // ----------------------------------------------------------
+  // ADICIONES
+  // ----------------------------------------------------------
+
+  ul {
+    width: 100%;
+
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+
+    gap: 0.4rem;
+
+    margin: 0 0 1rem;
+    padding: 0;
+
+    list-style: none;
+  }
+
+  li {
+    padding: 0.35rem 0.6rem;
+
+    border-radius: 999px;
+
+    background-color: $color-background-light;
+
+    color: $color-text;
+
+    font-size: 0.8rem;
+  }
+
+  // ==========================================================
+  // CANTIDAD
+  // ==========================================================
+
+  .quantity {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 0.75rem;
+
+    margin: 0.75rem 0 1rem;
+
+    // --------------------------------------------------------
+    // BOTONES + / -
+    // --------------------------------------------------------
+
+    button {
+      width: 36px;
+      height: 36px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      padding: 0;
+
+      border: 1px solid $color-border-light;
+      border-radius: 0.5rem;
+
+      background-color: $color-surface;
+      color: $color-text;
+
+      font-size: 1.1rem;
+      font-weight: 600;
+
+      cursor: pointer;
+
+      transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+
+      &:hover {
+        border-color: $color-primary;
+
+        background-color: $color-background-soft;
+      }
+    }
+
+    // --------------------------------------------------------
+    // CANTIDAD
+    // --------------------------------------------------------
+
+    span {
+      min-width: 32px;
+
+      color: $color-text;
+
+      font-size: 1rem;
+      font-weight: 600;
+
+      text-align: center;
+    }
+  }
+
+  // ==========================================================
+  // TOTAL
+  // ==========================================================
+
+  > strong {
+    margin-bottom: 1rem;
+
+    color: $color-text;
+
+    font-size: 1.1rem;
+  }
+
+  // ==========================================================
+  // BOTÓN ELIMINAR
+  // ==========================================================
+
+  > button {
+    width: 100%;
+
+    padding: 0.7rem 1rem;
+
+    border: none;
+    border-radius: 0.5rem;
+
+    background-color: $color-danger;
+    color: $color-surface;
+
+    font-size: 0.9rem;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+      background-color 0.2s ease,
+      transform 0.2s ease;
+
+    &:hover {
+      background-color: $color-danger-hover;
+    }
+
+    &:active {
+      transform: scale(0.98);
+    }
+  }
+
+  // ==========================================================
+  // RESPONSIVE MOBILE
+  // ==========================================================
+
+  @media (max-width: $breakpoint-mobile) {
+    padding: 1rem;
+
+    h3 {
+      font-size: 1.1rem;
+    }
+  }
+}

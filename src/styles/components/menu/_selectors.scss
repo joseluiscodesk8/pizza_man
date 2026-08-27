@@ -1,0 +1,204 @@
+@use "../variables" as *;
+
+// ============================================================
+// INGREDIENT SELECTOR
+// ============================================================
+
+.ingredientSelector {
+  width: 100%;
+
+  margin-bottom: 1rem;
+
+  // ----------------------------------------------------------
+  // TÍTULO
+  // ----------------------------------------------------------
+
+  h4 {
+    margin: 0 0 0.5rem;
+
+    color: $color-text;
+
+    font-size: 0.95rem;
+  }
+
+  // ----------------------------------------------------------
+  // LISTA DE INGREDIENTES
+  // ----------------------------------------------------------
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+
+    gap: 0.4rem;
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+  }
+
+  // ----------------------------------------------------------
+  // INGREDIENTE
+  // ----------------------------------------------------------
+
+  li {
+    padding: 0.35rem 0.6rem;
+
+    border-radius: 999px;
+
+    background-color: $color-background-light;
+
+    color: $color-text;
+
+    font-size: 0.8rem;
+  }
+}
+
+
+// ============================================================
+// SIZE SELECTOR
+// ============================================================
+
+.sizeSelector {
+  width: 100%;
+
+  margin-bottom: 1rem;
+
+  border: none;
+  padding: 0;
+
+  // ----------------------------------------------------------
+  // TÍTULO
+  // ----------------------------------------------------------
+
+  legend {
+    margin: 0 0 0.5rem;
+
+    color: $color-text;
+
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+
+  // ----------------------------------------------------------
+  // CONTENEDOR DE TAMAÑOS
+  // ----------------------------------------------------------
+
+  > div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+
+    gap: 0.5rem;
+  }
+
+  // ----------------------------------------------------------
+  // BOTONES DE TAMAÑO
+  // ----------------------------------------------------------
+
+  button {
+    flex: 1 1 auto;
+
+    min-width: 80px;
+
+    padding: 0.6rem 0.75rem;
+
+    border: 1px solid $color-border-light;
+    border-radius: 0.5rem;
+
+    background: transparent;
+    color: $color-text;
+
+    font-size: 0.85rem;
+
+    cursor: pointer;
+
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      color 0.2s ease;
+
+    &:hover {
+      border-color: $color-primary;
+    }
+
+    &[aria-pressed="true"] {
+      border-color: $color-primary;
+
+      background-color: $color-primary;
+      color: $color-surface;
+    }
+  }
+}
+
+
+// ============================================================
+// ADDITION SELECTOR
+// ============================================================
+
+.additionSelector {
+  width: 100%;
+
+  margin-bottom: 1rem;
+
+  border: none;
+  padding: 0;
+
+  // ----------------------------------------------------------
+  // TÍTULO
+  // ----------------------------------------------------------
+
+  legend {
+    margin: 0 0 0.5rem;
+
+    color: $color-text;
+
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+
+  // ----------------------------------------------------------
+  // LISTA DE ADICIONES
+  // ----------------------------------------------------------
+
+  > ul {
+    display: flex;
+    flex-direction: column;
+
+    gap: 0.5rem;
+
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  // ----------------------------------------------------------
+  // ADICIÓN
+  // ----------------------------------------------------------
+
+  label {
+    display: flex;
+    align-items: center;
+
+    gap: 0.5rem;
+
+    padding: 0.5rem;
+
+    border-radius: 0.5rem;
+
+    background-color: $color-background-soft;
+
+    color: $color-text;
+
+    font-size: 0.85rem;
+
+    cursor: pointer;
+
+    input {
+      margin: 0;
+
+      cursor: pointer;
+    }
+  }
+}

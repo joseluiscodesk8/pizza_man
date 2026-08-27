@@ -83,7 +83,7 @@ export function CheckoutPage() {
 
   if (items.length === 0 && !order) {
     return (
-      <main className={styles.checkout}>
+      <main id="main-content" className={styles.checkout}>
         <h1>Checkout</h1>
 
         <section className={styles.emptyCheckout}>
@@ -110,7 +110,7 @@ export function CheckoutPage() {
 
   if (order) {
     return (
-      <main className={styles.checkout}>
+      <main id="main-content" className={styles.checkout}>
         <h1>Pedido creado</h1>
 
         <section className={styles.orderCreated}>
@@ -153,7 +153,7 @@ export function CheckoutPage() {
   // ==========================================================
 
   return (
-    <main className={styles.checkout}>
+    <main id="main-content" className={styles.checkout}>
       <h1>Finalizar pedido</h1>
 
       <OrderSummary
@@ -175,10 +175,11 @@ export function CheckoutPage() {
           TOGGLE: RESTAURANTE / DOMICILIO
           ====================================================== */}
 
-      <div className={styles.deliveryModeToggle}>
+      <div className={styles.deliveryModeToggle} role="group" aria-label="Modo de entrega">
         <motion.button
           type="button"
           layout
+          aria-pressed={deliveryMode === "domicilio"}
           className={
             deliveryMode === "domicilio"
               ? `${styles.modeButton} ${styles.modeButtonActive}`
@@ -190,12 +191,13 @@ export function CheckoutPage() {
           whileTap={{ scale: 0.95 }}
           transition={{ duration: 0.2 }}
         >
-          🏠 Domicilio
+          <span aria-hidden="true">🏠</span> Domicilio
         </motion.button>
 
         <motion.button
           type="button"
           layout
+          aria-pressed={deliveryMode === "restaurante"}
           className={
             deliveryMode === "restaurante"
               ? `${styles.modeButton} ${styles.modeButtonActive}`
@@ -207,7 +209,7 @@ export function CheckoutPage() {
           whileTap={{ scale: 0.95 }}
           transition={{ duration: 0.2 }}
         >
-          🍽️ Restaurante
+          <span aria-hidden="true">🍽️</span> Restaurante
         </motion.button>
       </div>
 

@@ -47,7 +47,7 @@ export function Cart() {
 
   if (items.length === 0) {
     return (
-      <main className={styles.cart}>
+      <main id="main-content" className={styles.cart}>
         <h1>Carrito</h1>
 
         <section className={styles.emptyCart}>
@@ -65,7 +65,7 @@ export function Cart() {
   }
 
   return (
-    <main className={styles.cart}>
+    <main id="main-content" className={styles.cart}>
       <h1>Carrito</h1>
 
       <section className={styles.items}>

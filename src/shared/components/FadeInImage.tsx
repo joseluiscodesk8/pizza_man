@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, type Variants } from "motion/react";
+import { motion, useReducedMotion, type Variants } from "motion/react";
 
 const variants: Variants = {
   hidden: {
@@ -27,6 +27,8 @@ export function FadeInImage({
   width,
   height,
 }: FadeInImageProps) {
+  const reduced = useReducedMotion();
+
   return (
     <motion.img
       src={src}
@@ -34,10 +36,10 @@ export function FadeInImage({
       width={width}
       height={height}
       variants={variants}
-      initial="hidden"
+      initial={reduced ? false : "hidden"}
       animate="visible"
       transition={{
-        duration: 0.5,
+        duration: reduced ? 0 : 0.5,
         ease: "easeOut",
       }}
     />

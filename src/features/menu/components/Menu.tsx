@@ -427,7 +427,7 @@ export function Menu({
   };
 
   return (
-    <main className={styles.menu}>
+    <main id="main-content" className={styles.menu}>
       <h1>Menú</h1>
 
       {/* =====================================================
@@ -454,6 +454,9 @@ export function Menu({
       {selectedTypeId === "pizza" && (
         <motion.section
           key="pizza"
+          role="tabpanel"
+          id={`panel-type-${selectedTypeId}`}
+          aria-labelledby={`tab-type-${selectedTypeId}`}
           className={styles.section}
           variants={sectionVariants}
           initial="hidden"
@@ -492,6 +495,9 @@ export function Menu({
       {selectedTypeId === "pasta" && (
         <motion.section
           key="pasta"
+          role="tabpanel"
+          id={`panel-type-${selectedTypeId}`}
+          aria-labelledby={`tab-type-${selectedTypeId}`}
           className={styles.section}
           variants={sectionVariants}
           initial="hidden"
@@ -530,6 +536,9 @@ export function Menu({
       {selectedTypeId === "specialty" && (
         <motion.section
           key="specialty"
+          role="tabpanel"
+          id={`panel-type-${selectedTypeId}`}
+          aria-labelledby={`tab-type-${selectedTypeId}`}
           className={styles.section}
           variants={sectionVariants}
           initial="hidden"
@@ -568,6 +577,9 @@ export function Menu({
       {selectedTypeId === "drink" && (
         <motion.section
           key="drink"
+          role="tabpanel"
+          id={`panel-type-${selectedTypeId}`}
+          aria-labelledby={`tab-type-${selectedTypeId}`}
           className={styles.section}
           variants={sectionVariants}
           initial="hidden"
@@ -605,6 +617,9 @@ export function Menu({
       {selectedTypeId === "promotion" && (
         <motion.section
           key="promotion"
+          role="tabpanel"
+          id={`panel-type-${selectedTypeId}`}
+          aria-labelledby={`tab-type-${selectedTypeId}`}
           className={styles.section}
           variants={sectionVariants}
           initial="hidden"
@@ -642,6 +657,9 @@ export function Menu({
       {selectedTypeId === "dessert" && (
         <motion.section
           key="dessert"
+          role="tabpanel"
+          id={`panel-type-${selectedTypeId}`}
+          aria-labelledby={`tab-type-${selectedTypeId}`}
           className={styles.section}
           variants={sectionVariants}
           initial="hidden"

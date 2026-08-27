@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import type {
   DeliveryAddress,
@@ -68,10 +68,30 @@ export function AddressBuilder({
   onSave,
   onCancel,
 }: AddressBuilderProps) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const firstInputRef = useRef<HTMLSelectElement>(null);
+
   const [address, setAddress] =
     useState<DeliveryAddress>(
       initialAddress ?? defaultAddress
     );
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+
+    if (!dialog.open) {
+      dialog.showModal();
+      firstInputRef.current?.focus();
+    }
+
+    const handleClose = () => onCancel();
+    dialog.addEventListener("close", handleClose);
+
+    return () => {
+      dialog.removeEventListener("close", handleClose);
+    };
+  }, [onCancel]);
 
   const updateAddress = <
     K extends keyof DeliveryAddress
@@ -87,14 +107,23 @@ export function AddressBuilder({
 
   const handleSave = () => {
     onSave(address);
+    dialogRef.current?.close();
   };
 
   const canUseSouth =
     address.streetType === "Calle";
 
   return (
-    <div className={styles.addressBuilderOverlay}>
-      <fieldset
+    <dialog
+      ref={dialogRef}
+      className={styles.addressBuilderOverlay}
+      aria-label="Construir dirección de entrega"
+      onCancel={(e) => {
+        e.preventDefault();
+        onCancel();
+      }}
+    >
+      <div
         className={styles.addressBuilder}
       >
         <legend>
@@ -111,6 +140,7 @@ export function AddressBuilder({
         </label>
 
         <select
+          ref={firstInputRef}
           id="streetType"
           value={address.streetType}
           onChange={(event) =>
@@ -334,7 +364,7 @@ export function AddressBuilder({
           Guardar dirección
         </button>
       </div>
-      </fieldset>
-    </div>
+      </div>
+    </dialog>
   );
 }

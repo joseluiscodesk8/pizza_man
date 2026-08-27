@@ -9,7 +9,7 @@
 $color-background: #fffef9;
 $color-surface: #ffffff;
 
-$color-primary: #e85d2685;
+$color-primary: #e85d26;
 $color-primary-dark: #c94d1c;
 $color-primary-light: #fff0e8;
 $color-primary-hover: #c94d1c;
@@ -32,7 +32,10 @@ $color-background-soft: #f7f1e6;
 
 $color-success: #16803c;
 $color-danger: #c62828;
-$color-danger-hover: #a61b1b;
+ $color-danger-hover: #a61b1b;
+
+$color-whatsapp: #25d366;
+$color-whatsapp-hover: #1ebe5d;
 
 // ------------------------------------------------------------
 // SOMBRAS
@@ -40,6 +43,7 @@ $color-danger-hover: #a61b1b;
 
 $shadow-card: 0 2px 8px rgba(45, 32, 19, 0.08);
 $shadow-hover: 0 4px 16px rgba(45, 32, 19, 0.12);
+$shadow-modal: 0 8px 30px rgba(45, 32, 19, 0.15);
 
 // ------------------------------------------------------------
 // BREAKPOINTS

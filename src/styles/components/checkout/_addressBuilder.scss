@@ -1,0 +1,272 @@
+@use "../variables" as *;
+
+// ============================================================
+// ADDRESS BUILDER OVERLAY
+// ============================================================
+
+.addressBuilderOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+
+  width: 100vw;
+  height: 100vh;
+  max-width: none;
+  max-height: none;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 1rem;
+  margin: 0;
+
+  border: none;
+  border-radius: 0;
+
+  background-color: $color-background;
+  color: $color-text;
+
+  overflow-y: auto;
+
+  &::backdrop {
+    background-color: $color-background;
+  }
+}
+
+
+// ============================================================
+// ADDRESS BUILDER
+// ============================================================
+
+.addressBuilder {
+  width: 100%;
+
+  max-width: 600px;
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(
+      2,
+      minmax(0, 1fr)
+    );
+
+  gap: 1rem;
+
+  margin: auto 0;
+
+  padding: 1.5rem;
+
+  border: 1px solid $color-border;
+  border-radius: 1rem;
+
+  background-color: $color-surface;
+
+  box-shadow: $shadow-modal;
+
+  // ----------------------------------------------------------
+  // LEGEND
+  // ----------------------------------------------------------
+
+  legend {
+    grid-column: 1 / -1;
+
+    padding: 0 0.5rem;
+
+    color: $color-text;
+
+    font-size: 1.15rem;
+    font-weight: 700;
+  }
+
+  // ----------------------------------------------------------
+  // CAMPOS
+  // ----------------------------------------------------------
+
+  > div {
+    display: flex;
+    flex-direction: column;
+
+    gap: 0.4rem;
+  }
+
+  // ----------------------------------------------------------
+  // LABELS
+  // ----------------------------------------------------------
+
+  label {
+    color: $color-text;
+
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  // ----------------------------------------------------------
+  // SELECTS
+  // ----------------------------------------------------------
+
+  select {
+    width: 100%;
+
+    padding: 0.7rem;
+
+    border: 1px solid $color-border-light;
+    border-radius: 0.5rem;
+
+    background-color: $color-surface;
+    color: $color-text;
+
+    font-family: inherit;
+    font-size: 0.9rem;
+
+    cursor: pointer;
+
+    outline: none;
+
+    &:focus {
+      border-color: $color-primary;
+
+      box-shadow:
+        0 0 0 2px
+        rgba(17, 17, 17, 0.08);
+    }
+  }
+
+  // ==========================================================
+  // CHECKBOX SUR
+  // ==========================================================
+
+  label:has(input[type="checkbox"]) {
+    flex-direction: row;
+    align-items: center;
+
+    gap: 0.5rem;
+
+    min-height: 42px;
+
+    padding: 0.5rem;
+
+    border-radius: 0.5rem;
+
+    background-color: $color-background-soft;
+
+    cursor: pointer;
+
+    input {
+      margin: 0;
+
+      cursor: pointer;
+    }
+  }
+
+  // ==========================================================
+  // ACCIONES
+  // ==========================================================
+
+  .addressActions {
+    grid-column: 1 / -1;
+
+    display: flex;
+    flex-direction: row;
+
+    justify-content: flex-end;
+
+    gap: 0.75rem;
+
+    margin-top: 0.5rem;
+
+    // --------------------------------------------------------
+    // BOTONES
+    // --------------------------------------------------------
+
+    button {
+      min-width: 150px;
+
+      padding: 0.75rem 1rem;
+
+      border-radius: 0.5rem;
+
+      font-size: 0.9rem;
+      font-weight: 600;
+
+      cursor: pointer;
+
+      transition:
+        background-color 0.2s ease,
+        transform 0.2s ease;
+
+      &:active {
+        transform: scale(0.98);
+      }
+
+      // ------------------------------------------------------
+      // CANCELAR
+      // ------------------------------------------------------
+
+      &:first-child {
+        border: 1px solid $color-border-light;
+
+        background-color: $color-surface;
+        color: $color-text;
+
+        &:hover {
+          background-color: $color-background-soft;
+        }
+      }
+
+      // ------------------------------------------------------
+      // GUARDAR
+      // ------------------------------------------------------
+
+      &:last-child {
+        border: none;
+
+        background-color: $color-primary;
+        color: $color-surface;
+
+        &:hover {
+          background-color: $color-primary-hover;
+        }
+      }
+    }
+  }
+
+  // ==========================================================
+  // RESPONSIVE MOBILE
+  // ==========================================================
+
+  @media (max-width: $breakpoint-mobile) {
+    grid-template-columns: 1fr;
+
+    padding: 1.25rem 1rem;
+
+    legend {
+      font-size: 1rem;
+    }
+
+    .addressActions {
+      flex-direction: column;
+
+      button {
+        width: 100%;
+      }
+    }
+  }
+
+  // ==========================================================
+  // RESPONSIVE TABLET
+  // ==========================================================
+
+  @media (
+    min-width: $breakpoint-tablet
+  ) and (
+    max-width: 1023px
+  ) {
+    grid-template-columns:
+      repeat(
+        2,
+        minmax(0, 1fr)
+      );
+  }
+}

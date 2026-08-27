@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, type Variants } from "motion/react";
+import { motion, useReducedMotion, type Variants } from "motion/react";
 
 import type { ReactNode } from "react";
 
@@ -35,21 +35,23 @@ const childVariants: Variants = {
 export function PageTransition({
   children
 }: PageTransitionProps) {
+  const reduced = useReducedMotion();
+
   return (
     <motion.div
       variants={pageVariants}
-      initial="hidden"
+      initial={reduced ? false : "hidden"}
       animate="visible"
       transition={{
-        duration: 0.5,
+        duration: reduced ? 0 : 0.5,
         ease: "easeOut",
-        staggerChildren: 0.1,
+        staggerChildren: reduced ? 0 : 0.1,
       }}
     >
       <motion.div
         variants={childVariants}
         transition={{
-          duration: 0.4,
+          duration: reduced ? 0 : 0.4,
           ease: "easeOut",
         }}
       >

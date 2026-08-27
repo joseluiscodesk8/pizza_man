@@ -50,6 +50,9 @@ export function CheckoutForm({
   const [hasAddress, setHasAddress] =
     useState(false);
 
+  const [formError, setFormError] =
+    useState("");
+
   // ==========================================================
   // CUSTOMER
   // ==========================================================
@@ -177,10 +180,11 @@ export function CheckoutForm({
     event: React.FormEvent<HTMLFormElement>
   ) => {
     event.preventDefault();
+    setFormError("");
 
     if (deliveryMode === "domicilio") {
       if (!hasAddress) {
-        alert(
+        setFormError(
           "Debes agregar una dirección de entrega."
         );
 
@@ -190,7 +194,7 @@ export function CheckoutForm({
       if (
         !form.deliveryAddress?.tower.trim()
       ) {
-        alert(
+        setFormError(
           "Debes seleccionar una torre."
         );
 
@@ -200,7 +204,7 @@ export function CheckoutForm({
       if (
         !form.deliveryAddress?.apartment.trim()
       ) {
-        alert(
+        setFormError(
           "Debes ingresar el número de Casa/Apart."
         );
 
@@ -209,7 +213,7 @@ export function CheckoutForm({
     }
 
     if (!form.customer.name.trim()) {
-      alert(
+      setFormError(
         "Debes ingresar tu nombre."
       );
 
@@ -217,7 +221,7 @@ export function CheckoutForm({
     }
 
     if (!form.customer.phone.trim()) {
-      alert(
+      setFormError(
         "Debes ingresar tu teléfono."
       );
 
@@ -247,6 +251,13 @@ export function CheckoutForm({
       className={styles.form}
       onSubmit={handleSubmit}
     >
+      <div
+        role="alert"
+        aria-live="assertive"
+        className="sr-only"
+      >
+        {formError}
+      </div>
       {/* ======================================================
           INFORMACIÓN DEL CLIENTE
           ====================================================== */}

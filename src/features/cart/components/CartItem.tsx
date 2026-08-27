@@ -64,6 +64,7 @@ export function CartItem({
       <div className={styles.quantity}>
         <button
           type="button"
+          aria-label={`Disminuir cantidad de ${item.productName}`}
           onClick={() =>
             onDecrease(item.id)
           }
@@ -71,12 +72,13 @@ export function CartItem({
           -
         </button>
 
-        <span>
+        <span aria-label={`Cantidad: ${item.quantity}`}>
           {item.quantity}
         </span>
 
         <button
           type="button"
+          aria-label={`Aumentar cantidad de ${item.productName}`}
           onClick={() =>
             onIncrease(item.id)
           }
