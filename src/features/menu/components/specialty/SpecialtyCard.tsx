@@ -37,6 +37,7 @@ export function SpecialtyCard({
     <ProductCard
       imageUrl={specialty.image}
       name={specialty.name}
+      description={specialty.description}
       unitPrice={specialty.price}
       additions={extras}
       addedLabel="✓ Especial agregado al carrito"

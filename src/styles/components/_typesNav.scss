@@ -8,11 +8,14 @@
   width: 100%;
   max-width: 800px;
 
-  display: flex;
-  gap: 0.5rem;
+  display: block;
   overflow-x: auto;
   padding-bottom: 0.5rem;
   margin-bottom: 1rem;
+
+  overscroll-behavior-x: contain;
+
+  cursor: grab;
 
   // Suavizado de scroll en iOS
   -webkit-overflow-scrolling: touch;
@@ -22,6 +25,27 @@
   &::-webkit-scrollbar {
     display: none;
   }
+}
+
+.typeNavTrack {
+  display: flex;
+  width: max-content;
+}
+
+.typeNavCopy {
+  display: flex;
+  align-items: center;
+
+  flex-shrink: 0;
+  width: max-content;
+
+  gap: 0.5rem;
+  padding-right: 0.5rem;
+}
+
+.dragging {
+  cursor: grabbing;
+  user-select: none;
 }
 
 // ============================================================

@@ -3,6 +3,7 @@
     "id": "pizzandwich-pollo",
     "name": "Pizzandwich Pollo",
     "description": "Pan recién horneado con pollo gratinado, lechuga, tomates, pepinillos y salsa de la casa.",
+    "image": "/images/pizzas/pizza.webp",
     "categoryId": "especiales-del-man",
     "price": 25000,
     "available": true
@@ -11,6 +12,7 @@
     "id": "pizzandwich-italianisimo",
     "name": "Pizzandwich Italianisimo",
     "description": "Pan recién horneado con queso, salsa napolitana, jamón, peperoni, salami, tomates y albahaca.",
+    "image": "/images/pizzas/pizza.webp",
     "categoryId": "especiales-del-man",
     "price": 22000,
     "available": true
@@ -19,6 +21,7 @@
     "id": "pizzandwich-capresse",
     "name": "Pizzandwich Capresse",
     "description": "Pan recién horneado con queso mozarella, tomates, pesto sobre lechugas.",
+    "image": "/images/pizzas/pizza.webp",
     "categoryId": "especiales-del-man",
     "price": 22000,
     "available": true
@@ -27,6 +30,7 @@
     "id": "pizza-doggy-especial",
     "name": "Pizza Doggy Especial",
     "description": "Pan recién horneado con salsa napolitana, queso, salchicha especial premium. Elije el tuyo: callejero, italiano o hawaiano.",
+    "image": "/images/pizzas/pizza.webp",
     "categoryId": "especiales-del-man",
     "price": 20000,
     "available": true
@@ -35,6 +39,7 @@
     "id": "burger-man",
     "name": "Burger Man",
     "description": "Pan artesanal, carne de res, queso Cheddar, lechuga, tomate, cebolla, pepinillos y salsas de la casa.",
+    "image": "/images/pizzas/pizza.webp",
     "categoryId": "especiales-del-man",
     "price": 17000,
     "available": true
@@ -43,6 +48,7 @@
     "id": "doble-burger",
     "name": "Doble Burger",
     "description": "Pan artesanal, doble carne, doble queso Cheddar, lechuga, tomate, cebolla, pepinillos y salsas especial de la casa.",
+    "image": "/images/pizzas/pizza.webp",
     "categoryId": "especiales-del-man",
     "price": 24000,
     "available": true
@@ -51,6 +57,7 @@
     "id": "cesar-burger",
     "name": "Cesar Burger",
     "description": "Pan artesanal, pollo apanado, ensalada César.",
+    "image": "/images/pizzas/pizza.webp",
     "categoryId": "especiales-del-man",
     "price": 19000,
     "available": true

@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { CartIndicator } from "@/features/cart";
+import { CartIndicatorLoader } from "@/features/cart/components/CartIndicatorLoader";
 
 import styles from "@/styles/index.module.scss";
 
@@ -20,7 +20,7 @@ export function Header() {
           </li>
 
           <li>
-            <CartIndicator />
+            <CartIndicatorLoader />
           </li>
         </ul>
       </nav>

@@ -22,6 +22,7 @@ const ADDED_FEEDBACK_MS = 2000;
 interface ProductCardProps {
   imageUrl?: string;
   name: string;
+  description?: string;
   ingredients?: Ingredient[];
 
   // Selector específico del producto (tamaño para pizza,
@@ -42,6 +43,7 @@ interface ProductCardProps {
 export function ProductCard({
   imageUrl,
   name,
+  description,
   ingredients,
   variantSelector,
   unitPrice,
@@ -149,6 +151,10 @@ export function ProductCard({
       )}
 
       <h3>{name}</h3>
+
+      {description && (
+        <p>{description}</p>
+      )}
 
       {ingredients && ingredients.length > 0 && (
         <IngredientSelector
