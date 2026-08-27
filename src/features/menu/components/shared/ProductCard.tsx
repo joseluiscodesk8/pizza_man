@@ -3,6 +3,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
 
+import { AnimatePresence, motion } from "motion/react";
+
 import type {
   Addition,
   Ingredient
@@ -20,7 +22,6 @@ const ADDED_FEEDBACK_MS = 2000;
 interface ProductCardProps {
   imageUrl?: string;
   name: string;
-  description: string;
   ingredients?: Ingredient[];
 
   // Selector específico del producto (tamaño para pizza,
@@ -41,7 +42,6 @@ interface ProductCardProps {
 export function ProductCard({
   imageUrl,
   name,
-  description,
   ingredients,
   variantSelector,
   unitPrice,
@@ -55,6 +55,9 @@ export function ProductCard({
   ] = useState<string[]>([]);
 
   const [added, setAdded] =
+    useState(false);
+
+  const [isAdditionsOpen, setIsAdditionsOpen] =
     useState(false);
 
   const addedTimerRef =
@@ -147,8 +150,6 @@ export function ProductCard({
 
       <h3>{name}</h3>
 
-      <p>{description}</p>
-
       {ingredients && ingredients.length > 0 && (
         <IngredientSelector
           ingredients={ingredients}
@@ -157,15 +158,58 @@ export function ProductCard({
 
       {variantSelector}
 
-      <AdditionSelector
-        additions={additions}
-        selectedAdditionIds={
-          selectedAdditionIds
+      <button
+        type="button"
+        className={
+          isAdditionsOpen
+            ? `${styles.productToggleButton} ${styles.productToggleButtonExpanded}`
+            : styles.productToggleButton
         }
-        onChange={
-          handleAdditionChange
+        aria-expanded={isAdditionsOpen}
+        aria-controls={`additions-${name}`}
+        aria-label={
+          isAdditionsOpen
+            ? "Ocultar adiciones"
+            : "Mostrar adiciones"
         }
-      />
+        onClick={() =>
+          setIsAdditionsOpen((prev) => !prev)
+        }
+      >
+        Adiciones
+
+        <motion.span
+          aria-hidden="true"
+          animate={{ rotate: isAdditionsOpen ? 180 : 0 }}
+          transition={{ duration: 0.3, ease: "easeOut" }}
+          style={{ display: "inline-block" }}
+        >
+          ▾
+        </motion.span>
+      </button>
+
+      <AnimatePresence initial={false}>
+        {isAdditionsOpen && (
+          <motion.div
+            id={`additions-${name}`}
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.3, ease: "easeInOut" }}
+            style={{ overflow: "hidden" }}
+          >
+            <AdditionSelector
+              additions={additions}
+              selectedAdditionIds={
+                selectedAdditionIds
+              }
+              onChange={
+                handleAdditionChange
+              }
+            />
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       <strong>
         $

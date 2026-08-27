@@ -66,7 +66,6 @@ export function PizzaCard({
     <ProductCard
       imageUrl={pizza.image}
       name={pizza.name}
-      description={pizza.description}
       ingredients={pizza.ingredients}
       variantSelector={
         <SizeSelector

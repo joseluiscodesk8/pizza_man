@@ -23,7 +23,7 @@ export function OrderSummary({
   subtotal
 }: OrderSummaryProps) {
   const [isExpanded, setIsExpanded] =
-    useState(true);
+    useState(false);
 
   return (
     <section

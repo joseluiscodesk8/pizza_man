@@ -54,7 +54,6 @@ export function PastaCard({
     <ProductCard
       imageUrl={pasta.image}
       name={pasta.name}
-      description={pasta.description}
       ingredients={pasta.ingredients}
       variantSelector={
         <PastaTypeSelector
